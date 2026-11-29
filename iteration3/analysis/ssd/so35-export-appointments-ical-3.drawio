@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="9KY7w1TBts7x9dHztScW" name="Page-1">
+    <mxGraphModel dx="995" dy="1834" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-1" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=16;whiteSpace=wrap;" value="&lt;b&gt;SSD – Export Appointments to iCal&amp;nbsp;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="990" x="-288" y="-487" as="geometry" />
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-2" parent="1" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;labelPosition=center;verticalLabelPosition=top;align=center;outlineConnect=0;portConstraint=eastwest;fontStyle=4;size=60;spacingTop=62;" value="" vertex="1">
+          <mxGeometry height="625" width="30" x="-163" y="-452" as="geometry" />
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-3" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;fontStyle=4;size=40;" value=":System" vertex="1">
+          <mxGeometry height="625" width="170" x="357" y="-452" as="geometry" />
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-4" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=12;align=left;spacingLeft=6;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" value="The staff member is identified. They pick one of: a professional, a patient, or a referral type." vertex="1">
+          <mxGeometry height="26.7" width="780" x="-238" y="-347" as="geometry" />
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-5" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-148" y="-267" as="sourcePoint" />
+            <mxPoint x="442" y="-267" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-6" parent="1" style="text;html=1;align=center;verticalAlign=bottom;fontSize=11;whiteSpace=wrap;" value="m1: exportAppointmentsToICal(selection, startDate, destinationFile)" vertex="1">
+          <mxGeometry height="18.7" width="403.1" x="-54.5" y="-286.7" as="geometry" />
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-7" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=50;height=22;fontStyle=1;fillColor=none;" value="alt" vertex="1">
+          <mxGeometry height="250" width="840" x="-258" y="-247" as="geometry" />
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-8" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;whiteSpace=wrap;" value="[input is valid]" vertex="1">
+          <mxGeometry height="18" width="770" x="-202" y="-244" as="geometry" />
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-9" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-258" y="-167" as="sourcePoint" />
+            <mxPoint x="582" y="-167" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-10" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;whiteSpace=wrap;" value="[no appointments match]" vertex="1">
+          <mxGeometry height="18" width="770" x="-250" y="-164" as="geometry" />
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-11" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-258" y="-87" as="sourcePoint" />
+            <mxPoint x="582" y="-87" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-12" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;whiteSpace=wrap;" value="[input is wrong: nothing picked, more than one picked, unknown professional or patient, bad date, or file already exists]" vertex="1">
+          <mxGeometry height="18" width="770" x="-250" y="-84" as="geometry" />
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-13" edge="1" parent="1" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="442" y="-192" as="sourcePoint" />
+            <mxPoint x="-148" y="-192" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-14" parent="1" style="text;html=1;align=center;verticalAlign=bottom;fontSize=11;whiteSpace=wrap;" value="file saved, number of exported appointments" vertex="1">
+          <mxGeometry height="18.7" width="262.3" x="15.899999999999977" y="-211.7" as="geometry" />
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-15" edge="1" parent="1" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="442" y="-112" as="sourcePoint" />
+            <mxPoint x="-148" y="-112" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-16" parent="1" style="text;html=1;align=center;verticalAlign=bottom;fontSize=11;whiteSpace=wrap;" value="file saved with no events, 0 appointments exported" vertex="1">
+          <mxGeometry height="18.7" width="303.3" x="-4.699999999999989" y="-131.7" as="geometry" />
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-17" edge="1" parent="1" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="442" y="-22" as="sourcePoint" />
+            <mxPoint x="-148" y="-22" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-18" parent="1" style="text;html=1;align=center;verticalAlign=bottom;fontSize=11;whiteSpace=wrap;" value="error message, no file created" vertex="1">
+          <mxGeometry height="18.7" width="186" x="54" y="-41.69999999999999" as="geometry" />
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-19" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=12;align=left;spacingLeft=6;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;Rules:&lt;/b&gt; only appointments from startDate on (today if empty); cancelled appointments are skipped.&lt;br&gt;&lt;b&gt;Privacy:&lt;/b&gt; no RAMQ number, insurance or medical information in the file; no patient names when exporting a professional&#39;s calendar or a referral type.&lt;br&gt;&lt;b&gt;Assumption :&lt;/b&gt; &quot;referral type&quot; is the type saved with the appointment, like &quot;None&quot; or &quot;Specialist referral&quot;." vertex="1">
+          <mxGeometry height="85.3" width="780" x="-238" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="4y7nRm3KTNoRl-6oC1gd-21" parent="1" style="text;whiteSpace=wrap;html=1;" value=":AdministrativeStaff" vertex="1">
+          <mxGeometry height="36" width="131" x="-202" y="-385" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
