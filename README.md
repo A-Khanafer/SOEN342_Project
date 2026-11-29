@@ -25,19 +25,22 @@ Java 17 or later, plain `javac` (no Maven). From the repository root:
 
 ```bash
 cd iteration2/poc
-javac -d out $(find src -name "*.java")
-java -cp out ats.ui.ConsoleMenu
+javac -cp "lib/*" -d out $(find src -name "*.java")
+java -cp "out:lib/*" ats.ui.ConsoleMenu
 ```
 
-Run it from `iteration2/poc` so the sample files in `data/` are found. `java -cp out ats.App` runs Part B's availability self-check and `java -cp out ats.io.CsvDemo` runs Part A's CSV demonstration.
+The `lib/` folder has the libraries the project uses (ical4j for the calendar export), so you need `-cp "lib/*"` to compile and `-cp "out:lib/*"` to run. On Windows use `;` instead of `:`.
+
+Run it from `iteration2/poc` so the sample files in `data/` are found. `java -cp "out:lib/*" ats.App` runs Part B's availability self-check and `java -cp "out:lib/*" ats.io.CsvDemo` runs Part A's CSV demonstration.
 
 Tests (plain Java, no JUnit):
 
 ```bash
 cd iteration2/poc
-javac -d out $(find src test -name "*.java")
-java -cp out ats.service.BookingControllerTest
-java -cp out ats.service.CsvBookingIntegrationTest
+javac -cp "lib/*" -d out $(find src test -name "*.java")
+java -cp "out:lib/*" ats.service.BookingControllerTest
+java -cp "out:lib/*" ats.service.CsvBookingIntegrationTest
+java -cp "out:lib/*" ats.service.ICalExportControllerTest
 ```
 
 ## Menu
@@ -54,6 +57,7 @@ java -cp out ats.service.CsvBookingIntegrationTest
 | 8 | Export to CSV (the whole availability database) | SO32 exportAvailabilityCsv |
 | 9 | Show imported waiting list information | SO31 result |
 | 10 | Activity log | ActivityRecords from SO02, SO17, SO18 |
+| 11 | Export appointments to a calendar file (.ics) | SO35 exportAppointmentsToICal |
 
 ## Demo script (about 5 minutes)
 
@@ -78,3 +82,25 @@ java -cp out ats.service.CsvBookingIntegrationTest
 | M4-M8, E5a, E5b | SO02 bookTimeSlot(timeSlot) | CO2 | design/uc1/so02-book-time-slot | `BookingController.bookTimeSlot`, `AppointmentRegistry.findOverlapping / book`, `Appointment(Patient, TimeSlot)`, `TimeSlot.isOpen / book`, `ActivityLog.record` |
 | E*a | SO03 cancelBooking() | CO3 | design/uc1/so03-cancel-booking | `BookingController.cancelBooking` |
 | E1a (NC3 Register Patient) | SO18 registerPatient(...) | CO18 | design/uc1/so18-register-patient | `BookingController.registerPatient`, `PatientRegistry.register`, `Patient.addInsurance` |
+
+## Iteration III – iCal export (Part 2, Elias)
+
+| What | Where |
+|------|-------|
+| Use case and operation contract CO35 | [iteration3/analysis/ical-export.md](iteration3/analysis/ical-export.md) |
+| SSD SO35 | [iteration3/analysis/ssd/so35-export-appointments-ical.svg](iteration3/analysis/ssd/so35-export-appointments-ical.svg) |
+| Sequence diagram for the sample export + design notes | [iteration3/design/ical-export/](iteration3/design/ical-export/) |
+| Code | `ICalExportController`, `ExportSelection`, `ExportResult`, `ICalGateway` (in `service`), `ICal4jGateway` (in `ical`), `CalendarEvent` (in `domain`) |
+| Tests | `test/ats/service/ICalExportControllerTest.java` |
+
+**How to try it:** import the CSV files first (7, then Enter three times). Then choose 11, pick a professional or a patient, and enter `2026-11-01` as the start date, because the sample appointments are at the start of November. Give a file name and open the .ics file. It opens in Google Calendar, Apple Calendar or Outlook.
+
+**Rules:**
+- Only appointments from the start date on (today if you leave it empty).
+- Cancelled appointments are skipped.
+- No RAMQ numbers, insurance or medical info go in the file.
+- A professional's calendar doesn't show patient names.
+
+**Gateway pattern:** `ICal4jGateway` is the only class that uses the ical4j library. Everything else only knows the `ICalGateway` interface, so the library can be swapped without touching the domain.
+
+**Not done yet:** exporting by type of referral. Appointments don't save a referral type yet, so this is waiting on the team / TA (see the assumption in CO35).
