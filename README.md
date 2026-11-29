@@ -23,6 +23,8 @@ Critical use cases: UC1 Request Appointment (booking by Administrative Staff), U
 
 Java 17 or later, plain `javac` (no Maven). From the repository root:
 
+All the code (Iteration II and III) is in `iteration2/poc`. It's one program that keeps growing each iteration, so the Iteration III features (like the iCal export) were added there instead of starting a new copy.
+
 ```bash
 cd iteration2/poc
 javac -cp "lib/*" -d out $(find src -name "*.java")
