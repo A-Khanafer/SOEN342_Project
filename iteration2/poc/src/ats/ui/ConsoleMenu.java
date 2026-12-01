@@ -14,6 +14,7 @@ import ats.ical.ICal4jGateway;
 import ats.io.CsvImportExport;
 import ats.io.ImportResult;
 import ats.io.WaitlistPatientInfo;
+import ats.persistence.SqliteDataMapper;
 import ats.service.ActivityLog;
 import ats.service.AppointmentRegistry;
 import ats.service.AvailabilityService;
@@ -52,6 +53,7 @@ import java.util.Set;
  * It owns the shared application state, so the CSV importer and the booking code see the same objects.
  */
 public class ConsoleMenu {
+    private static final Path DEFAULT_DATABASE = Path.of("data", "ats.sqlite");
     private final Scanner in;
     private final String staffName;
     private final ProfessionalRegistry professionals = new ProfessionalRegistry();
@@ -65,20 +67,36 @@ public class ConsoleMenu {
     private final ActivityLog log = new ActivityLog();
     private final BookingController booking;
     private final CsvImportExport csv;
+    private final SqliteDataMapper persistence;
 
     public ConsoleMenu(Scanner in, String staffName) {
+        this(in, staffName, DEFAULT_DATABASE);
+    }
+
+    private ConsoleMenu(Scanner in, String staffName, Path databaseFile) {
         this.in = in;
         this.staffName = staffName;
         this.booking = new BookingController(patients, appointments, log, staffName);
         this.csv = new CsvImportExport(professionals, availability, mainClinic, patientList, appointmentList);
+        this.persistence = new SqliteDataMapper(databaseFile);
     }
 
     public static void main(String[] args) {
-        new ConsoleMenu(new Scanner(System.in), "front desk").run();
+        Path databaseFile = args.length == 0 ? DEFAULT_DATABASE : Path.of(args[0]);
+        new ConsoleMenu(new Scanner(System.in), "front desk", databaseFile).run();
     }
 
     public void run() {
-        println("Appointment Tracking System (SOEN 342 PoC). The system starts empty: import the CSV files (7) or make availability (1).");
+        try {
+            persistence.load(professionals, availability, patientList, appointmentList, csv, log);
+            runMenu();
+        } catch (IOException e) {
+            println("Database error: " + e.getMessage());
+        }
+    }
+
+    private void runMenu() throws IOException {
+        println("Appointment Tracking System (SOEN 342 PoC)");
         while (true) {
             println("");
             println("=== Main menu ===");
@@ -120,10 +138,15 @@ public class ConsoleMenu {
         }
     }
 
+    private void save() throws IOException {
+        persistence.save(professionals, availability, csv, log);
+    }
+
     // ------------------------------------------------------------------ 1. Make availability (SO25, Part B)
 
-    private void makeAvailability() {
-        HealthcareProfessional prof = chooseProfessional(false);
+    private void makeAvailability() throws IOException {
+        ProfessionalChoice choice = selectProfessional(false);
+        HealthcareProfessional prof = choice.professional();
         String locationName = ask("Clinic location (empty = Main Clinic)");
         if (locationName == null) throw new EndOfInput();
         ClinicLocation location = findLocation(locationName);
@@ -143,6 +166,9 @@ public class ConsoleMenu {
         LocalTime end = askTime("End time (HH:MM)");
         int minutes = askInt("Slot length in minutes (for example 30, 45 or 60)", 5, 720);
         List<TimeSlot> created = availability.createAvailability(prof, location, from, to, pattern, start, end, minutes);
+        professionals.add(prof);
+        prof.addSpecialty(choice.specialty());
+        save();
         println(created.size() + " time slot(s) created for " + prof + " (" + pattern + ").");
     }
 
@@ -174,7 +200,7 @@ public class ConsoleMenu {
 
     // ------------------------------------------------------------------ 3. Book an appointment (UC1, SO01-SO03)
 
-    private void bookAppointment() {
+    private void bookAppointment() throws IOException {
         // M1-M2: identify the patient (SO01), or register them (E1a, SO18). E2a: shared phone.
         Patient patient = null;
         while (patient == null) {
@@ -231,6 +257,7 @@ public class ConsoleMenu {
             }
             try {
                 Appointment a = booking.bookTimeSlot(open.get(index));
+                save();
                 println("Booked: " + describe(a));
                 return;
             } catch (SlotUnavailableException e) {
@@ -243,7 +270,7 @@ public class ConsoleMenu {
 
     // ------------------------------------------------------------------ 4. Register a patient (SO18)
 
-    private Patient registerPatient() {
+    private Patient registerPatient() throws IOException {
         String first = askRequired("First name");
         String last = askRequired("Last name");
         LocalDate dob = askDate("Date of birth (YYYY-MM-DD)", false);
@@ -268,6 +295,7 @@ public class ConsoleMenu {
         }
         boolean existed = patients.findDuplicate(first, last, dob) != null;
         Patient p = booking.registerPatient(first, last, dob, phone, insurance);
+        if (!existed) save();
         println((existed ? "Already registered: " : "Registered: ") + describe(p));
         return p;
     }
@@ -293,7 +321,7 @@ public class ConsoleMenu {
 
     // ------------------------------------------------------------------ 6. Cancel an appointment (SO17, frees the slot)
 
-    private void cancelAppointment() {
+    private void cancelAppointment() throws IOException {
         Patient p = findPatient();
         if (p == null) return;
         List<Appointment> booked = new ArrayList<>();
@@ -309,35 +337,39 @@ public class ConsoleMenu {
         Appointment a = booked.get(n - 1);
         a.cancel();
         log.record(staffName, "appointment cancelled", p);
+        save();
         println("Cancelled. The time slot is open again.");
     }
 
     // ------------------------------------------------------------------ 7-8. CSV (SO31, SO32, Part A)
 
-    private void importCsv() {
-        println("The system starts fresh. Import in this order: 1 availability, 2 booked appointments, 3 waiting list patients.");
+    private void importCsv() throws IOException {
+        println("Import in this order: 1 availability, 2 booked appointments, 3 waiting list patients.");
         println("Press Enter on a path to use the sample file in data/ (run from iteration2/poc).");
         importOne("Availability CSV", "data/professional-availability.csv", 1);
         importOne("Booked appointments CSV", "data/booked-appointments.csv", 2);
         importOne("Waiting list patients CSV", "data/waitlist-patients.csv", 3);
     }
 
-    private void importOne(String label, String defaultPath, int kind) {
+    private void importOne(String label, String defaultPath, int kind) throws IOException {
         String s = ask(label + " path (Enter = " + defaultPath + ", \"skip\" to skip)");
         if (s == null) throw new EndOfInput();
         if (s.equalsIgnoreCase("skip")) return;
         Path path = Path.of(s.isBlank() ? defaultPath : s);
+        ImportResult result;
         try {
-            ImportResult r = switch (kind) {
+            result = switch (kind) {
                 case 1 -> csv.importAvailability(path);
                 case 2 -> csv.importAppointments(path);
                 default -> csv.importWaitlistPatients(path);
             };
-            println(label + ": " + r);
-            for (String error : r.getErrors()) println("  " + error);
         } catch (IOException e) {
             println(label + " not imported: " + e.getMessage());
+            return;
         }
+        save();
+        println(label + ": " + result);
+        for (String error : result.getErrors()) println("  " + error);
     }
 
     private void exportCsv() {
@@ -413,6 +445,10 @@ public class ConsoleMenu {
     }
 
     private HealthcareProfessional chooseProfessional(boolean optional) {
+        return selectProfessional(optional).professional();
+    }
+
+    private ProfessionalChoice selectProfessional(boolean optional) {
         List<HealthcareProfessional> all = sortedProfessionals();
         if (!all.isEmpty()) {
             println("Healthcare professionals:");
@@ -423,23 +459,32 @@ public class ConsoleMenu {
         while (true) {
             String s = optional ? ask("Professional number (empty = any)") : askRequired("Professional number, or \"new\"");
             if (s == null) throw new EndOfInput();
-            if (s.isBlank()) return null;
+            if (s.isBlank()) {
+                if (optional) return new ProfessionalChoice(null, null);
+                continue;
+            }
             if (!optional && s.equalsIgnoreCase("new")) {
                 String title = ask("Title (Dr., Nurse Practitioner...)");
                 if (title == null) throw new EndOfInput();
-                HealthcareProfessional h = professionals.findOrCreate(title, askRequired("First name"),
-                        askRequired("Last name"), title);
+                String firstName = askRequired("First name");
+                String lastName = askRequired("Last name");
                 String spec = ask("Specialty (empty = none)");
-                if (spec != null && !spec.isBlank()) h.addSpecialty(new MedSpecialty(spec));
-                return h;
+                if (spec == null) throw new EndOfInput();
+                HealthcareProfessional professional = professionals.find(firstName, lastName);
+                if (professional == null) {
+                    professional = new HealthcareProfessional(title, firstName, lastName, null, title);
+                }
+                return new ProfessionalChoice(professional, spec.isBlank() ? null : new MedSpecialty(spec));
             }
             try {
                 int i = Integer.parseInt(s.trim());
-                if (i >= 1 && i <= all.size()) return all.get(i - 1);
+                if (i >= 1 && i <= all.size()) return new ProfessionalChoice(all.get(i - 1), null);
             } catch (NumberFormatException ignored) { }
             println("Type a number from the list" + (optional ? " or leave it empty." : " or \"new\"."));
         }
     }
+
+    private record ProfessionalChoice(HealthcareProfessional professional, MedSpecialty specialty) { }
 
     private MedSpecialty chooseSpecialty() {
         Set<MedSpecialty> set = new LinkedHashSet<>();
