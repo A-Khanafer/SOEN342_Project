@@ -5,19 +5,37 @@ import java.time.LocalDateTime;
 
 public class Appointment {
 
+    private static int nextId = 1;
+    private final int id;
     private final Patient patient;
     private final TimeSlot slot;
-    private AppointmentStatus status = AppointmentStatus.BOOKED;
+    private AppointmentStatus status;
     private LocalDateTime arrivalTime;   // null until the patient arrives
 
     /** Creating an appointment books its slot; it fails if the slot is already taken. */
     public Appointment(Patient patient, TimeSlot slot) {
-        if (patient == null || slot == null) {
-            throw new IllegalArgumentException("Patient and time slot are required");
-        }
+        this(nextId, patient, slot, AppointmentStatus.BOOKED, null);
         slot.book();
+        nextId++;
+    }
+
+    private Appointment(int id, Patient patient, TimeSlot slot, AppointmentStatus status, LocalDateTime arrivalTime) {
+        if (patient == null || slot == null || status == null) {
+            throw new IllegalArgumentException("Patient, time slot and status are required");
+        }
+        this.id = id;
         this.patient = patient;
         this.slot = slot;
+        this.status = status;
+        this.arrivalTime = arrivalTime;
+    }
+
+    /** Reconstitutes history without changing the slot's restored occupancy. */
+    public static Appointment restore(int id, Patient patient, TimeSlot slot,
+                                      AppointmentStatus status, LocalDateTime arrivalTime) {
+        Appointment appointment = new Appointment(id, patient, slot, status, arrivalTime);
+        nextId = Math.max(nextId, id + 1);
+        return appointment;
     }
 
     public void registerArrival() {
@@ -64,6 +82,10 @@ public class Appointment {
     }
     
     
+    public int getId() {
+        return id;
+    }
+
     public Patient getPatient() {
         return patient;
     }
