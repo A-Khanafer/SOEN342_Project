@@ -1,12 +1,14 @@
 package ats.service;
 
 import ats.domain.Appointment;
+import ats.domain.AppointmentStatus;
 import ats.domain.ClinicLocation;
 import ats.domain.HealthcareProfessional;
 import ats.domain.Insurance;
 import ats.domain.MedSpecialty;
 import ats.domain.InsuranceType;
 import ats.domain.Patient;
+import ats.domain.ReferralType;
 import ats.domain.TimeSlot;
 
 import java.time.DayOfWeek;
@@ -33,6 +35,8 @@ public class BookingControllerTest {
         duplicateRegistrationReturnsExistingPatient();
         cancelBookingRecordsNothing();
         cancelledAppointmentFreesTheSlot();
+        bookingSavesTheReferralType();
+        closingSavesAdditionalNotes();
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);
     }
@@ -73,7 +77,7 @@ public class BookingControllerTest {
         controller.startBooking(String.valueOf(p.getPatientNumber()));
         int before = open().size();
         TimeSlot slot = open().get(0);
-        Appointment a = controller.bookTimeSlot(slot);
+        Appointment a = controller.bookTimeSlot(slot, ReferralType.NONE);
         check("appointment is for the patient", a.getPatient() == p);
         check("slot is no longer open", !slot.isOpen());
         check("search shows one slot fewer", open().size() == before - 1);
@@ -87,11 +91,11 @@ public class BookingControllerTest {
         Patient p1 = controller.registerPatient("Ana", "Lopez", LocalDate.of(1990, 5, 2), "514-555-0101", null);
         TimeSlot slot = open().get(0);
         // (registerPatient starts the booking for the new patient, as in UC1 E1a)
-        controller.bookTimeSlot(slot);
+        controller.bookTimeSlot(slot, ReferralType.NONE);
         controller.registerPatient("Ben", "Tran", LocalDate.of(1985, 1, 9), "514-555-0202", null);
         boolean refused = false;
         try {
-            controller.bookTimeSlot(slot);
+            controller.bookTimeSlot(slot, ReferralType.NONE);
         } catch (SlotUnavailableException e) {
             refused = true;
         }
@@ -103,7 +107,7 @@ public class BookingControllerTest {
         setUp();
         Patient p = controller.registerPatient("Ana", "Lopez", LocalDate.of(1990, 5, 2), "514-555-0101", null);
         TimeSlot first = open().get(0);
-        controller.bookTimeSlot(first);
+        controller.bookTimeSlot(first, ReferralType.NONE);
         // A second professional with a slot at the same time on the same day.
         HealthcareProfessional drY = new ProfessionalRegistry().findOrCreate("Dr.", "Yara", "Diab", "Physician");
         TimeSlot same = availability.createAvailability(drY, new ClinicLocation("Laval", null, null), first.getDate(), first.getDate(),
@@ -111,7 +115,7 @@ public class BookingControllerTest {
         controller.startBooking(String.valueOf(p.getPatientNumber()));
         boolean refused = false;
         try {
-            controller.bookTimeSlot(same);
+            controller.bookTimeSlot(same, ReferralType.NONE);
         } catch (OverlappingAppointmentException e) {
             refused = e.getConflict().getSlot() == first;
         }
@@ -125,7 +129,7 @@ public class BookingControllerTest {
         check("no match returns empty list (E1a)", m.isEmpty());
         boolean refused = false;
         try {
-            controller.bookTimeSlot(open().get(0));
+            controller.bookTimeSlot(open().get(0), ReferralType.NONE);
         } catch (IllegalStateException e) {
             refused = true;
         }
@@ -175,12 +179,12 @@ public class BookingControllerTest {
         setUp();
         controller.registerPatient("Ana", "Lopez", LocalDate.of(1990, 5, 2), "514-555-0101", null);
         TimeSlot slot = open().get(0);
-        Appointment a = controller.bookTimeSlot(slot);
+        Appointment a = controller.bookTimeSlot(slot, ReferralType.NONE);
         a.cancel();
         check("cancelled appointment frees the slot", slot.isOpen());
         check("cancelled appointment no longer blocks an overlap", appointments.findOverlapping(a.getPatient(), slot) == null);
         controller.registerPatient("Ben", "Tran", LocalDate.of(1985, 1, 9), "514-555-0202", null);
-        check("freed slot can be booked again", controller.bookTimeSlot(slot).getSlot() == slot);
+        check("freed slot can be booked again", controller.bookTimeSlot(slot, ReferralType.NONE).getSlot() == slot);
     }
 
     private static void check(String name, boolean ok) {
@@ -191,5 +195,53 @@ public class BookingControllerTest {
             failed++;
             System.out.println("FAIL " + name);
         }
+    }
+
+    // --- Iteration III: referral type and additional notes -------------------------------------
+
+    private static void bookingSavesTheReferralType() {
+        setUp();
+        Patient p = controller.registerPatient("Ana", "Lopez", LocalDate.of(1990, 5, 2), "514-555-0101", null);
+        Appointment a = controller.bookTimeSlot(open().get(0), ReferralType.SPECIALIST_REFERRAL);
+        check("booking saves the referral type", a.getReferralType() == ReferralType.SPECIALIST_REFERRAL);
+        controller.startBooking(String.valueOf(p.getPatientNumber()));
+        Appointment b = controller.bookTimeSlot(open().get(1), null);
+        check("no referral type given means None", b.getReferralType() == ReferralType.NONE);
+    }
+
+    private static void closingSavesAdditionalNotes() {
+        setUp();
+        controller.registerPatient("Ana", "Lopez", LocalDate.of(1990, 5, 2), "514-555-0101", null);
+        Appointment a = controller.bookTimeSlot(open().get(0), ReferralType.NONE);
+        check("no notes before closing", a.getAdditionalNotes() == null);
+        a.complete("  Paid at the desk; follow-up in 2 weeks  ");
+        check("closing completes the appointment", a.getStatus() == AppointmentStatus.COMPLETED);
+        check("closing saves the additional notes (trimmed)", "Paid at the desk; follow-up in 2 weeks".equals(a.getAdditionalNotes()));
+        boolean refused = false;
+        try {
+            a.complete("again");
+        } catch (IllegalStateException e) {
+            refused = true;
+        }
+        check("a completed appointment cannot be closed again", refused
+                && "Paid at the desk; follow-up in 2 weeks".equals(a.getAdditionalNotes()));
+
+        setUp();
+        controller.registerPatient("Bo", "Chen", LocalDate.of(1985, 1, 9), "514-555-0102", null);
+        Appointment b = controller.bookTimeSlot(open().get(0), ReferralType.NONE);
+        b.complete("   ");
+        check("blank notes are saved as no notes", b.getStatus() == AppointmentStatus.COMPLETED && b.getAdditionalNotes() == null);
+
+        setUp();
+        controller.registerPatient("Cy", "Diaz", LocalDate.of(1970, 3, 3), "514-555-0103", null);
+        Appointment c = controller.bookTimeSlot(open().get(0), ReferralType.NONE);
+        c.cancel();
+        refused = false;
+        try {
+            c.complete("notes");
+        } catch (IllegalStateException e) {
+            refused = true;
+        }
+        check("a cancelled appointment cannot be closed", refused && c.getAdditionalNotes() == null);
     }
 }

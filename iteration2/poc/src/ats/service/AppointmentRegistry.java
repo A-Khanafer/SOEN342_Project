@@ -3,6 +3,7 @@ package ats.service;
 import ats.domain.Appointment;
 import ats.domain.AppointmentStatus;
 import ats.domain.Patient;
+import ats.domain.ReferralType;
 import ats.domain.TimeSlot;
 
 import java.util.ArrayList;
@@ -27,9 +28,14 @@ public class AppointmentRegistry {
         this.appointments = Objects.requireNonNull(shared);
     }
 
-    /** SO02: creating the Appointment books the TimeSlot (the constructor throws if it is already taken). */
+    /** Books with referral type None (CSV import and tests). */
     public Appointment book(Patient patient, TimeSlot slot) {
-        Appointment a = new Appointment(patient, slot);
+        return book(patient, slot, ReferralType.NONE);
+    }
+
+    /** SO02: creating the Appointment books the TimeSlot (the constructor throws if it is already taken). */
+    public Appointment book(Patient patient, TimeSlot slot, ReferralType referralType) {
+        Appointment a = new Appointment(patient, slot, referralType);
         appointments.add(a);
         return a;
     }
