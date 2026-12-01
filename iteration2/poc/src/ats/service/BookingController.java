@@ -3,6 +3,7 @@ package ats.service;
 import ats.domain.Appointment;
 import ats.domain.Insurance;
 import ats.domain.Patient;
+import ats.domain.ReferralType;
 import ats.domain.TimeSlot;
 
 import java.time.LocalDate;
@@ -38,8 +39,11 @@ public class BookingController {
         return matches;
     }
 
-    /** SO02 / CO2. Books the TimeSlot for the current Patient; the slot is used up. */
-    public Appointment bookTimeSlot(TimeSlot ts) {
+    /**
+     * SO02 / CO2. Books the TimeSlot for the current Patient with the given referral type;
+     * the slot is used up. A null referral type means None.
+     */
+    public Appointment bookTimeSlot(TimeSlot ts, ReferralType referralType) {
         Patient p = currentPatient;
         if (p == null) {
             throw new IllegalStateException("No booking in progress. Find or register the patient first.");
@@ -53,7 +57,7 @@ public class BookingController {
         }
         Appointment a;
         try {
-            a = appointments.book(p, ts);
+            a = appointments.book(p, ts, referralType == null ? ReferralType.NONE : referralType);
         } catch (IllegalStateException e) {
             // Taken between isOpen() and the Appointment constructor: same outcome as E5a.
             throw new SlotUnavailableException("This time slot is no longer available.");
