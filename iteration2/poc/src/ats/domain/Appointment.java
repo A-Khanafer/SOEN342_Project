@@ -1,5 +1,6 @@
 package ats.domain;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Appointment {
@@ -39,6 +40,30 @@ public class Appointment {
     
     }
 
+        /** True if this appointment can go in a calendar export starting on the given date. */
+    public boolean isExportableFrom(LocalDate from) {
+        return status != AppointmentStatus.CANCELLED && !slot.getDate().isBefore(from);
+    }
+
+    /**
+     * Builds the calendar event for this appointment.
+     * The patient's name is only included when includePatientName is true.
+     */
+    public CalendarEvent toCalendarEvent(boolean includePatientName) {
+        HealthcareProfessional professional = slot.getProfessional();
+        String summary;
+        if (includePatientName) {
+            summary = "Appointment: " + patient.getFullName() + " with " + professional;
+        } else {
+            summary = "Appointment with " + professional + " (patient not shown)";
+        }
+        String uid = "appt-" + professional.getID() + "-" + slot.getDate() + "-"
+                + slot.getStartTime().toString().replace(":", "") + "@ats.soen342";
+        return new CalendarEvent(uid, slot.getDate(), slot.getStartTime(), slot.getEndTime(),
+                slot.getLocation().getName(), summary);
+    }
+    
+    
     public Patient getPatient() {
         return patient;
     }
