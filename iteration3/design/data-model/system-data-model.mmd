@@ -3,11 +3,11 @@ classDiagram
     class healthcare_professionals {
         <<table>>
         id : INTEGER [PK]
-        title : TEXT
+        title : TEXT [nullable]
         first_name : TEXT
         last_name : TEXT
-        license_number : TEXT
-        profession_type : TEXT
+        license_number : TEXT [nullable]
+        profession_type : TEXT [nullable]
     }
     class medical_specialties {
         <<table>>
@@ -24,24 +24,24 @@ classDiagram
         <<table>>
         name_key : TEXT [PK]
         name : TEXT
-        address : TEXT
-        phone : TEXT
+        address : TEXT [nullable]
+        phone : TEXT [nullable]
     }
     class patients {
         <<table>>
         patient_number : INTEGER [PK]
         first_name : TEXT
         last_name : TEXT
-        phone : TEXT
-        date_of_birth : TEXT
+        phone : TEXT [nullable]
+        date_of_birth : TEXT [nullable]
     }
     class patient_insurances {
         <<table>>
         patient_number : INTEGER [PK, FK]
         position : INTEGER [PK]
         type : TEXT
-        number : TEXT
-        provider : TEXT
+        number : TEXT [nullable]
+        provider : TEXT [nullable]
     }
     class time_slots {
         <<table>>
@@ -58,7 +58,7 @@ classDiagram
         patient_number : INTEGER [FK]
         slot_id : INTEGER [FK]
         status : TEXT
-        arrival_time : TEXT
+        arrival_time : TEXT [nullable]
     }
     class waitlist_patient_info {
         <<table>>
