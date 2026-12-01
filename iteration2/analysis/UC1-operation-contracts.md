@@ -14,7 +14,7 @@ Contracts describe conceptual state changes in terms of the updated domain model
 | SO26 | searchAvailability(criteria: SearchCriteria) | UC1 M3 (include Search Availability); E3a. Part B | Show open TimeSlots. State: no. |
 | SO02 | bookTimeSlot(timeSlot: TimeSlotRef) | UC1 M4-M8; E5a; E5b. SSD UC1-S, UC1-F | Record a BOOKED Appointment, use up the TimeSlot, audit. State: yes. |
 | SO03 | cancelBooking() | UC1 E\*a. SSD UC1-F | Discard the unfinished booking. State: no. |
-| SO18 | registerPatient(firstName, lastName, dateOfBirth, phone, insurance: Optional\<InsuranceInput\>) | NC3 Register Patient; UC1 E1a | Create Patient, ClinicalRecord, optional Insurance; audit. State: yes. |
+| SO18 | registerPatient(firstName, lastName, dateOfBirth, phone, insurance: Optional\<InsuranceInput\>) | NC3 Register Patient; UC1 E1a | Create Patient and optional Insurance; audit. State: yes. |
 
 Parameter types: Text is a value. patientKey is either a phone number or a Patient.patientNumber. TimeSlotRef identifies one TimeSlot presented by searchAvailability; it may be stale. SearchCriteria holds an optional HealthcareProfessional, MedSpecialty, fromDate and toDate. These interface types do not add domain classes.
 
@@ -89,7 +89,7 @@ Parameter types: Text is a value. patientKey is either a phone number or a Patie
 
 **Notes:** Nothing is held by an unfinished booking (the TimeSlot is only used up in SO02), so there is nothing to release.
 
-# Contract CO18: registerPatient (used by UC1 extension 2a)
+# Contract CO18: registerPatient (used by UC1 extension 1a)
 
 **Operation:** registerPatient(firstName: Text, lastName: Text, dateOfBirth: Date, phone: Text, insurance: Optional\<InsuranceInput\>)
 
