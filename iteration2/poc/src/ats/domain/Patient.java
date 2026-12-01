@@ -17,6 +17,11 @@ public class Patient {
     private final List<Insurance> insurances = new ArrayList<>();
 
     public Patient(String firstName, String lastName, String phone, LocalDate dateOfBirth) {
+        this(counter, firstName, lastName, phone, dateOfBirth);
+        counter++;
+    }
+
+    private Patient(int patientNumber, String firstName, String lastName, String phone, LocalDate dateOfBirth) {
         if (firstName == null || firstName.isBlank()) {
             throw new IllegalArgumentException("First name is required");
         }
@@ -24,12 +29,18 @@ public class Patient {
             throw new IllegalArgumentException("Last name is required");
         }
 
-        this.patientNumber = counter;
-        counter++;
+        this.patientNumber = patientNumber;
         this.firstName = firstName.trim();
         this.lastName = lastName.trim();
         this.phone = phone;
         this.dateOfBirth = dateOfBirth;
+    }
+
+    public static Patient restore(int patientNumber, String firstName, String lastName,
+                                  String phone, LocalDate dateOfBirth) {
+        Patient patient = new Patient(patientNumber, firstName, lastName, phone, dateOfBirth);
+        counter = Math.max(counter, patientNumber + 1);
+        return patient;
     }
 
     public void addInsurance(Insurance insurance) {
