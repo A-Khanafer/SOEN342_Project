@@ -1,0 +1,94 @@
+classDiagram
+    direction LR
+
+    namespace Presentation {
+        class ConsoleMenu {
+            +run() void
+            -save() void
+        }
+    }
+    namespace DataSource {
+        class SqliteDataMapper {
+            +SqliteDataMapper(file : Path)
+            +load(…) void
+            +save(ProfessionalRegistry, AvailabilityService, CsvImportExport, ActivityLog) void
+        }
+        class SqliteDatabase {
+            -file : Path
+            ~SqliteDatabase(file : Path)
+            ~initialize() void
+            ~open() Connection
+            ~rollback(connection : Connection, cause : Throwable)$ void
+        }
+    }
+    namespace JDBC {
+        class Connection {
+            <<interface>>
+            +prepareStatement(sql : String) PreparedStatement
+            +commit() void
+            +rollback() void
+        }
+    }
+    namespace Services {
+        class ProfessionalRegistry {
+            +add(professional : HealthcareProfessional) void
+            +getAll() List~HealthcareProfessional~
+        }
+        class AvailabilityService {
+            +addSlot(slot : TimeSlot) void
+            +getAllSlots() List~TimeSlot~
+        }
+        class ActivityLog {
+            +add(record : ActivityRecord) void
+            +getAll() List~ActivityRecord~
+        }
+    }
+    namespace CSV {
+        class CsvImportExport {
+            +getPatients() List~Patient~
+            +getAppointments() List~Appointment~
+            +getWaitlistPatientInfo() List~WaitlistPatientInfo~
+            +addWaitlistPatientInfo(patient : Patient, referralType : String, description : String) void
+        }
+    }
+    namespace Domain {
+        class HealthcareProfessional {
+            -id : int
+            +getID() int
+            +restore(…)$ HealthcareProfessional
+        }
+        class Patient {
+            -patientNumber : int
+            +getPatientNumber() int
+            +restore(…)$ Patient
+        }
+        class TimeSlot {
+            -id : int
+            -status : SlotStatus
+            +getId() int
+            +restore(…)$ TimeSlot
+        }
+        class Appointment {
+            -id : int
+            -status : AppointmentStatus
+            -arrivalTime : LocalDateTime
+            +getId() int
+            +restore(…)$ Appointment
+        }
+    }
+
+    ConsoleMenu "1" --> "1" SqliteDataMapper : persistence
+    SqliteDataMapper "1" --> "1" SqliteDatabase : database
+    SqliteDatabase ..> Connection : opens
+    SqliteDataMapper ..> Connection : queries and transactions
+    SqliteDataMapper ..> ProfessionalRegistry : loads and reads
+    SqliteDataMapper ..> AvailabilityService : loads and reads
+    SqliteDataMapper ..> ActivityLog : loads and reads
+    SqliteDataMapper ..> CsvImportExport : shared data
+    SqliteDataMapper ..> HealthcareProfessional : restores
+    SqliteDataMapper ..> Patient : restores
+    SqliteDataMapper ..> TimeSlot : restores
+    SqliteDataMapper ..> Appointment : restores
+    Appointment "0..*" --> "1" Patient : patient
+    Appointment "0..*" --> "1" TimeSlot : slot
+    TimeSlot "0..*" --> "1" HealthcareProfessional : professional
