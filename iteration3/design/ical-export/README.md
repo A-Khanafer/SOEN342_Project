@@ -32,4 +32,4 @@ CalendarEvent has no fields for RAMQ numbers, insurance or medical information, 
 ## Notes
 
 - The sample in the sequence diagram is a professional's calendar. Exporting a patient's calendar works the same way with `forPatient(p)`, and patient names are allowed.
-- Exporting by referral type needs appointments to store a referral type first (see the assumption in CO35).
+- Exporting by referral type uses `Appointment.getReferralType()`, set when the appointment is booked (CO2, Iteration III). Menu option 11, choice 3.

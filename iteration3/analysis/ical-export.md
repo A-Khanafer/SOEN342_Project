@@ -47,6 +47,6 @@ SSD: [so35-export-appointments-ical.svg](ssd/so35-export-appointments-ical.svg)
 - When exporting a professional's calendar, patient names are not included.
 
 **Assumptions (to confirm with the TA):**
-- "Type of referral" means the referral type saved with the appointment, like "None" or "Specialist referral" in the sample data. Appointments don't store this yet, so it has to be added.
+- "Type of referral" means the referral type saved with the appointment, like "None" or "Specialist referral" in the sample data. Done in Iteration III: `Appointment.referralType` is set when booking (CO2) and `ExportSelection.forReferralType(t)` selects by it.
 - Exporting by referral type can include many patients, so patient names are left out there too.
 - Exporting a patient's own calendar can show their name and the professional's name.
