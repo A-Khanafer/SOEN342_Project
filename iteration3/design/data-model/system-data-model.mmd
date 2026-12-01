@@ -1,0 +1,88 @@
+classDiagram
+    direction LR
+    class healthcare_professionals {
+        <<table>>
+        id : INTEGER [PK]
+        title : TEXT [nullable]
+        first_name : TEXT
+        last_name : TEXT
+        license_number : TEXT [nullable]
+        profession_type : TEXT [nullable]
+    }
+    class medical_specialties {
+        <<table>>
+        name_key : TEXT [PK]
+        name : TEXT
+    }
+    class professional_specialties {
+        <<table>>
+        professional_id : INTEGER [PK, FK]
+        specialty_key : TEXT [PK, FK]
+        position : INTEGER
+    }
+    class clinic_locations {
+        <<table>>
+        name_key : TEXT [PK]
+        name : TEXT
+        address : TEXT [nullable]
+        phone : TEXT [nullable]
+    }
+    class patients {
+        <<table>>
+        patient_number : INTEGER [PK]
+        first_name : TEXT
+        last_name : TEXT
+        phone : TEXT [nullable]
+        date_of_birth : TEXT [nullable]
+    }
+    class patient_insurances {
+        <<table>>
+        patient_number : INTEGER [PK, FK]
+        position : INTEGER [PK]
+        type : TEXT
+        number : TEXT [nullable]
+        provider : TEXT [nullable]
+    }
+    class time_slots {
+        <<table>>
+        id : INTEGER [PK]
+        professional_id : INTEGER [FK]
+        location_key : TEXT [FK]
+        slot_date : TEXT
+        start_nanos : INTEGER
+        end_nanos : INTEGER
+    }
+    class appointments {
+        <<table>>
+        id : INTEGER [PK]
+        patient_number : INTEGER [FK]
+        slot_id : INTEGER [FK]
+        status : TEXT
+        arrival_time : TEXT [nullable]
+    }
+    class waitlist_patient_info {
+        <<table>>
+        patient_number : INTEGER [PK, FK]
+        referral_type : TEXT [PK]
+        description : TEXT [PK]
+    }
+    class activity_records {
+        <<table>>
+        position : INTEGER [PK]
+        recorded_at : TEXT
+        action : TEXT
+        performed_by : TEXT
+        patient_number : INTEGER [FK, nullable]
+    }
+
+    healthcare_professionals "1" -- "0..*" professional_specialties
+    medical_specialties "1" -- "0..*" professional_specialties
+    healthcare_professionals "1" -- "0..*" time_slots
+    clinic_locations "1" -- "0..*" time_slots
+    patients "1" -- "0..*" patient_insurances
+    patients "1" -- "0..*" appointments
+    time_slots "1" -- "0..*" appointments
+    patients "1" -- "0..*" waitlist_patient_info
+    patients "0..1" -- "0..*" activity_records
+
+    note for appointments "A partial unique index permits at most one non-cancelled appointment per slot. Slot occupancy is derived from this association."

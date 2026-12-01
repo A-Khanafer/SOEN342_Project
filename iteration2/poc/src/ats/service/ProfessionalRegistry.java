@@ -37,6 +37,14 @@ public class ProfessionalRegistry {
         return byName.get(key(firstName, lastName));
     }
 
+    public void add(HealthcareProfessional professional) {
+        String key = key(professional.getfName(), professional.getlName());
+        HealthcareProfessional existing = byName.putIfAbsent(key, professional);
+        if (existing != null && existing != professional) {
+            throw new IllegalArgumentException("Professional name is already registered");
+        }
+    }
+
     public List<HealthcareProfessional> getAll() {
         return Collections.unmodifiableList(new ArrayList<>(byName.values()));
     }

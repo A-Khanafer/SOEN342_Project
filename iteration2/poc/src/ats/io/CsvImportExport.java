@@ -143,7 +143,7 @@ public final class CsvImportExport {
                         && info.getDescription().equals(description)) return false;
             }
             Patient patient = materialize(input, result);
-            waitlistInfo.add(new WaitlistPatientInfo(patient, type, description));
+            addWaitlistPatientInfo(patient, type, description);
             result.waitlistInfoImported++;
             return true;
         });
@@ -193,6 +193,10 @@ public final class CsvImportExport {
     public List<Patient> getPatients() { return Collections.unmodifiableList(patients); }
     public List<Appointment> getAppointments() { return Collections.unmodifiableList(appointments); }
     public List<WaitlistPatientInfo> getWaitlistPatientInfo() { return Collections.unmodifiableList(waitlistInfo); }
+
+    public void addWaitlistPatientInfo(Patient patient, String referralType, String description) {
+        waitlistInfo.add(new WaitlistPatientInfo(patient, referralType, description));
+    }
 
     private interface RowImporter { boolean apply(Map<String, String> row, ImportResult result); }
 

@@ -17,8 +17,12 @@ public class ActivityLog {
 
     public ActivityRecord record(String performedBy, String action, Patient patient) {
         ActivityRecord rec = new ActivityRecord(LocalDateTime.now(), action, performedBy, patient);
-        records.add(rec);
+        add(rec);
         return rec;
+    }
+
+    public void add(ActivityRecord record) {
+        records.add(record);
     }
 
     public List<ActivityRecord> getAll() {
