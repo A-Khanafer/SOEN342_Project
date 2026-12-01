@@ -10,6 +10,7 @@ import ats.domain.InsuranceType;
 import ats.domain.MedSpecialty;
 import ats.domain.Patient;
 import ats.domain.TimeSlot;
+import ats.ical.ICal4jGateway;
 import ats.io.CsvImportExport;
 import ats.io.ImportResult;
 import ats.io.WaitlistPatientInfo;
@@ -18,6 +19,9 @@ import ats.service.AppointmentRegistry;
 import ats.service.AvailabilityService;
 import ats.service.BookingController;
 import ats.service.DailyPattern;
+import ats.service.ExportResult;
+import ats.service.ExportSelection;
+import ats.service.ICalExportController;
 import ats.service.MonthlyPattern;
 import ats.service.OverlappingAppointmentException;
 import ats.service.PatientRegistry;
@@ -26,7 +30,6 @@ import ats.service.RecurrencePattern;
 import ats.service.SearchCriteria;
 import ats.service.SlotUnavailableException;
 import ats.service.WeeklyPattern;
-
 import java.io.IOException;
 import java.nio.file.Path;
 import java.time.DayOfWeek;
@@ -58,6 +61,7 @@ public class ConsoleMenu {
     private final List<Appointment> appointmentList = new ArrayList<>();
     private final PatientRegistry patients = new PatientRegistry(patientList);
     private final AppointmentRegistry appointments = new AppointmentRegistry(appointmentList);
+    private final ICalExportController icalExport = new ICalExportController(appointments, new ICal4jGateway());
     private final ActivityLog log = new ActivityLog();
     private final BookingController booking;
     private final CsvImportExport csv;
@@ -88,6 +92,7 @@ public class ConsoleMenu {
             println(" 8. Export availability to CSV");
             println(" 9. Show imported waiting list information");
             println("10. Show activity log");
+            println("11. Export appointments to a calendar file (.ics)");
             println(" 0. Exit");
             String choice = ask("Choose");
             if (choice == null) return; // end of input
@@ -103,6 +108,7 @@ public class ConsoleMenu {
                     case "8" -> exportCsv();
                     case "9" -> showWaitlistInfo();
                     case "10" -> showLog();
+                    case "11" -> exportICal();
                     case "0" -> { println("Goodbye."); return; }
                     default -> println("Unknown option \"" + choice + "\". Type a number from the menu.");
                 }
@@ -343,6 +349,46 @@ public class ConsoleMenu {
             println("Not exported: " + e.getMessage());
         }
     }
+
+    // ------------------------------------------------------------------ 11. Export appointments to iCal (SO35)
+
+    private void exportICal() {
+        println("Export appointments to a calendar file (.ics).");
+        println(" 1. A professional's appointments (patient names are not included)");
+        println(" 2. A patient's appointments");
+        int kind = askInt("Choose", 1, 2);
+
+        ExportSelection selection;
+        if (kind == 1) {
+            HealthcareProfessional h = chooseProfessional(true);
+            if (h == null) {
+                println("Export cancelled.");
+                return;
+            }
+            selection = ExportSelection.forProfessional(h);
+        } else {
+            Patient p = findPatient();
+            if (p == null) {
+                println("Export cancelled.");
+                return;
+            }
+            selection = ExportSelection.forPatient(p);
+        }
+
+        LocalDate start = askDate("Start date YYYY-MM-DD (empty = today)", true);
+        String name = askRequired("Save to a NEW file (for example appointments.ics)");
+        if (!name.toLowerCase().endsWith(".ics")) {
+            name = name + ".ics";
+        }
+
+        try {
+            ExportResult result = icalExport.exportAppointmentsToICal(selection, start, Path.of(name));
+            println(result.getCount() + " appointment(s) exported to " + result.getFile());
+        } catch (IOException e) {
+            println("Not exported: " + e.getMessage());
+        }
+    }
+
 
     // ------------------------------------------------------------------ 9-10. Information
 
