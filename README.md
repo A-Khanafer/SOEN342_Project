@@ -163,8 +163,8 @@ The final commits of Iteration II and Iteration III are tagged (handout, "Notes 
 
 | Tag | Commit |
 |-----|--------|
-| `iteration-2-final` | merge of PR #4 (`0a479f3`), the last Iteration II commit |
-| `iteration-3-final` | the final Iteration III commit on `main` |
+| `iter2` | merge of PR #4 (`0a479f3`), the last Iteration II commit |
+| `iter3` | the final Iteration III commit on `main` |
 
 ## Known limitations
 
