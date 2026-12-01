@@ -104,13 +104,17 @@ java -cp "out:lib/*" ats.service.ICalExportControllerTest
 
 ## Part C traceability (UC1)
 
+The Patient asks for the appointment and agrees on a time with Administrative Staff. Staff sends the system operations in both SSDs. [Main success SSD](iteration2/analysis/ssd/so01-so03-uc1-request-appointment-success.svg) · [Extensions SSD](iteration2/analysis/ssd/so01-so03-uc1-request-appointment-extensions.svg)
+
 | UC1 step | System operation | Contract | Diagram | Code |
 |----------|------------------|----------|---------|------|
 | M1-M2, E1a, E2a | SO01 startBooking(patientKey) | CO1 | design/uc1/so01-start-booking | `BookingController.startBooking`, `PatientRegistry.findByKey` |
 | M3, E3a (include Search Availability) | SO26 searchAvailability(criteria) | Part B | Part B SSD | `AvailabilityService.searchAvailability` |
-| M4-M8, E5a, E5b | SO02 bookTimeSlot(timeSlot) | CO2 | design/uc1/so02-book-time-slot | `BookingController.bookTimeSlot`, `AppointmentRegistry.findOverlapping / book`, `Appointment(Patient, TimeSlot)`, `TimeSlot.isOpen / book`, `ActivityLog.record` |
+| M4-M8, E5a, E5b | SO02 bookTimeSlot(timeSlot, referralType) | CO2 | design/uc1/so02-book-time-slot | `BookingController.bookTimeSlot`, `AppointmentRegistry.findOverlapping / book`, `Appointment(Patient, TimeSlot, ReferralType)`, `TimeSlot.isOpen / book`, `ActivityLog.record` |
 | E*a | SO03 cancelBooking() | CO3 | design/uc1/so03-cancel-booking | `BookingController.cancelBooking` |
 | E1a (NC3 Register Patient) | SO18 registerPatient(...) | CO18 | design/uc1/so18-register-patient | `BookingController.registerPatient`, `PatientRegistry.register`, `Patient.addInsurance` |
+| E3a (W1 Add Patient to Waitlist) | SO27 addPatientToWaitlist(...) | CO27 | [Waitlist SSD](iteration2/analysis/ssd/so27-add-to-waitlist.svg) | design only |
+| E4a (R1 Inspect / Select Resources) | SO33 findAvailableResources(...), SO34 selectAppointmentResources(...) | CO33, CO34 | [Resource SSD](iteration2/analysis/ssd/so33-34-resources.svg) | design only |
 
 ## Iteration III – iCal export (Part 2, Elias)
 
