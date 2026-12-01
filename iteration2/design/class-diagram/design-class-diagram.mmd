@@ -1,3 +1,11 @@
+---
+config:
+  layout: elk
+  htmlLabels: false
+  theme: neutral
+  themeVariables:
+    fontFamily: Arial, sans-serif
+---
 classDiagram
     direction LR
 
@@ -19,6 +27,16 @@ classDiagram
         +registerPatient(firstName : String, lastName : String, dateOfBirth : LocalDate, phone : String, insurance : Insurance) Patient
         +getCurrentPatient() Patient
         -setCurrentPatient(p : Patient) void
+        -«design only» resourceSelectionSlot : TimeSlot [0..1]
+        +«design only» findAvailableResources(service : MedicalService, location : ClinicLocation, date : LocalDate, start : LocalTime, end : LocalTime) List~ResourceAvailability~
+        +«design only» selectAppointmentResources(slot : TimeSlot, units : Set~Resource~) void
+    }
+    class WaitlistController {
+        <<controller, W1–W4, design only>>
+        +addPatientToWaitlist(patientNumber : int, service : MedicalService, criteria : SearchCriteria, priority : int) WaitlistEntry
+        +findEligibleWaitlistedPatients(slot : TimeSlot, service : MedicalService) List~WaitlistEntry~
+        +recordWaitlistOfferOutcome(entry : WaitlistEntry, slot : TimeSlot, service : MedicalService, outcome : OfferOutcome, removeIfDeclined : boolean) WaitlistOffer
+        +changeWaitlistPriority(entry : WaitlistEntry, priority : int) void
     }
     class ConsultationController {
         <<controller, UC2, design only>>
@@ -52,14 +70,16 @@ classDiagram
         +getAll() List~Patient~
     }
     class AppointmentRegistry {
-        <<Part C, find from UC2>>
+        <<Part C>>
         +AppointmentRegistry(shared : List~Appointment~)
         +book(patient : Patient, slot : TimeSlot) Appointment
         +findOverlapping(patient : Patient, slot : TimeSlot) Appointment
         +findByPatient(patient : Patient) List~Appointment~
-        +find(appointmentId) Appointment
+        +«design only» find(appointmentId) Appointment
         +getAll() List~Appointment~
         -timesOverlap(a : TimeSlot, b : TimeSlot)$ boolean
+        +«design only» book(patient : Patient, slot : TimeSlot, service : MedicalService, units : Set~Resource~) Appointment
+        +«design only» isResourceAvailable(unit : Resource, date : LocalDate, start : LocalTime, end : LocalTime) boolean
     }
     class ActivityLog {
         <<Part C, UC1 and UC2>>
@@ -161,10 +181,10 @@ classDiagram
         +getFullName() String
         +getPhone() String
         +getDateOfBirth() LocalDate
-        +getClinicalRecord() ClinicalRecord
-        +findOpenReferral(s : MedSpecialty) Referral
-        +makeReferral(issuer, s, clinicalReason, receiver, date) Referral
-        +addReferral(r : Referral) void
+        +«design only» getClinicalRecord() ClinicalRecord
+        +«design only» findOpenReferral(s : MedSpecialty) Referral
+        +«design only» makeReferral(issuer, s, clinicalReason, receiver, date) Referral
+        +«design only» addReferral(r : Referral) void
     }
     class Insurance {
         -type : InsuranceType
@@ -221,14 +241,15 @@ classDiagram
         -status : AppointmentStatus
         -arrivalTime : LocalDateTime
         +Appointment(patient : Patient, slot : TimeSlot)
+        +«design only» Appointment(patient : Patient, slot : TimeSlot, service : MedicalService, units : Set~Resource~)
         +registerArrival() void
         +cancel() void
         +getPatient() Patient
         +getSlot() TimeSlot
         +getStatus() AppointmentStatus
-        +canStart(today : LocalDate) boolean
-        +isAssignedTo(h : HealthcareProfessional) boolean
-        +complete(c : Consultation) void
+        +«design only» canStart(today : LocalDate) boolean
+        +«design only» isAssignedTo(h : HealthcareProfessional) boolean
+        +«design only» complete(c : Consultation) void
     }
     class AppointmentStatus {
         <<enumeration>>
@@ -243,6 +264,69 @@ classDiagram
         -action : String
         -performedBy : String
         +ActivityRecord(timestamp : LocalDateTime, action : String, performedBy : String, patient : Patient)
+    }
+    class WaitingList {
+        <<design only>>
+        -name : String
+        +add(entry : WaitlistEntry) void
+        +rankCandidates(slot : TimeSlot, service : MedicalService) List~WaitlistEntry~
+    }
+    class WaitlistEntry {
+        <<design only>>
+        -requestDate : LocalDateTime
+        -priority : int
+        -status : WaitlistStatus
+        -fromDate : LocalDate [0..1]
+        -toDate : LocalDate [0..1]
+        +matches(slot : TimeSlot, service : MedicalService) boolean
+        +recordOffer(slot : TimeSlot, offeredAt : LocalDateTime, outcome : OfferOutcome, removeIfDeclined : boolean) WaitlistOffer
+        +changePriority(priority : int) void
+        +fulfill(appointment : Appointment) void
+    }
+    class WaitlistStatus {
+        <<enumeration, design only>>
+        WAITING
+        REMOVED
+        FULFILLED
+    }
+    class WaitlistOffer {
+        <<design only>>
+        -offeredAt : LocalDateTime
+        -outcome : OfferOutcome
+    }
+    class OfferOutcome {
+        <<enumeration, design only>>
+        ACCEPTED
+        DECLINED
+    }
+    class MedicalService {
+        <<design only>>
+        -name : String
+        -requiresReferral : boolean
+        +isSatisfiedBy(units : Set~Resource~) boolean
+    }
+    class ResourceRequirement {
+        <<design only>>
+        -resourceKind : ResourceKind
+        -quantity : int
+        +allows(unit : Resource) boolean
+    }
+    class Resource {
+        <<design only>>
+        -name : String
+        -kind : ResourceKind
+    }
+    class ResourceKind {
+        <<enumeration, design only>>
+        ROOM
+        EQUIPMENT
+        ROLE
+    }
+    class ResourceAvailability {
+        <<design only>>
+        -requirement : ResourceRequirement
+        -availableUnits : Set~Resource~
+        -shortfall : int
     }
     class ClinicalRecord {
         <<UC2, design only>>
@@ -262,6 +346,9 @@ classDiagram
         -status
     }
 
+    note for WaitlistOffer "Acceptance leaves the entry WAITING and the slot open.<br/>Successful booking can fulfil the linked entry."
+    note for Appointment "Successful booking allocates the selected resources.<br/>Each unit can serve one appointment at a time.<br/>Cancellation releases the allocations."
+
     %% ---------------- associations (navigability = arrow direction) ----------------
     ConsoleMenu "1" --> "1" BookingController
     ConsoleMenu "1" --> "1" AvailabilityService
@@ -274,6 +361,16 @@ classDiagram
     BookingController "0..*" --> "1" AppointmentRegistry : appointments
     BookingController "0..*" --> "1" ActivityLog : log
     BookingController "0..*" --> "0..1" Patient : currentPatient
+    BookingController "0..*" --> "0..1" MedicalService : pending service
+    BookingController "0..*" --> "0..*" Resource : staged selection
+    BookingController "0..*" --> "0..1" WaitlistEntry : pending fulfillment
+    BookingController ..> ResourceAvailability : returns
+    AppointmentRegistry ..> Resource : checks availability
+    WaitlistController "0..*" --> "1" WaitingList
+    WaitlistController ..> PatientRegistry
+    WaitlistController ..> AvailabilityService
+    WaitlistController ..> AppointmentRegistry
+    WaitlistController ..> ActivityLog
     ConsultationController "0..*" --> "1" AppointmentRegistry
     ConsultationController "0..*" --> "1" ActivityLog
     ConsultationController "0..*" --> "1" UserAccount : user
@@ -313,6 +410,23 @@ classDiagram
     Appointment "0..*" --> "1" TimeSlot : assigned to
     Appointment "1" --> "0..1" Consultation : results in
     Appointment "0..*" --> "1" AppointmentStatus
+    Appointment "0..*" --> "1" MedicalService : booked for
+    Appointment "0..*" --> "0..*" Resource : active allocations
+    WaitingList "1" *--> "0..*" WaitlistEntry : contains
+    WaitlistEntry "0..*" --> "1" Patient : for patient
+    WaitlistEntry "0..*" --> "1" MedicalService : requests service
+    WaitlistEntry "0..*" --> "0..1" HealthcareProfessional : requests professional
+    WaitlistEntry "0..*" --> "0..1" MedSpecialty : requests specialty
+    WaitlistEntry "1" *--> "0..*" WaitlistOffer : records offers
+    WaitlistEntry "0..1" --> "0..1" Appointment : fulfilled by
+    WaitlistOffer "0..*" --> "1" TimeSlot : offered slot
+    WaitlistEntry ..> WaitlistStatus
+    WaitlistOffer ..> OfferOutcome
+    MedicalService "1" *--> "0..*" ResourceRequirement : requires
+    ResourceRequirement "0..*" --> "0..*" Resource : permitted units
+    Resource "0..*" --> "1" ClinicLocation : based at
+    ResourceRequirement ..> ResourceKind
+    Resource ..> ResourceKind
     TimeSlot "0..*" --> "1" HealthcareProfessional : is for
     TimeSlot "0..*" --> "1" ClinicLocation : applies at
     TimeSlot "0..*" --> "1" SlotStatus
