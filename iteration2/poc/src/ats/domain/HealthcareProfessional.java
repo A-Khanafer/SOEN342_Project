@@ -17,7 +17,12 @@ public class HealthcareProfessional {
     private final List<MedSpecialty> specialties = new ArrayList<>();
 
     public HealthcareProfessional(String title, String firstName, String lastName, String licenseNumber, String professionType){
+        this(nextId, title, firstName, lastName, licenseNumber, professionType);
+        nextId++;
+    }
 
+    private HealthcareProfessional(int id, String title, String firstName, String lastName,
+                                   String licenseNumber, String professionType) {
         if (firstName == null || firstName.isBlank()){
             throw new IllegalArgumentException("First name is required");
         }
@@ -30,11 +35,16 @@ public class HealthcareProfessional {
         this.lastName = lastName.trim();
         this.licenseNumber = licenseNumber;
         this.professionType = professionType;
-        this.id = nextId;
-        nextId++;
-
+        this.id = id;
     }
 
+    public static HealthcareProfessional restore(int id, String title, String firstName, String lastName,
+                                                 String licenseNumber, String professionType) {
+        HealthcareProfessional professional =
+                new HealthcareProfessional(id, title, firstName, lastName, licenseNumber, professionType);
+        nextId = Math.max(nextId, id + 1);
+        return professional;
+    }
 
     public String getfName(){
         return firstName;

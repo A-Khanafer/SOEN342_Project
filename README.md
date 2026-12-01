@@ -53,11 +53,11 @@ All the code (Iteration II and III) is in `iteration2/poc`. It's one program tha
 
 ```bash
 cd iteration2/poc
-javac -cp "lib/*" -d out $(find src -name "*.java")
+javac --release 17 -cp "lib/*" -d out $(find src -name "*.java")
 java -cp "out:lib/*" ats.ui.ConsoleMenu
 ```
 
-The `lib/` folder has the libraries the project uses (ical4j for the calendar export), so you need `-cp "lib/*"` to compile and `-cp "out:lib/*"` to run. On Windows use `;` instead of `:`.
+The `lib/` folder contains the bundled dependencies, including iCal4j and Xerial SQLite JDBC 3.46.1.3. SQLite JDBC uses the existing SLF4J API and no-op provider. Use `-cp "lib/*"` to compile and `-cp "out:lib/*"` to run. On Windows use `;` as the classpath separator.
 
 Run it from `iteration2/poc` so the sample files in `data/` are found. `java -cp "out:lib/*" ats.App` runs Part B's availability self-check and `java -cp "out:lib/*" ats.io.CsvDemo` runs Part A's CSV demonstration.
 
@@ -65,11 +65,28 @@ Tests (plain Java, no JUnit):
 
 ```bash
 cd iteration2/poc
-javac -cp "lib/*" -d out $(find src test -name "*.java")
+javac --release 17 -cp "lib/*" -d out $(find src test -name "*.java")
 java -cp "out:lib/*" ats.service.BookingControllerTest
 java -cp "out:lib/*" ats.service.CsvBookingIntegrationTest
 java -cp "out:lib/*" ats.service.ICalExportControllerTest
+java -cp "out:lib/*" ats.persistence.SqlitePersistenceTest
 ```
+
+## Iteration III persistence (Part 1)
+
+The console initializes `data/ats.sqlite` from [the schema](iteration2/poc/data/schema.sql) and loads saved data at startup. It commits availability, registration, booking, cancellation and CSV import changes as they succeed, including related insurance, waitlist staging records and activity records. The console is designed for one running session per database. Keep database files local because they can contain patient information.
+
+To run the demo with a separate empty database, start the console from `iteration2/poc` with a new filename.
+
+```bash
+java -cp "out:lib/*" ats.ui.ConsoleMenu data/demo.sqlite
+```
+
+`SqliteDataMapper` keeps SQL out of the domain classes. Identity Fields retain IDs across restarts, and the mapper uses Identity Maps to reconnect shared objects on load. Foreign Key Mapping represents their references. The specialty join table uses Association Table Mapping, and insurance rows use Dependent Mapping. Slot occupancy is derived from the one non-cancelled appointment allowed per slot.
+
+For a new operation that changes existing persisted data, call the mapper save at the same boundary as the successful operation, before reporting success. This applies to calling the existing `Appointment.registerArrival()` from a future workflow. For a new entity, add its table and mapping, update the System Data Model and verify a restart. The current save path handles additions and appointment lifecycle changes.
+
+[System Data Model](iteration3/design/data-model/system-data-model.svg) ([Mermaid source](iteration3/design/data-model/system-data-model.mmd)) · [Persistence class diagram](iteration3/design/persistence/persistence-class-diagram.svg) ([Mermaid source](iteration3/design/persistence/persistence-class-diagram.mmd))
 
 ## Menu
 
@@ -88,6 +105,8 @@ java -cp "out:lib/*" ats.service.ICalExportControllerTest
 | 11 | Export appointments to a calendar file (.ics): by professional, patient or referral type | SO35 exportAppointmentsToICal |
 
 ## Demo script (about 5 minutes)
+
+Start with an empty database for the counts below.
 
 1. **Import from CSV** (7): press Enter three times to load the handout's sample files in order. Result: 8 slots, 4 booked appointments, 5 waiting list patients.
 2. **Search availability** (2): press Enter at every prompt. 4 open slots (the 4 booked ones are not shown).
