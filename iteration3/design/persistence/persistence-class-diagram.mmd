@@ -1,19 +1,26 @@
+---
+config:
+    layout: elk
+---
 classDiagram
-    direction LR
+    direction TB
 
     namespace Presentation {
         class ConsoleMenu {
+            -persistence : SqliteDataMapper
             +run() void
             -save() void
         }
     }
     namespace DataSource {
         class SqliteDataMapper {
+            -database : SqliteDatabase
             +SqliteDataMapper(file : Path)
-            +load(…) void
-            +save(ProfessionalRegistry, AvailabilityService, CsvImportExport, ActivityLog) void
+            +load(professionals : ProfessionalRegistry, availability : AvailabilityService, patients : List~Patient~, appointments : List~Appointment~, csv : CsvImportExport, activityLog : ActivityLog) void
+            +save(professionals : ProfessionalRegistry, availability : AvailabilityService, csv : CsvImportExport, activityLog : ActivityLog) void
         }
         class SqliteDatabase {
+            -SCHEMA : Path$
             -file : Path
             ~SqliteDatabase(file : Path)
             ~initialize() void
@@ -39,46 +46,74 @@ classDiagram
             +getAllSlots() List~TimeSlot~
         }
         class ActivityLog {
+            -records : List~ActivityRecord~
             +add(record : ActivityRecord) void
             +getAll() List~ActivityRecord~
         }
     }
     namespace CSV {
         class CsvImportExport {
+            -waitlistInfo : List~WaitlistPatientInfo~
             +getPatients() List~Patient~
             +getAppointments() List~Appointment~
             +getWaitlistPatientInfo() List~WaitlistPatientInfo~
             +addWaitlistPatientInfo(patient : Patient, referralType : String, description : String) void
         }
+        class WaitlistPatientInfo {
+            -patient : Patient
+            -referralType : String
+            -description : String
+        }
     }
     namespace Domain {
         class HealthcareProfessional {
             -id : int
+            -specialties : List~MedSpecialty~
             +getID() int
-            +restore(…)$ HealthcareProfessional
+            +restore(id : int, title : String, firstName : String, lastName : String, licenseNumber : String, professionType : String)$ HealthcareProfessional
         }
         class Patient {
             -patientNumber : int
+            -insurances : List~Insurance~
             +getPatientNumber() int
-            +restore(…)$ Patient
+            +restore(patientNumber : int, firstName : String, lastName : String, phone : String, dateOfBirth : LocalDate)$ Patient
         }
         class TimeSlot {
             -id : int
             -status : SlotStatus
             +getId() int
-            +restore(…)$ TimeSlot
+            +restore(id : int, professional : HealthcareProfessional, location : ClinicLocation, date : LocalDate, startTime : LocalTime, endTime : LocalTime, status : SlotStatus)$ TimeSlot
         }
         class Appointment {
             -id : int
             -status : AppointmentStatus
             -arrivalTime : LocalDateTime
             +getId() int
-            +restore(…)$ Appointment
+            +restore(id : int, patient : Patient, slot : TimeSlot, status : AppointmentStatus, arrivalTime : LocalDateTime)$ Appointment
+        }
+        class ClinicLocation {
+            -name : String
+            -address : String
+            -phone : String
+        }
+        class Insurance {
+            -type : InsuranceType
+            -number : String
+            -provider : String
+        }
+        class MedSpecialty {
+            -name : String
+        }
+        class ActivityRecord {
+            -timestamp : LocalDateTime
+            -action : String
+            -performedBy : String
+            -patient : Patient [0..1]
         }
     }
 
-    ConsoleMenu "1" --> "1" SqliteDataMapper : persistence
-    SqliteDataMapper "1" --> "1" SqliteDatabase : database
+    ConsoleMenu "0..1" --> "1" SqliteDataMapper : persistence
+    SqliteDataMapper "0..1" --> "1" SqliteDatabase : database
     SqliteDatabase ..> Connection : opens
     SqliteDataMapper ..> Connection : queries and transactions
     SqliteDataMapper ..> ProfessionalRegistry : loads and reads
@@ -89,6 +124,12 @@ classDiagram
     SqliteDataMapper ..> Patient : restores
     SqliteDataMapper ..> TimeSlot : restores
     SqliteDataMapper ..> Appointment : restores
+    SqliteDataMapper ..> ClinicLocation
+    SqliteDataMapper ..> Insurance
+    SqliteDataMapper ..> MedSpecialty
+    SqliteDataMapper ..> ActivityRecord
+    SqliteDataMapper ..> WaitlistPatientInfo
     Appointment "0..*" --> "1" Patient : patient
     Appointment "0..*" --> "1" TimeSlot : slot
     TimeSlot "0..*" --> "1" HealthcareProfessional : professional
+    TimeSlot "0..*" --> "1" ClinicLocation : location
