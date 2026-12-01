@@ -11,7 +11,7 @@
 | Updated use case diagram | [iteration3/analysis/use-case-diagram.svg](iteration3/analysis/use-case-diagram.svg) (PNG and PlantUML source alongside); changes and revised UC2 in [use-cases-iteration3.md](iteration3/analysis/use-cases-iteration3.md) |
 | Updated domain model (payments and prescriptions removed) | [iteration3/analysis/domain-model.svg](iteration3/analysis/domain-model.svg) (PNG and PlantUML source alongside) |
 | Updated UML class diagram | [iteration3/design/class-diagram/design-class-diagram.svg](iteration3/design/class-diagram/design-class-diagram.svg), notes in its [README](iteration3/design/class-diagram/README.md) |
-| System Data Model in UML | Part 1 (persistence), to be added |
+| System Data Model in UML | [iteration3/design/data-model/system-data-model.svg](iteration3/design/data-model/system-data-model.svg); persistence classes in [iteration3/design/persistence/](iteration3/design/persistence/persistence-class-diagram.svg) |
 | Sequence diagram for the sample export | [iteration3/design/ical-export/sd-so35-export-professional-ical.svg](iteration3/design/ical-export/sd-so35-export-professional-ical.svg) |
 | OCL constraints (the six business rules) | [iteration3/analysis/ocl-constraints.md](iteration3/analysis/ocl-constraints.md) |
 | Updated SSDs | UC2: [iteration3/analysis/ssd/so04-so07-uc2-conduct-consultation.svg](iteration3/analysis/ssd/so04-so07-uc2-conduct-consultation.svg); UC1 SO02 (referral type): [iteration2/analysis/ssd/](iteration2/analysis/ssd/); SO35: [iteration3/analysis/ssd/](iteration3/analysis/ssd/) |
@@ -26,7 +26,7 @@
 - **Referral type** saved with each appointment at booking (None or Specialist referral): `Appointment.referralType`, `bookTimeSlot(timeSlot, referralType)` (SO02, CO2). It is what "type of referral" means in the iCal export, and it is not the Referral of UC3.
 - **iCal export** with the Gateway pattern (Part 2), now also by referral type.
 - **Six OCL constraints**, each tested on example objects.
-- **Persistence** with SQLite (Part 1): to be added.
+- **Persistence** with SQLite (Part 1): Data Mapper, data saved after every successful change and loaded at startup. It also saves the referral type and additional notes; a database file from before these columns existed gets them added at startup.
 
 The Iteration II versions of the use case diagram and domain model stay in `iteration2/analysis/` for history; the Iteration III files above replace them.
 
@@ -84,7 +84,7 @@ java -cp "out:lib/*" ats.ui.ConsoleMenu data/demo.sqlite
 
 `SqliteDataMapper` keeps SQL out of the domain classes. Identity Fields retain IDs across restarts, and the mapper uses Identity Maps to reconnect shared objects on load. Foreign Key Mapping represents their references. The specialty join table uses Association Table Mapping, and insurance rows use Dependent Mapping. Slot occupancy is derived from the one non-cancelled appointment allowed per slot.
 
-For a new operation that changes existing persisted data, call the mapper save at the same boundary as the successful operation, before reporting success. This applies to calling the existing `Appointment.registerArrival()` from a future workflow. For a new entity, add its table and mapping, update the System Data Model and verify a restart. The current save path handles additions and appointment lifecycle changes.
+For a new operation that changes existing persisted data, call the mapper save at the same boundary as the successful operation, before reporting success. This applies to calling the existing `Appointment.registerArrival()` from a future workflow. For a new entity, add its table and mapping, update the System Data Model and verify a restart. The current save path handles additions and appointment lifecycle changes, including `Appointment.complete(additionalNotes)`.
 
 [System Data Model](iteration3/design/data-model/system-data-model.svg) ([Mermaid source](iteration3/design/data-model/system-data-model.mmd)) · [Persistence class diagram](iteration3/design/persistence/persistence-class-diagram.svg) ([Mermaid source](iteration3/design/persistence/persistence-class-diagram.mmd))
 

@@ -24,6 +24,7 @@ classDiagram
             -file : Path
             ~SqliteDatabase(file : Path)
             ~initialize() void
+            -addMissingAppointmentColumns(connection : Connection, statement : Statement)$ void
             ~open() Connection
             ~rollback(connection : Connection, cause : Throwable)$ void
         }
@@ -88,8 +89,10 @@ classDiagram
             -id : int
             -status : AppointmentStatus
             -arrivalTime : LocalDateTime
+            -referralType : ReferralType
+            -additionalNotes : String
             +getId() int
-            +restore(id : int, patient : Patient, slot : TimeSlot, status : AppointmentStatus, arrivalTime : LocalDateTime)$ Appointment
+            +restore(id : int, patient : Patient, slot : TimeSlot, status : AppointmentStatus, arrivalTime : LocalDateTime, referralType : ReferralType, additionalNotes : String)$ Appointment
         }
         class ClinicLocation {
             -name : String

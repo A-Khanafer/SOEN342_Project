@@ -59,6 +59,8 @@ classDiagram
         slot_id : INTEGER [FK]
         status : TEXT
         arrival_time : TEXT [nullable]
+        referral_type : TEXT [NONE or SPECIALIST_REFERRAL, default NONE]
+        additional_notes : TEXT [nullable]
     }
     class waitlist_patient_info {
         <<table>>
