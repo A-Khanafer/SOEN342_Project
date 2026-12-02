@@ -7,6 +7,7 @@ import ats.domain.HealthcareProfessional;
 import ats.domain.Insurance;
 import ats.domain.InsuranceType;
 import ats.domain.Patient;
+import ats.domain.ReferralType;
 import ats.domain.TimeSlot;
 import ats.ical.ICal4jGateway;
 
@@ -34,6 +35,7 @@ public class ICalExportControllerTest {
         startDateDefaultsToToday();
         existingFileIsRefused();
         realFileIsValidAndHasNoConfidentialData();
+        referralTypeExportHasOnlyThatTypeWithoutPatientNames();
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);
     }
@@ -84,6 +86,22 @@ public class ICalExportControllerTest {
     }
 
     // --- tests ----------------------------------------------------------------------------------
+
+    private static void referralTypeExportHasOnlyThatTypeWithoutPatientNames() throws IOException {
+        setUp();
+        LocalDate dec7 = LocalDate.of(2026, 12, 7);
+        appointments.book(emilie, new TimeSlot(tremblay, clinic, dec7, LocalTime.of(9, 0), LocalTime.of(9, 30)),
+                ReferralType.SPECIALIST_REFERRAL);
+        appointments.book(olivier, new TimeSlot(bouchard, clinic, dec7, LocalTime.of(9, 0), LocalTime.of(9, 30)),
+                ReferralType.SPECIALIST_REFERRAL).cancel();
+        book(olivier, tremblay, dec7, 10);   // referral type None
+        controller.exportAppointmentsToICal(ExportSelection.forReferralType(ReferralType.SPECIALIST_REFERRAL), DEC_1, missingFile());
+        check("referral type export has only the non-cancelled specialist referral", fake.received.size() == 1);
+        check("referral type export has no patient names", !fake.received.get(0).getSummary().contains("Lavoie"));
+        controller.exportAppointmentsToICal(ExportSelection.forReferralType(ReferralType.NONE), DEC_1, missingFile());
+        check("referral type None export has only the None appointment", fake.received.size() == 1
+                && fake.received.get(0).getStartTime().equals(LocalTime.of(10, 0)));
+    }
 
     private static void professionalExportHasOnlyTheirAppointmentsWithoutPatientNames() throws IOException {
         setUp();

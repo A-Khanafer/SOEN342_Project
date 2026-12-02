@@ -63,6 +63,8 @@ CREATE TABLE IF NOT EXISTS appointments (
     slot_id INTEGER NOT NULL REFERENCES time_slots(id),
     status TEXT NOT NULL CHECK (status IN ('BOOKED', 'ARRIVED', 'COMPLETED', 'CANCELLED')),
     arrival_time TEXT,
+    referral_type TEXT NOT NULL DEFAULT 'NONE' CHECK (referral_type IN ('NONE', 'SPECIALIST_REFERRAL')),
+    additional_notes TEXT,
     CHECK (status <> 'ARRIVED' OR arrival_time IS NOT NULL)
 );
 

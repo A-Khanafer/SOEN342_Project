@@ -5,7 +5,7 @@ One design sequence diagram per UC1 system operation, drawn from the revised con
 | Diagram | System operation | Contract | UC1 steps |
 |---------|------------------|----------|-----------|
 | [so01-start-booking](so01-start-booking.svg) | `startBooking(patientKey)` | CO1 | M1-M2, E1a, E2a |
-| [so02-book-time-slot](so02-book-time-slot.svg) | `bookTimeSlot(timeSlot)` | CO2 | M4-M8, E5a, E5b |
+| [so02-book-time-slot](so02-book-time-slot.svg) | `bookTimeSlot(timeSlot, referralType)` | CO2 | M4-M8, E5a, E5b |
 | [so03-cancel-booking](so03-cancel-booking.svg) | `cancelBooking()` | CO3 | E*a |
 | [so18-register-patient](so18-register-patient.svg) | `registerPatient(firstName, lastName, dateOfBirth, phone, insurance)` | CO18 | E1a (NC3 Register Patient) |
 
@@ -17,7 +17,8 @@ M3 is the included Search Availability (SO26, Part B): `AvailabilityService.sear
 |----------|-----------|-------------|
 | CO1 | No domain change; one match starts the booking for p | `PatientRegistry.findByKey` checks `getPatientNumber()` and `getPhone()`; `BookingController.setCurrentPatient(p)` |
 | CO1 E1a / E2a | Nothing changes | empty or several matches: `setCurrentPatient(null)` |
-| CO2 | Appointment a created | `AppointmentRegistry.book(p, ts)` creates `a : Appointment` |
+| CO2 | Appointment a created | `AppointmentRegistry.book(p, ts, rt)` creates `a : Appointment` |
+| CO2 | a.referralType became referralType (Iteration III) | constructor argument `rt`; NONE when none was given |
 | CO2 | a.status became BOOKED | `Appointment` constructor (Part B) |
 | CO2 | ts.status became BOOKED | `Appointment` sends `ts.book()` (Part B; package-private, so only an Appointment can occupy a slot) |
 | CO2 | p books a; a assigned to ts (and so to h and l) | constructor arguments `(p, ts)`; the TimeSlot holds the HealthcareProfessional and ClinicLocation |

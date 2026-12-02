@@ -28,11 +28,32 @@ final class SqliteDatabase {
                         statement.executeUpdate(sql);
                     }
                 }
+                addMissingAppointmentColumns(connection, statement);
                 connection.commit();
             } catch (SQLException e) {
                 rollback(connection, e);
                 throw e;
             }
+        }
+    }
+
+    /**
+     * Iteration III added two appointment columns. A database file made before that has the table
+     * without them (CREATE TABLE IF NOT EXISTS does not change an existing table), so add them.
+     */
+    private static void addMissingAppointmentColumns(Connection connection, Statement statement) throws SQLException {
+        java.util.Set<String> columns = new java.util.HashSet<>();
+        try (java.sql.ResultSet rows = connection.createStatement().executeQuery("PRAGMA table_info(appointments)")) {
+            while (rows.next()) {
+                columns.add(rows.getString("name"));
+            }
+        }
+        if (!columns.contains("referral_type")) {
+            statement.executeUpdate("ALTER TABLE appointments ADD COLUMN referral_type TEXT NOT NULL DEFAULT 'NONE' "
+                    + "CHECK (referral_type IN ('NONE', 'SPECIALIST_REFERRAL'))");
+        }
+        if (!columns.contains("additional_notes")) {
+            statement.executeUpdate("ALTER TABLE appointments ADD COLUMN additional_notes TEXT");
         }
     }
 

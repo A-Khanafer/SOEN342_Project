@@ -4,6 +4,32 @@
 - Elias Nasrallah (40233118)
 - Ryan Helou (40315563)
 
+## Iteration III: where everything is
+
+| Handout deliverable | Location |
+|---------------------|----------|
+| Updated use case diagram | [iteration3/analysis/use-case-diagram.svg](iteration3/analysis/use-case-diagram.svg) (PNG and PlantUML source alongside); changes and revised UC2 in [use-cases-iteration3.md](iteration3/analysis/use-cases-iteration3.md) |
+| Updated domain model (payments and prescriptions removed) | [iteration3/analysis/domain-model.svg](iteration3/analysis/domain-model.svg) (PNG and PlantUML source alongside) |
+| Updated UML class diagram | [iteration3/design/class-diagram/design-class-diagram.svg](iteration3/design/class-diagram/design-class-diagram.svg), notes in its [README](iteration3/design/class-diagram/README.md) |
+| System Data Model in UML | [iteration3/design/data-model/system-data-model.svg](iteration3/design/data-model/system-data-model.svg); persistence classes in [iteration3/design/persistence/](iteration3/design/persistence/persistence-class-diagram.svg) |
+| Sequence diagram for the sample export | [iteration3/design/ical-export/sd-so35-export-professional-ical.svg](iteration3/design/ical-export/sd-so35-export-professional-ical.svg) |
+| OCL constraints (the six business rules) | [iteration3/analysis/ocl-constraints.md](iteration3/analysis/ocl-constraints.md) |
+| Updated SSDs | UC2: [iteration3/analysis/ssd/so04-so07-uc2-conduct-consultation.svg](iteration3/analysis/ssd/so04-so07-uc2-conduct-consultation.svg); UC1 SO02 (referral type): [iteration2/analysis/ssd/](iteration2/analysis/ssd/); SO35: [iteration3/analysis/ssd/](iteration3/analysis/ssd/) |
+| Updated operation contracts | [iteration3/analysis/operation-contracts-iteration3.md](iteration3/analysis/operation-contracts-iteration3.md) (CO6 revised; CO19, CO20, CO23 retired); CO2 in [UC1-operation-contracts.pdf](iteration2/analysis/UC1-operation-contracts.pdf) (v2.1); CO35 in [ical-export.md](iteration3/analysis/ical-export.md) |
+| Updated interaction diagrams | UC1 SO02 [design/uc1/so02-book-time-slot.svg](iteration2/design/uc1/so02-book-time-slot.svg) (referral type); UC2 SO06 [design/uc2/so06-end-consultation.svg](iteration2/design/uc2/so06-end-consultation.svg) (additional notes) |
+| Final code | [iteration2/poc](iteration2/poc/) (see Running the PoC) |
+
+### What changed in Iteration III
+
+- **Payments and prescriptions removed** (Board of Directors' decision). Out of the use case diagram: NC5 Process Uninsured Payment and NC8 Issue Prescription. Out of the domain model: Invoice, Payment, Prescription, PrescriptionItem, Medication and `MedicalService.fee`. Retired contracts: CO19, CO20, CO23. UC2 lost extension 5a.
+- **Additional notes** when an appointment is closed and finalized: `Appointment.additionalNotes`, set by `endConsultation(additionalNotes)` (SO06, CO6) through `Appointment.complete(additionalNotes)`.
+- **Referral type** saved with each appointment at booking (None or Specialist referral): `Appointment.referralType`, `bookTimeSlot(timeSlot, referralType)` (SO02, CO2). It is what "type of referral" means in the iCal export, and it is not the Referral of UC3.
+- **iCal export** with the Gateway pattern (Part 2), now also by referral type.
+- **Six OCL constraints**, each tested on example objects.
+- **Persistence** with SQLite (Part 1): Data Mapper, data saved after every successful change and loaded at startup. It also saves the referral type and additional notes; a database file from before these columns existed gets them added at startup.
+
+The Iteration II versions of the use case diagram and domain model stay in `iteration2/analysis/` for history; the Iteration III files above replace them.
+
 ## Iteration II: where everything is
 
 | Handout deliverable | Location |
@@ -58,7 +84,7 @@ java -cp "out:lib/*" ats.ui.ConsoleMenu data/demo.sqlite
 
 `SqliteDataMapper` keeps SQL out of the domain classes. Identity Fields retain IDs across restarts, and the mapper uses Identity Maps to reconnect shared objects on load. Foreign Key Mapping represents their references. The specialty join table uses Association Table Mapping, and insurance rows use Dependent Mapping. Slot occupancy is derived from the one non-cancelled appointment allowed per slot.
 
-For a new operation that changes existing persisted data, call the mapper save at the same boundary as the successful operation, before reporting success. This applies to calling the existing `Appointment.registerArrival()` from a future workflow. For a new entity, add its table and mapping, update the System Data Model and verify a restart. The current save path handles additions and appointment lifecycle changes.
+For a new operation that changes existing persisted data, call the mapper save at the same boundary as the successful operation, before reporting success. This applies to calling the existing `Appointment.registerArrival()` from a future workflow. For a new entity, add its table and mapping, update the System Data Model and verify a restart. The current save path handles additions and appointment lifecycle changes, including `Appointment.complete(additionalNotes)`.
 
 [System Data Model](iteration3/design/data-model/system-data-model.svg) ([Mermaid source](iteration3/design/data-model/system-data-model.mmd)) · [Persistence class diagram](iteration3/design/persistence/persistence-class-diagram.svg) ([Mermaid source](iteration3/design/persistence/persistence-class-diagram.mmd))
 
@@ -68,7 +94,7 @@ For a new operation that changes existing persisted data, call the mapper save a
 |--------|-------------------|------------------|
 | 1 | Making Availability | SO25 createAvailability |
 | 2 | Searching for Availability | SO26 searchAvailability |
-| 3 | Booking an appointment (at the clinic or by phone) | SO01 startBooking, SO26, SO02 bookTimeSlot, SO03 cancelBooking |
+| 3 | Booking an appointment (at the clinic or by phone), with its referral type | SO01 startBooking, SO26, SO02 bookTimeSlot, SO03 cancelBooking |
 | 4 | Register a patient | SO18 registerPatient |
 | 5 | Find a patient by phone or patient number | SO01 lookup |
 | 6 | Cancel an appointment (frees the slot) | SO17 cancelAppointment |
@@ -76,7 +102,7 @@ For a new operation that changes existing persisted data, call the mapper save a
 | 8 | Export to CSV (the whole availability database) | SO32 exportAvailabilityCsv |
 | 9 | Show imported waiting list information | SO31 result |
 | 10 | Activity log | ActivityRecords from SO02, SO17, SO18 |
-| 11 | Export appointments to a calendar file (.ics) | SO35 exportAppointmentsToICal |
+| 11 | Export appointments to a calendar file (.ics): by professional, patient or referral type | SO35 exportAppointmentsToICal |
 
 ## Demo script (about 5 minutes)
 
@@ -93,6 +119,7 @@ Start with an empty database for the counts below.
 9. **Export to CSV** (8): type `availability-export.csv` and open the file: every slot, with BOOKED rows showing the patient. Exporting to the same name again is refused (no overwrite).
 10. **Waiting list information** (9) and **activity log** (10).
 11. **Bad input**: type `42`, an empty line, `2026-13-40`, `9h` or `abc` at any prompt. The program explains the format and continues.
+12. **Export by referral type** (11): book an appointment with referral type 2 (Specialist referral) in step 3 or 5, then choose 11, then 3, then 2, start date `2026-11-01`. Only that appointment is exported, without the patient's name.
 
 ## Part C traceability (UC1)
 
@@ -102,7 +129,7 @@ The Patient asks for the appointment and agrees on a time with Administrative St
 |----------|------------------|----------|---------|------|
 | M1-M2, E1a, E2a | SO01 startBooking(patientKey) | CO1 | design/uc1/so01-start-booking | `BookingController.startBooking`, `PatientRegistry.findByKey` |
 | M3, E3a (include Search Availability) | SO26 searchAvailability(criteria) | Part B | Part B SSD | `AvailabilityService.searchAvailability` |
-| M4-M8, E5a, E5b | SO02 bookTimeSlot(timeSlot) | CO2 | design/uc1/so02-book-time-slot | `BookingController.bookTimeSlot`, `AppointmentRegistry.findOverlapping / book`, `Appointment(Patient, TimeSlot)`, `TimeSlot.isOpen / book`, `ActivityLog.record` |
+| M4-M8, E5a, E5b | SO02 bookTimeSlot(timeSlot, referralType) | CO2 | design/uc1/so02-book-time-slot | `BookingController.bookTimeSlot`, `AppointmentRegistry.findOverlapping / book`, `Appointment(Patient, TimeSlot, ReferralType)`, `TimeSlot.isOpen / book`, `ActivityLog.record` |
 | E*a | SO03 cancelBooking() | CO3 | design/uc1/so03-cancel-booking | `BookingController.cancelBooking` |
 | E1a (NC3 Register Patient) | SO18 registerPatient(...) | CO18 | design/uc1/so18-register-patient | `BookingController.registerPatient`, `PatientRegistry.register`, `Patient.addInsurance` |
 | E3a (W1 Add Patient to Waitlist) | SO27 addPatientToWaitlist(...) | CO27 | [Waitlist SSD](iteration2/analysis/ssd/so27-add-to-waitlist.svg) | design only |
@@ -128,4 +155,18 @@ The Patient asks for the appointment and agrees on a time with Administrative St
 
 **Gateway pattern:** `ICal4jGateway` is the only class that uses the ical4j library. Everything else only knows the `ICalGateway` interface, so the library can be swapped without touching the domain.
 
-**Not done yet:** exporting by type of referral. Appointments don't save a referral type yet, so this is waiting on the team / TA (see the assumption in CO35).
+**By referral type:** done in Iteration III. Each appointment gets a referral type when it is booked (menu 3, Enter = None), and option 11 choice 3 exports all appointments of one type, without patient names.
+
+## Git tags
+
+The final commits of Iteration II and Iteration III are tagged (handout, "Notes on commits"):
+
+| Tag | Commit |
+|-----|--------|
+| `iter2` | merge of PR #4 (`0a479f3`), the last Iteration II commit |
+| `iter3` | the final Iteration III commit on `main` |
+
+## Known limitations
+
+- UC2 Conduct Consultation and UC3 Issue Referral are designed but not coded, so the console menu has no consultation step yet. The additional notes are in the domain class (`Appointment.complete(additionalNotes)`) and tested in `BookingControllerTest`.
+- The CSV files have no referral type column, so imported appointments get None.

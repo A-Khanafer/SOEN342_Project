@@ -151,7 +151,7 @@
         <mxCell id="c34" value="[4a: the service needs resources]" style="text;html=0;align=left;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="512" y="1119" width="525" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="c35" value="m5: bookTimeSlot(timeSlot)" style="text;html=0;align=center;verticalAlign=bottom;fontSize=11;whiteSpace=wrap;" vertex="1" parent="1">
+        <mxCell id="c35" value="m5: bookTimeSlot(timeSlot, referralType)" style="text;html=0;align=center;verticalAlign=bottom;fontSize=11;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="502" y="1201" width="541" height="15" as="geometry"/>
         </mxCell>
         <mxCell id="c36" value="" style="endArrow=block;endFill=1;html=0;rounded=0;" edge="1" parent="1">

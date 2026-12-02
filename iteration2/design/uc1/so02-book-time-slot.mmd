@@ -5,12 +5,13 @@ sequenceDiagram
     participant AR as appointments : AppointmentRegistry
     participant X as x : Appointment
     participant L as log : ActivityLog
-    Note over Staff,L: SO02 bookTimeSlot(ts). UC1 M4-M8, E5a, E5b. Contract CO2. p = currentPatient (set by SO01 or SO18)
-    Staff->>C: a := bookTimeSlot(ts)
+    Note over Staff,L: SO02 bookTimeSlot(ts, referralType). UC1 M4-M8, E5a, E5b. Contract CO2. p = currentPatient (set by SO01 or SO18)
+    Staff->>C: a := bookTimeSlot(ts, referralType)
     C->>TS: open := isOpen()
     alt not open (E5a)
         C-->>Staff: SlotUnavailableException, nothing recorded
     end
+    Note over C: rt := referralType, or NONE if none was given (Iteration III)
     C->>AR: conflict := findOverlapping(p, ts)
     loop for each x in the registry
         AR->>X: px := getPatient()
@@ -21,12 +22,12 @@ sequenceDiagram
     alt conflict != null (E5b)
         C-->>Staff: OverlappingAppointmentException(conflict), nothing recorded
     end
-    C->>AR: a := book(p, ts)
+    C->>AR: a := book(p, ts, rt)
     create participant A as a : Appointment
-    AR->>A: create(p, ts)
+    AR->>A: create(p, ts, rt)
     A->>TS: book()
     Note over TS: status := BOOKED
-    Note over A: status := BOOKED, patient := p, slot := ts
+    Note over A: status := BOOKED, patient := p, slot := ts, referralType := rt
     AR->>AR: add a to appointments
     C->>L: record(staffName, "appointment booked", p)
     create participant REC as ar : ActivityRecord

@@ -9,6 +9,7 @@ import ats.domain.Insurance;
 import ats.domain.InsuranceType;
 import ats.domain.MedSpecialty;
 import ats.domain.Patient;
+import ats.domain.ReferralType;
 import ats.domain.SlotStatus;
 import ats.domain.TimeSlot;
 import ats.io.CsvImportExport;
@@ -185,7 +186,8 @@ public final class SqliteDataMapper {
                 String arrival = rows.getString("arrival_time");
                 appointments.add(Appointment.restore(rows.getInt("id"), patients.get(rows.getInt("patient_number")),
                         slots.get(rows.getInt("slot_id")), AppointmentStatus.valueOf(rows.getString("status")),
-                        arrival == null ? null : LocalDateTime.parse(arrival)));
+                        arrival == null ? null : LocalDateTime.parse(arrival),
+                        ReferralType.valueOf(rows.getString("referral_type")), rows.getString("additional_notes")));
             }
         }
     }
@@ -296,10 +298,13 @@ public final class SqliteDataMapper {
 
     private static void saveAppointments(Connection connection, List<Appointment> appointments) throws SQLException {
         try (PreparedStatement statement = connection.prepareStatement("""
-                INSERT INTO appointments (id, patient_number, slot_id, status, arrival_time) VALUES (?, ?, ?, ?, ?)
-                ON CONFLICT (id) DO UPDATE SET status = excluded.status, arrival_time = excluded.arrival_time
+                INSERT INTO appointments (id, patient_number, slot_id, status, arrival_time, referral_type, additional_notes)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT (id) DO UPDATE SET status = excluded.status, arrival_time = excluded.arrival_time,
+                    additional_notes = excluded.additional_notes
                 WHERE appointments.status IS NOT excluded.status
                    OR appointments.arrival_time IS NOT excluded.arrival_time
+                   OR appointments.additional_notes IS NOT excluded.additional_notes
                 """)) {
             // Free cancelled slots in the index before writing any replacement bookings.
             for (Appointment appointment : appointments) {
@@ -318,7 +323,8 @@ public final class SqliteDataMapper {
 
     private static void queueAppointment(PreparedStatement statement, Appointment appointment) throws SQLException {
         queue(statement, appointment.getId(), appointment.getPatient().getPatientNumber(),
-                appointment.getSlot().getId(), appointment.getStatus().name(), dateText(appointment.getArrivalTime()));
+                appointment.getSlot().getId(), appointment.getStatus().name(), dateText(appointment.getArrivalTime()),
+                appointment.getReferralType().name(), appointment.getAdditionalNotes());
     }
 
     private static void saveWaitlist(Connection connection, List<WaitlistPatientInfo> waitlist) throws SQLException {

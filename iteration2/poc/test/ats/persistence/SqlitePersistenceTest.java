@@ -8,6 +8,7 @@ import ats.domain.Insurance;
 import ats.domain.InsuranceType;
 import ats.domain.MedSpecialty;
 import ats.domain.Patient;
+import ats.domain.ReferralType;
 import ats.domain.TimeSlot;
 import ats.io.CsvImportExport;
 import ats.service.ActivityLog;
@@ -41,6 +42,7 @@ public final class SqlitePersistenceTest {
             mapperRoundTrip(directory.resolve("mapper.sqlite"));
             consoleRestarts(directory.resolve("console test.sqlite"));
             csvRestarts(directory);
+            oldDatabaseGetsNewColumns(directory.resolve("old.sqlite"));
         } finally {
             try (var paths = Files.walk(directory)) {
                 for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) {
@@ -73,15 +75,15 @@ public final class SqlitePersistenceTest {
         Patient patient = initial.booking.registerPatient("Jo", "Example", LocalDate.of(1990, 4, 5),
                 "514-555-0102", new Insurance(InsuranceType.RAMQ, "DEMO-RAMQ", "RAMQ"));
         patient.addInsurance(new Insurance(InsuranceType.PRIVATE, null, "Test Insurance"));
-        Appointment booked = initial.booking.bookTimeSlot(first);
+        Appointment booked = initial.booking.bookTimeSlot(first, ReferralType.SPECIALIST_REFERRAL);
         initial.booking.startBooking(Integer.toString(patient.getPatientNumber()));
         try {
-            initial.booking.bookTimeSlot(overlapping);
+            initial.booking.bookTimeSlot(overlapping, ReferralType.NONE);
             throw new AssertionError("a patient could book overlapping appointments");
         } catch (OverlappingAppointmentException expected) {
             check(overlapping.isOpen(), "a rejected booking leaves the slot open");
         }
-        Appointment arrived = initial.booking.bookTimeSlot(next);
+        Appointment arrived = initial.booking.bookTimeSlot(next, ReferralType.NONE);
         arrived.registerArrival();
         LocalDateTime arrivalTime = arrived.getArrivalTime();
         initial.csv.addWaitlistPatientInfo(patient, "Test referral type", "Test description");
@@ -119,6 +121,9 @@ public final class SqlitePersistenceTest {
         check(restoredBooking.getId() == booked.getId() && restoredBooking.getSlot() == restoredFirst
                 && restoredBooking.getPatient() == restoredPatient && restoredBooking.getStatus() == AppointmentStatus.BOOKED,
                 "restore booking with shared patient and slot");
+        check(restoredBooking.getReferralType() == ReferralType.SPECIALIST_REFERRAL
+                && restoredArrival.getReferralType() == ReferralType.NONE
+                && restoredBooking.getAdditionalNotes() == null, "restore the referral type");
         check(restoredArrival.getStatus() == AppointmentStatus.ARRIVED && arrivalTime.equals(restoredArrival.getArrivalTime()),
                 "restore the exact arrival timestamp");
         check(restored.csv.getWaitlistPatientInfo().get(0).getPatient() == restoredPatient
@@ -127,16 +132,17 @@ public final class SqlitePersistenceTest {
         check(restored.log.getAll().get(0).getPatient() == restoredPatient
                 && restored.log.getAll().get(3).getPatient() == null, "restore log with optional shared patient");
 
-        rejectSql(file, "INSERT INTO appointments VALUES (1000, " + patient.getPatientNumber() + ", "
+        rejectSql(file, "INSERT INTO appointments (id, patient_number, slot_id, status, arrival_time) VALUES (1000, " + patient.getPatientNumber() + ", "
                 + first.getId() + ", 'BOOKED', NULL)");
         rejectSql(file, "INSERT INTO waitlist_patient_info VALUES (1000, 'unknown', 'unknown')");
         check(queryInt(file, "SELECT COUNT(*) FROM pragma_foreign_key_check") == 0, "foreign key integrity");
 
         restoredBooking.cancel();
         restored.appointments.set(1, Appointment.restore(restoredArrival.getId(), restoredPatient,
-                restoredArrival.getSlot(), AppointmentStatus.COMPLETED, arrivalTime));
+                restoredArrival.getSlot(), AppointmentStatus.COMPLETED, arrivalTime, ReferralType.NONE,
+                "Paid at the desk; see again in 2 weeks"));
         restored.booking.startBooking(Integer.toString(restoredPatient.getPatientNumber()));
-        Appointment replacement = restored.booking.bookTimeSlot(restoredFirst);
+        Appointment replacement = restored.booking.bookTimeSlot(restoredFirst, ReferralType.NONE);
         restored.save();
         State afterRebooking = new State(file);
         check(afterRebooking.appointments.get(0).getStatus() == AppointmentStatus.CANCELLED
@@ -144,6 +150,8 @@ public final class SqlitePersistenceTest {
                 && afterRebooking.appointments.get(2).getId() == replacement.getId()
                 && afterRebooking.appointments.get(0).getSlot() == afterRebooking.appointments.get(2).getSlot()
                 && !afterRebooking.appointments.get(2).getSlot().isOpen(), "restore history alongside the replacement");
+        check("Paid at the desk; see again in 2 weeks".equals(afterRebooking.appointments.get(1).getAdditionalNotes()),
+                "restore the additional notes of a closed appointment");
 
         afterRebooking.patients.add(new Patient("Must", "Rollback", "514-555-0198", null));
         afterRebooking.log.record("test staff", "bad reference", new Patient("Orphan", "Example", null, null));
@@ -162,7 +170,7 @@ public final class SqlitePersistenceTest {
         String changed = console(file,
                 "1", "new", "Dr.", "Ada", "Example", "Cardiology", "", "2027-01-04", "2027-01-04", "1", "09:00", "10:00", "30",
                 "4", "Alex", "Sample", "2000-01-02", "514-555-0100", "2", "Demo Plan", "",
-                "3", "1", "", "", "", "", "1", "0");
+                "3", "1", "", "", "", "", "1", "", "0");
         check(changed.contains("2 time slot(s) created") && changed.contains("Registered: #1 Alex Sample")
                 && changed.contains("Booked:"), changed);
 
@@ -180,7 +188,7 @@ public final class SqlitePersistenceTest {
         check(restarted.contains("CANCELLED | patient #1 Alex Sample") && restarted.contains("2 open time slot(s)")
                 && restarted.contains("appointment cancelled"), restarted);
 
-        String rebooked = console(file, "3", "2", "1", "", "", "1", "0");
+        String rebooked = console(file, "3", "2", "1", "", "", "1", "", "0");
         check(rebooked.contains("Booked:") && queryInt(file, "SELECT MAX(id) FROM appointments") == 2,
                 "resume appointment IDs and book a released slot: " + rebooked);
 
@@ -235,6 +243,26 @@ public final class SqlitePersistenceTest {
         check(count(file, "time_slots") == 1 && count(file, "appointments") == 1
                 && count(file, "waitlist_patient_info") == 1 && count(file, "professional_specialties") == 2
                 && count(file, "healthcare_professionals") == 1, "retain accepted changes and skip duplicate records");
+    }
+
+    /** A database file made before Iteration III gets the referral_type and additional_notes columns. */
+    private static void oldDatabaseGetsNewColumns(Path file) throws Exception {
+        try (Connection connection = new SqliteDatabase(file).open(); Statement statement = connection.createStatement()) {
+            statement.executeUpdate("""
+                    CREATE TABLE appointments (
+                        id INTEGER PRIMARY KEY CHECK (id > 0),
+                        patient_number INTEGER NOT NULL,
+                        slot_id INTEGER NOT NULL,
+                        status TEXT NOT NULL,
+                        arrival_time TEXT
+                    )""");
+            statement.executeUpdate("INSERT INTO appointments VALUES (1, 1, 1, 'BOOKED', NULL)");
+        }
+        new SqliteDatabase(file).initialize();
+        check(queryInt(file, "SELECT COUNT(*) FROM pragma_table_info('appointments') "
+                + "WHERE name IN ('referral_type', 'additional_notes')") == 2, "add the Iteration III columns");
+        check(queryInt(file, "SELECT COUNT(*) FROM appointments WHERE referral_type = 'NONE' "
+                + "AND additional_notes IS NULL") == 1, "old appointments get referral type NONE and no notes");
     }
 
     private static String console(Path file, String... lines) throws Exception {

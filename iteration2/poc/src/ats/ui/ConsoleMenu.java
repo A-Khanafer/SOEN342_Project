@@ -9,6 +9,7 @@ import ats.domain.Insurance;
 import ats.domain.InsuranceType;
 import ats.domain.MedSpecialty;
 import ats.domain.Patient;
+import ats.domain.ReferralType;
 import ats.domain.TimeSlot;
 import ats.ical.ICal4jGateway;
 import ats.io.CsvImportExport;
@@ -48,7 +49,8 @@ import java.util.Set;
 
 /**
  * Console menu that runs the whole PoC: Make Availability (SO25), Search Availability (SO26),
- * Request Appointment / booking (SO01-SO03, SO18), cancel (SO17), Import CSV (SO31), Export CSV (SO32).
+ * Request Appointment / booking (SO01-SO03, SO18), cancel (SO17), Import CSV (SO31), Export CSV (SO32),
+ * Export to iCal by professional, patient or referral type (SO35).
  * The menu is UI only: every system operation is delegated to a controller or service.
  * It owns the shared application state, so the CSV importer and the booking code see the same objects.
  */
@@ -255,8 +257,9 @@ public class ConsoleMenu {
                 println("No slot with that number.");
                 continue;
             }
+            ReferralType referralType = askReferralType(true);
             try {
-                Appointment a = booking.bookTimeSlot(open.get(index));
+                Appointment a = booking.bookTimeSlot(open.get(index), referralType);
                 save();
                 println("Booked: " + describe(a));
                 return;
@@ -388,7 +391,8 @@ public class ConsoleMenu {
         println("Export appointments to a calendar file (.ics).");
         println(" 1. A professional's appointments (patient names are not included)");
         println(" 2. A patient's appointments");
-        int kind = askInt("Choose", 1, 2);
+        println(" 3. All appointments with a type of referral (patient names are not included)");
+        int kind = askInt("Choose", 1, 3);
 
         ExportSelection selection;
         if (kind == 1) {
@@ -398,6 +402,8 @@ public class ConsoleMenu {
                 return;
             }
             selection = ExportSelection.forProfessional(h);
+        } else if (kind == 3) {
+            selection = ExportSelection.forReferralType(askReferralType(false));
         } else {
             Patient p = findPatient();
             if (p == null) {
@@ -530,7 +536,29 @@ public class ConsoleMenu {
 
     private static String describe(Appointment a) {
         return describe(a.getSlot()) + " | " + a.getStatus() + " | patient #" + a.getPatient().getPatientNumber()
-                + " " + a.getPatient().getFullName();
+                + " " + a.getPatient().getFullName() + " | referral: " + a.getReferralType()
+                + (a.getAdditionalNotes() == null ? "" : " | notes: " + a.getAdditionalNotes());
+    }
+
+    /** Asks for a referral type. When emptyMeansNone is true, pressing Enter gives None. */
+    private ReferralType askReferralType(boolean emptyMeansNone) {
+        ReferralType[] types = ReferralType.values();
+        for (int i = 0; i < types.length; i++) println(String.format(" %d. %s", i + 1, types[i].getLabel()));
+        if (emptyMeansNone) {
+            while (true) {
+                String s = ask("Referral type (Enter = None)");
+                if (s == null) throw new EndOfInput();
+                if (s.isBlank()) return ReferralType.NONE;
+                try {
+                    int n = Integer.parseInt(s.trim());
+                    if (n >= 1 && n <= types.length) return types[n - 1];
+                } catch (NumberFormatException e) {
+                    // fall through to the message below
+                }
+                println("Type a number from 1 to " + types.length + ", or press Enter for None.");
+            }
+        }
+        return types[askInt("Referral type", 1, types.length) - 1];
     }
 
     // ------------------------------------------------------------------ input helpers (bad input never crashes)

@@ -1,7 +1,7 @@
 ---
 title: "UC1: Request Appointment (revised for Iteration 2: booked directly by Administrative Staff)"
 subtitle: "SOEN 342 Appointment Tracking System, Part C (Ryan Helou)"
-date: "Version 2.0, November 19, 2026. Replaces the Iteration 1 version (iteration1/UC1-request-appointment.pdf)."
+date: "Version 2.1, December 1, 2026 (Iteration III: referral type at step 4). Replaces the Iteration 1 version (iteration1/UC1-request-appointment.pdf)."
 ---
 
 **Scope:** Appointment Tracking System
@@ -38,9 +38,9 @@ date: "Version 2.0, November 19, 2026. Replaces the Iteration 1 version (iterati
 1. A Patient asks the Administrative Staff for an appointment, at the front desk or by phone. The Administrative Staff enters the Patient's phone number or patient number to start the booking.
 2. The System identifies the Patient and shows the Patient's name and patient number.
 3. The Administrative Staff searches for open TimeSlots by HealthcareProfessional, MedSpecialty and/or date range (includes **Search Availability**). The System presents the open TimeSlots that match.
-4. The Administrative Staff agrees on one TimeSlot with the Patient and selects it.
+4. The Administrative Staff agrees on one TimeSlot with the Patient and selects it, giving the type of referral for the appointment (None or Specialist referral; None if not given). *(Iteration III)*
 5. The System verifies that the TimeSlot is still open and that the Patient has no other Appointment at an overlapping time.
-6. The System records an Appointment for the Patient in that TimeSlot with status BOOKED and marks the TimeSlot as BOOKED.
+6. The System records an Appointment for the Patient in that TimeSlot with status BOOKED and the given referral type, and marks the TimeSlot as BOOKED.
 7. The System saves an ActivityRecord of the booking.
 8. The System presents the Appointment details (Patient, HealthcareProfessional, ClinicLocation, date and time). The Administrative Staff gives them to the Patient.
 

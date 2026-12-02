@@ -3,6 +3,7 @@ package ats.service;
 import ats.domain.Appointment;
 import ats.domain.ClinicLocation;
 import ats.domain.Patient;
+import ats.domain.ReferralType;
 import ats.domain.TimeSlot;
 import ats.io.CsvImportExport;
 
@@ -44,7 +45,7 @@ public class CsvBookingIntegrationTest {
         List<Patient> maya = controller.startBooking("4385550203");
         check("waitlist patient found by phone and booking started", maya.size() == 1 && controller.getCurrentPatient() == maya.get(0));
         TimeSlot slot = availability.searchAvailability(SearchCriteria.any()).get(0);
-        Appointment a = controller.bookTimeSlot(slot);
+        Appointment a = controller.bookTimeSlot(slot, ReferralType.NONE);
         check("booking an imported slot works", a.getSlot() == slot && !slot.isOpen());
         check("booking is visible to the CSV export list", appointmentList.contains(a));
         check("3 open slots left", availability.searchAvailability(SearchCriteria.any()).size() == 3);
@@ -63,7 +64,7 @@ public class CsvBookingIntegrationTest {
         controller.startBooking("514-555-0101");
         boolean refused = false;
         try {
-            controller.bookTimeSlot(clash);
+            controller.bookTimeSlot(clash, ReferralType.NONE);
         } catch (OverlappingAppointmentException e) {
             refused = e.getConflict().getPatient().getLastName().equals("Lavoie");
         }
