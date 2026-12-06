@@ -14,9 +14,12 @@ This realizes system operation SO35 `exportAppointmentsToICal` (see [contract CO
 | AppointmentRegistry | Domain | Already exists. `getAll()` gives every appointment. |
 | Appointment | Domain | Already exists. New: `isExportableFrom(date)` and `toCalendarEvent(includePatientName)`. |
 | TimeSlot | Domain | Already exists. Gives the date, times, professional and location. |
-| CalendarEvent | Domain | Simple object with only what goes in the file: date, start, end, location, summary. |
+| HealthcareProfessional | Domain | Already exists. `matches(a)` compares it with `equals(p)`, and `toCalendarEvent` uses `getID()` for the event id and its name for the title. |
+| ClinicLocation | Domain | Already exists. `getName()` gives the location written in the event. |
+| CalendarEvent | Domain | Simple object with only what goes in the file: uid, date, start, end, location, summary. |
 | «interface» ICalGateway | Domain / technical boundary | `export(events, file)`: writes the .ics file and returns how many events were written. |
-| ICal4jGateway | Technical services | Implements ICalGateway. The only class that uses the iCal library. |
+| ICal4jGateway | Technical services | Implements ICalGateway. The only class that uses the iCal library. ConsoleMenu creates it and gives it to the controller. |
+| ExportResult | Domain | What the export returns: the file path and how many appointments were exported. The menu uses `getCount()` and `getFile()`. |
 
 ## Design decisions (GRASP)
 
@@ -31,5 +34,7 @@ CalendarEvent has no fields for RAMQ numbers, insurance or medical information, 
 
 ## Notes
 
+- The start date is read in ConsoleMenu (`askDate`). If the format is wrong it asks again, and an empty answer gives null, so the controller uses today. The controller never gets an invalid date.
+- If the file already exists, the controller refuses it before reading any appointment (the alt in the diagram) and the menu shows "Not exported".
 - The sample in the sequence diagram is a professional's calendar. Exporting a patient's calendar works the same way with `forPatient(p)`, and patient names are allowed.
 - Exporting by referral type uses `Appointment.getReferralType()`, set when the appointment is booked (CO2, Iteration III). Menu option 11, choice 3.
