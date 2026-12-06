@@ -19,9 +19,7 @@ classDiagram
         -staffName : String
         -persistence : SqliteDataMapper
         +ConsoleMenu(in : Scanner, staffName : String)
-        -ConsoleMenu(in : Scanner, staffName : String, databaseFile : Path)
         +run() void
-        -save() void
         +main(args : String[])$ void
     }
     class BookingController {
@@ -32,14 +30,15 @@ classDiagram
         +bookTimeSlot(ts : TimeSlot, referralType : ReferralType) Appointment
         +cancelBooking() void
         +registerPatient(firstName : String, lastName : String, dateOfBirth : LocalDate, phone : String, insurance : Insurance) Patient
-        +getCurrentPatient() Patient
-        -setCurrentPatient(p : Patient) void
+        +searchPatients(text : String) List~Patient~
+        +registerArrival(appointment : Appointment) void
+        +cancelAppointment(appointment : Appointment) void
         -«design only» resourceSelectionSlot : TimeSlot [0..1]
         +«design only» findAvailableResources(service : MedicalService, location : ClinicLocation, date : LocalDate, start : LocalTime, end : LocalTime) List~ResourceAvailability~
         +«design only» selectAppointmentResources(slot : TimeSlot, units : Set~Resource~) void
     }
     class WaitlistController {
-        <<controller, W1–W4, design only>>
+        <<controller, W1 to W4, design only>>
         +addPatientToWaitlist(patientNumber : int, service : MedicalService, criteria : SearchCriteria, priority : int) WaitlistEntry
         +findEligibleWaitlistedPatients(slot : TimeSlot, service : MedicalService) List~WaitlistEntry~
         +recordWaitlistOfferOutcome(entry : WaitlistEntry, slot : TimeSlot, service : MedicalService, outcome : OfferOutcome, removeIfDeclined : boolean) WaitlistOffer
@@ -60,10 +59,20 @@ classDiagram
         -currentPatient : Patient
         -currentIssuer : HealthcareProfessional
         +beginReferral(patientNumber : int) void
-        +issueReferral(medSpecialty : MedSpecialty, clinicalReason : String, receivingProfessional : HealthcareProfessional) Referral
+        +issueReferral(requestedSpecialty : MedSpecialty [0..1], clinicalReason : String, requestedProfessional : HealthcareProfessional [0..1], priority : ReferralPriority) Referral
         +cancelReferral() void
-        -retainContext(p : Patient, issuer : HealthcareProfessional) void
-        -clearReferralContext() void
+    }
+    class OverlappingAppointmentException {
+        <<exception>>
+        -conflict : Appointment
+        +OverlappingAppointmentException(conflict : Appointment)
+    }
+    class SlotUnavailableException {
+        <<exception>>
+        +SlotUnavailableException(message : String)
+    }
+    class RuntimeException {
+        <<Java>>
     }
 
     %% ---------------- pure fabrications ----------------
@@ -72,9 +81,9 @@ classDiagram
         +PatientRegistry(shared : List~Patient~)
         +findByKey(patientKey : String) List~Patient~
         +findByPhone(phone : String) List~Patient~
+        +search(text : String) List~Patient~
         +register(firstName : String, lastName : String, dateOfBirth : LocalDate, phone : String) Patient
         +findDuplicate(firstName : String, lastName : String, dateOfBirth : LocalDate) Patient
-        +getAll() List~Patient~
     }
     class AppointmentRegistry {
         <<Part C>>
@@ -84,8 +93,6 @@ classDiagram
         +findOverlapping(patient : Patient, slot : TimeSlot) Appointment
         +findByPatient(patient : Patient) List~Appointment~
         +«design only» find(appointmentId) Appointment
-        +getAll() List~Appointment~
-        -timesOverlap(a : TimeSlot, b : TimeSlot)$ boolean
         +«design only» book(patient : Patient, slot : TimeSlot, service : MedicalService, units : Set~Resource~) Appointment
         +«design only» isResourceAvailable(unit : Resource, date : LocalDate, start : LocalTime, end : LocalTime) boolean
     }
@@ -111,8 +118,6 @@ classDiagram
         <<Part 2>>
         -file : Path
         -count : int
-        +getFile() Path
-        +getCount() int
     }
     class ICalGateway {
         <<interface, Gateway, Part 2>>
@@ -131,12 +136,6 @@ classDiagram
         -endTime : LocalTime
         -location : String
         -summary : String
-        +getUid() String
-        +getDate() LocalDate
-        +getStartTime() LocalTime
-        +getEndTime() LocalTime
-        +getLocation() String
-        +getSummary() String
     }
 
     class SqliteDataMapper {
@@ -152,14 +151,12 @@ classDiagram
         -file : Path
         ~SqliteDatabase(file : Path)
         ~initialize() void
-        -addMissingAppointmentColumns(connection : Connection, statement : Statement)$ void
         ~open() Connection
         ~rollback(connection : Connection, cause : Throwable)$ void
     }
     class ActivityLog {
         <<Part C, UC1 and UC2>>
         +record(performedBy : String, action : String, patient : Patient) ActivityRecord
-        +getAll() List~ActivityRecord~
         +add(record : ActivityRecord) void
     }
     class AvailabilityService {
@@ -167,7 +164,6 @@ classDiagram
         +createAvailability(professional : HealthcareProfessional, location : ClinicLocation, startDate : LocalDate, endDate : LocalDate, pattern : RecurrencePattern, startTime : LocalTime, endTime : LocalTime, slotMinutes : int) List~TimeSlot~
         +searchAvailability(criteria : SearchCriteria) List~TimeSlot~
         +addSlot(slot : TimeSlot) void
-        +getAllSlots() List~TimeSlot~
     }
     class SearchCriteria {
         <<Part B>>
@@ -180,7 +176,6 @@ classDiagram
         <<Part B>>
         +findOrCreate(title : String, firstName : String, lastName : String, professionType : String) HealthcareProfessional
         +find(firstName : String, lastName : String) HealthcareProfessional
-        +getAll() List~HealthcareProfessional~
         +add(professional : HealthcareProfessional) void
     }
     class RecurrencePattern {
@@ -201,15 +196,17 @@ classDiagram
         +importAppointments(source : Path) ImportResult
         +importWaitlistPatients(source : Path) ImportResult
         +exportAvailability(destination : Path) int
-        +getWaitlistPatientInfo() List~WaitlistPatientInfo~
-        +getPatients() List~Patient~
-        +getAppointments() List~Appointment~
         +addWaitlistPatientInfo(patient : Patient, referralType : String, description : String) void
+    }
+    class CsvFile {
+        <<CSV utility, Part A>>
+        ~read(path : Path, required : String[], optional : String...)$ List~Map~
+        ~record(values : List~String~)$ String
     }
     class ImportResult {
         <<Part A>>
-        +getRowsImported() int
-        +getErrors() List~String~
+        ~rowsImported : int
+        ~errors : List~String~
     }
     class WaitlistPatientInfo {
         <<Part A>>
@@ -218,19 +215,17 @@ classDiagram
     }
     class UserAccount {
         <<UC2, design only>>
-        +getProfessional() HealthcareProfessional
         +hasClinicalAccess() boolean
     }
     class UserSession {
         <<UC3, design only>>
-        +getActor() String
         +canIssueReferral() boolean
-        +getProfessional() HealthcareProfessional
     }
     class ClinicRecords {
         <<UC3, design only>>
         +findPatient(patientNumber : int) Patient
         +isSpecialtyOffered(s : MedSpecialty) boolean
+        +isProfessionalAtClinic(professional : HealthcareProfessional) boolean
         +recordActivity(actor, patient : Patient, action : String) void
         +makeActivity(actor, patient : Patient, action : String) ActivityRecord
         +recordReferralAndActivity(p : Patient, r : Referral, ar : ActivityRecord) boolean
@@ -255,16 +250,9 @@ classDiagram
         +restore(patientNumber : int, firstName : String, lastName : String, phone : String, dateOfBirth : LocalDate)$ Patient
         +addInsurance(insurance : Insurance) void
         +getRamqNumber() String
-        +getInsurances() List~Insurance~
-        +getPatientNumber() int
-        +getFirstName() String
-        +getLastName() String
         +getFullName() String
-        +getPhone() String
-        +getDateOfBirth() LocalDate
-        +«design only» getClinicalRecord() ClinicalRecord
-        +«design only» findOpenReferral(s : MedSpecialty) Referral
-        +«design only» makeReferral(issuer, s, clinicalReason, receiver, date) Referral
+        +«design only» findOpenReferral(requestedSpecialty : MedSpecialty, requestedProfessional : HealthcareProfessional) Referral
+        +«design only» makeReferral(issuer, requestedSpecialty, clinicalReason, requestedProfessional, priority, date) Referral
         +«design only» addReferral(r : Referral) void
     }
     class Insurance {
@@ -286,10 +274,8 @@ classDiagram
         -licenseNumber : String
         -professionType : String
         +restore(id : int, title : String, firstName : String, lastName : String, licenseNumber : String, professionType : String)$ HealthcareProfessional
-        +getID() int
         +addSpecialty(s : MedSpecialty) void
         +hasSpecialty(s : MedSpecialty) boolean
-        +getSpecialties() List~MedSpecialty~
         +getFullName() String
     }
     class MedSpecialty {
@@ -307,16 +293,10 @@ classDiagram
         -id : int
         -status : SlotStatus
         +restore(id : int, professional : HealthcareProfessional, location : ClinicLocation, date : LocalDate, startTime : LocalTime, endTime : LocalTime, status : SlotStatus)$ TimeSlot
-        +getId() int
         +isOpen() boolean
         +overlaps(other : TimeSlot) boolean
         ~book() void
         ~release() void
-        +getDate() LocalDate
-        +getStartTime() LocalTime
-        +getEndTime() LocalTime
-        +getProfessional() HealthcareProfessional
-        +getLocation() ClinicLocation
     }
     class SlotStatus {
         <<enumeration>>
@@ -332,16 +312,9 @@ classDiagram
         +Appointment(patient : Patient, slot : TimeSlot)
         +Appointment(patient : Patient, slot : TimeSlot, referralType : ReferralType)
         +restore(id : int, patient : Patient, slot : TimeSlot, status : AppointmentStatus, arrivalTime : LocalDateTime, referralType : ReferralType, additionalNotes : String)$ Appointment
-        +getId() int
         +«design only» Appointment(patient : Patient, slot : TimeSlot, service : MedicalService, units : Set~Resource~)
         +registerArrival() void
         +cancel() void
-        +getPatient() Patient
-        +getSlot() TimeSlot
-        +getStatus() AppointmentStatus
-        +getArrivalTime() LocalDateTime
-        +getReferralType() ReferralType
-        +getAdditionalNotes() String
         +complete(additionalNotes : String) void
         +isExportableFrom(from : LocalDate) boolean
         +toCalendarEvent(includePatientName : boolean) CalendarEvent
@@ -352,7 +325,6 @@ classDiagram
         <<enumeration, Iteration III>>
         NONE
         SPECIALIST_REFERRAL
-        +getLabel() String
     }
     class AppointmentStatus {
         <<enumeration>>
@@ -442,15 +414,22 @@ classDiagram
         -diagnosis : String
     }
     class Referral {
-        <<UC3, design only>>
+        <<UC3, NC6, design only>>
         -issueDate : LocalDate
         -clinicalReason : String
-        -priority
-        -status
+        -priority : ReferralPriority
+        -status : ReferralStatus
+    }
+    class ExternalPhysician {
+        <<NC6, design only>>
+        -name : String
+        -licenseNumber : String
+        -contact : String
     }
 
     note for WaitlistOffer "Acceptance leaves the entry WAITING and the slot open.<br/>Successful booking can fulfil the linked entry."
     note for Appointment "Successful booking allocates the selected resources.<br/>Each unit can serve one appointment at a time.<br/>Cancellation releases the allocations."
+    note for Referral "Exactly one internal or external issuer (OCL 2).<br/>At least one requested specialty or professional (OCL 3).<br/>Initial status is PENDING."
 
     %% ---------------- associations (navigability = arrow direction) ----------------
     ConsoleMenu "1" --> "1" BookingController
@@ -468,6 +447,10 @@ classDiagram
     BookingController "0..*" --> "0..*" Resource : staged selection
     BookingController "0..*" --> "0..1" WaitlistEntry : pending fulfillment
     BookingController ..> ResourceAvailability : returns
+    BookingController ..> OverlappingAppointmentException : throws
+    BookingController ..> SlotUnavailableException : throws
+    RuntimeException <|-- OverlappingAppointmentException
+    RuntimeException <|-- SlotUnavailableException
     AppointmentRegistry ..> Resource : checks availability
     WaitlistController "0..*" --> "1" WaitingList
     WaitlistController ..> PatientRegistry
@@ -492,6 +475,7 @@ classDiagram
     CsvImportExport "0..*" --> "1" AvailabilityService
     CsvImportExport "0..*" --> "1" ProfessionalRegistry
     CsvImportExport "1" o--> "0..*" WaitlistPatientInfo
+    CsvImportExport ..> CsvFile : reads and formats rows
     CsvImportExport ..> ImportResult : creates
     WaitlistPatientInfo "0..*" --> "1" Patient
     SearchCriteria "0..*" --> "0..1" HealthcareProfessional
@@ -535,9 +519,11 @@ classDiagram
     TimeSlot "0..*" --> "1" SlotStatus
     HealthcareProfessional "0..*" --> "0..*" MedSpecialty : has
     ActivityRecord "0..*" --> "0..1" Patient : concerns
-    Referral "0..*" --> "1" HealthcareProfessional : issued by
-    Referral "0..*" --> "0..1" HealthcareProfessional : receiver
-    Referral "0..*" --> "1" MedSpecialty : requests specialty
+    Referral "0..*" --> "0..1" HealthcareProfessional : internalIssuer
+    Referral "0..*" --> "0..1" ExternalPhysician : externalIssuer
+    Referral "0..*" --> "0..1" HealthcareProfessional : requestedProfessional
+    Referral "0..*" --> "0..1" MedSpecialty : requestedSpecialty
+    Referral "0..1" --> "0..*" Appointment : results in
     ConsoleMenu "1" --> "1" ICalExportController
     ConsoleMenu ..> ExportSelection : creates
     ICalExportController "0..*" --> "1" AppointmentRegistry : appointments

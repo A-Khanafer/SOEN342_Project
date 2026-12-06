@@ -1,6 +1,6 @@
 # Iteration II system operations and contracts
 
-Sources: assignment pp. 2–5; Iteration I operation-contract PDF pp. 7–19; scenarios [W1–W4, C1–C2, R1](use-case-scenarios.md). Lecture 7: black-box system events; lecture 8: instance, attribute and association postconditions. References identify domain concepts, not Java objects in the public UI. FilePath, CsvKind, Priority, DateRange and result summaries are value types. Preconditions describe established context; the failures below are checks, not assumptions of success.
+Sources include the assignment (pp. 2 to 5), the Iteration I operation-contract PDF (pp. 7 to 19), and the brief scenarios. Lecture 7 covers black-box system events. Lecture 8 covers instance, attribute and association postconditions. References identify domain concepts in the UI. Path, Priority, DateRange and result summaries are value types. Preconditions describe established context. The system checks the failure conditions during each operation. [Brief scenarios](use-case-scenarios.md).
 
 SO01–SO24 retain their numbers. SO25/SO26 are reserved for Part B's making/searching availability; Part A starts at SO27. CO27 corresponds to SO27, etc. All new waitlist/resource operations are analysis specifications, not implemented CSV methods.
 
@@ -10,8 +10,8 @@ SO01–SO24 retain their numbers. SO25/SO26 are reserved for Part B's making/sea
 | SO28 `findEligibleWaitlistedPatients(slot, medicalService)` | [SO28](ssd/so28-find-eligible.svg) | W2; NC2 cancellation |
 | SO29 `recordWaitlistOfferOutcome(entry, slot, medicalService, outcome, removeIfDeclined)` | [SO29](ssd/so29-record-offer.svg) | W3 |
 | SO30 `changeWaitlistPriority(entry, priority)` | [SO30](ssd/so30-change-priority.svg) | W4 |
-| SO31 `importCsv(sourceFile, kind)` | [SO31](ssd/so31-import-csv.svg) | C1 |
-| SO32 `exportAvailabilityCsv(destinationFile)` | [SO32](ssd/so32-export-csv.svg) | C2 |
+| SO31 `importAvailability(source)`, `importAppointments(source)`, `importWaitlistPatients(source)` | [SO31](ssd/so31-import-csv.svg) | C1 |
+| SO32 `exportAvailability(destination)` | [SO32](ssd/so32-export-csv.svg) | C2 |
 | SO17 `cancelAppointment(appointment)` | [SO17 revised](ssd/so17-cancel-appointment.svg) | NC2; W2 |
 | SO33 `findAvailableResources(medicalService, clinicLocation, date, start, end)` | [Resource SSD](ssd/so33-34-resources.svg) | R1; UC1 M3–M5 |
 | SO34 `selectAppointmentResources(slot, resources: Sequence<ResourceRef>)` | [Resource SSD](ssd/so33-34-resources.svg) | R1; UC1 M4–M6 |
@@ -82,35 +82,41 @@ At most one non-cancelled Appointment occupies a slot. Cancelled appointments re
 
 **Failures:** Unknown/inactive entry or invalid priority: report the cause with no entry change. Reapplying the same valid priority has no additional business effect.
 
-## CO31 — Import CSV
+## CO31 Import CSV
 
-**Operation:** `importCsv(sourceFile: FilePath, kind: CsvKind)` where kind is AVAILABILITY, APPOINTMENTS or WAITLIST_PATIENTS. Part C dispatches to the corresponding public Java method.
+**Operations**
 
-**Cross-references:** SO31; C1; assignment pp. 4–5; `so31-import-csv.svg`; `ats.io.CsvImportExport`.
+- `importAvailability(source: Path): ImportResult`
+- `importAppointments(source: Path): ImportResult`
+- `importWaitlistPatients(source: Path): ImportResult`
 
-**Preconditions:** Identified authorized staff selected an import kind. Shared in-memory state exists (possibly empty). APPOINTMENTS input requires matching availability to have been imported/created; absence is checked per row.
+**Cross-references** SO31, C1, assignment pp. 4 to 5, and `ats.io.CsvImportExport`. [Import CSV SSD](ssd/so31-import-csv.svg).
 
-**Success/partial-success postconditions, for each accepted record:**
+**Preconditions** The system has identified authorized staff and has access to the shared dataset, which may be empty. `importAppointments` checks for matching availability in each row.
 
-1. Instances: AVAILABILITY created absent HealthcareProfessionals, MedSpecialties, ClinicLocations and TimeSlots. An extended BOOKED availability record with patient identity additionally created/reused Patient/Insurance and created an Appointment. APPOINTMENTS created/reused Patient/Insurance and created an Appointment for an existing slot. WAITLIST_PATIENTS created/reused Patient/Insurance; imported referral type/description were retained as unfinished input for staff completion, not a domain Referral or WaitlistEntry.
-2. Attributes: new slot date/start/end and initial OPEN status were set from validated input. Successful booked input set its slot to BOOKED through Appointment creation. New professional, patient and insurance values were set from available columns; absent birth dates/licences/contact fields remained unspecified. Existing immutable demographics were retained. No imported availability row changed an occupied slot to OPEN.
-3. Associations: slots were associated with their professional/location; specialties with their professional; insurance with its patient. Booked appointments were associated with the resolved patient and slot. No clinical/referral/resource associations were inferred from descriptive CSV text.
+**Postconditions for each accepted record**
 
-**Failures/report:** Unreadable/non-regular path, invalid UTF-8, bad CSV structure or missing/duplicate/unknown headers: file rejected before any rows were imported. Invalid required values, impossible dates/times, overlaps, conflicting identity or unmatched/occupied slots: row rejected with record number, other valid rows retained. Exact duplicate slots/bookings/information were skipped. Returned counts distinguish imported, skipped and rejected rows, new slots, appointments, patients and staged waitlist information. Header-only files return zero counts. This is a partial import, not a whole-file transaction.
+1. Instances. `importAvailability` created missing HealthcareProfessionals, MedSpecialties, ClinicLocations and TimeSlots. An extended BOOKED row with patient identity created or reused a Patient and any supplied Insurance and created an Appointment. `importAppointments` created or reused a Patient and any supplied Insurance and created an Appointment for an existing slot. `importWaitlistPatients` created or reused a Patient and any supplied Insurance and staged the referral type and description for staff completion. It created no Referral or WaitlistEntry.
+2. Attributes. Each new slot's date, start time and end time were set from the input and its initial status was OPEN. Creating an Appointment set its slot to BOOKED. New professional, patient and insurance values were set from the supplied columns. Existing immutable demographics were retained. An imported availability row never opened an occupied slot.
+3. Associations. Slots were linked to their professionals and locations. Specialties were linked to their professionals and insurance to its Patient. Each new Appointment was linked to its Patient and slot. The CSV text established no clinical, referral or resource associations.
 
-**PoC limits:** Identity is by registry name for professionals; patient RAMQ when present, otherwise normalized first/last name and telephone. Ambiguity/conflicting RAMQ is rejected. RAMQ absence is permitted. Optional private insurer/number is retained without inventing a policy number. Full-name appointment fields split at the first space unless explicit patient first/last columns are supplied; see CSV documentation. The sample cannot supply service/referral verification, ClinicalRecord creation, activity audits or resource allocations; those remain outside this importer.
+**Failures and result** An unreadable file, invalid UTF-8, bad CSV structure or missing, duplicate or unknown headers caused the file to be rejected before import. A row with invalid values, conflicting identity, an overlap or no usable slot was rejected with its record number. Other valid rows were retained. Exact duplicates were skipped. Each method returned an ImportResult with imported, skipped and rejected row totals, record errors, and counts of new slots, appointments, patients and staged waitlist records. A header-only file returned zero counts.
 
-## CO32 — Export availability CSV
+**PoC limits** Professionals are matched by registry name. Patients are matched by RAMQ number if present, or by normalized first name, last name and telephone. The system rejects ambiguous identities and conflicting RAMQ numbers. It keeps the optional private insurance details supplied in the file. Appointment rows with a full patient name split at the first space unless separate name columns are supplied. The importer leaves service and referral checks, clinical records, audits and resource allocations to their own operations.
 
-**Operation:** `exportAvailabilityCsv(destinationFile: FilePath)`.
+## CO32 Export availability CSV
 
-**Cross-references:** SO32; C2; assignment p. 4; `so32-export-csv.svg`; `ats.io.CsvImportExport.exportAvailability`.
+**Operation** `exportAvailability(destination: Path): int`
 
-**Preconditions:** Identified authorized staff requested an export; the shared in-memory dataset is accessible.
+**Cross-references** SO32, C2, assignment p. 4, and `ats.io.CsvImportExport.exportAvailability`. [Export Availability SSD](ssd/so32-export-csv.svg).
 
-**Success postconditions:** Instances: no domain instances were created/deleted. Attributes: no domain attributes were changed. Associations: none formed/broken. A UTF-8 CSV file was written containing every slot from the availability dataset (including BOOKED), its professional/specialties, date/start/end, location and occupancy. Booked rows included their patient's identity/contact and representable insurance for reusable occupancy import. Result: absolute file path and slot-record count. An empty dataset produces a header-only CSV.
+**Preconditions** The system has identified authorized staff and has access to the shared dataset.
 
-**Failures:** Missing/invalid destination, nonexistent/unwritable parent, existing destination, inconsistent occupied-slot/Appointment association or unrepresentable data: report an error, leaving domain state unchanged. File writing errors may leave an incomplete destination; discard it before retrying. Export represents availability and booking occupancy, not a complete backup of clinical/lifecycle/waitlist data.
+**Postconditions** No domain instances were created or deleted. No domain attributes were changed and no associations were formed or broken. A UTF-8 CSV file was written containing every slot, including BOOKED slots, with its professional, specialties, date, start and end times, location and occupancy. Booked rows included patient identity, contact and supported insurance fields for reimport. An empty dataset produced a header-only CSV.
+
+**Result** The operation returned the slot count. The console displayed the count and absolute file path.
+
+**Failures** An invalid or existing destination, a missing or unwritable parent directory, inconsistent slot occupancy or unsupported data caused an error with no domain changes. A write error may leave an incomplete file. The export covers availability and booking occupancy.
 
 ## Revised CO17 — Cancel appointment
 

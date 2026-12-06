@@ -1,0 +1,46 @@
+@startuml
+title UC3 Issue Referral\nTerminal failure paths
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam dpi 192
+
+actor "HealthcareProfessional" as HP
+actor "AdministrativeStaff" as Staff
+participant "System" as System
+
+alt E2a The requesting role cannot issue Referrals
+  Staff -> System : m1 / M1 beginReferral(patientNumber)
+  System --> Staff : Issuing a Referral is not authorized
+  note over Staff, System: Refusal logged. No Referral. UC3 ends.
+else E2b The issuer is authorized but the Patient is missing
+  HP -> System : m2 / M1 beginReferral(patientNumber)
+  System --> HP : Patient is not registered
+  note over HP, System: Refusal logged. No Referral. UC3 ends.
+else The issuer is authorized and the Patient is registered
+  HP -> System : m3 / M1 beginReferral(patientNumber)
+  note over HP, System: The System verifies the internal issuer and Patient at M2.
+  HP -> System : m4 / M3 issueReferral(requestedSpecialty, clinicalReason,\nrequestedProfessional, priority)
+  note over HP, System
+    The request gives a reason, a priority and at least one target.
+    When both targets are supplied, the professional has the specialty.
+  end note
+  alt E4a The requested target is unavailable at the clinic
+    System --> HP : The requested target is unavailable
+    note over HP, System: Refusal logged. No Referral. UC3 ends.
+  else E5a An open Referral already exists for that target
+    System --> HP : Duplicate refused. Existing Referral details shown.
+    note over HP, System
+      The System checks by specialty when supplied or by professional alone.
+      The existing Referral is kept. Refusal logged. UC3 ends.
+    end note
+  else E6a The save fails
+    System --> HP : Referral could not be recorded
+    note over HP, System
+      No Referral or its links were saved. Earlier audits were kept.
+      The E6a audit is unspecified (CO9). UC3 ends.
+    end note
+  end
+end
+@enduml

@@ -53,7 +53,7 @@ context Referral
     not (self.internalIssuer->notEmpty() and self.externalIssuer->notEmpty())
 ```
 
-The referring professional is either a clinic professional (`internalIssuer`, UC3) or an external physician (`externalIssuer`, NC6 Record External Referral). Both ends are optional, so the handout's rule says at least one is present. The second invariant writes the model note `{exactly one internal or external issuer}`: a referral never has two issuers. Together they mean exactly one (the same as `xor`).
+Each Referral has exactly one issuer. UC3 links the clinic's HealthcareProfessional through `internalIssuer`. NC6 Record External Referral links the ExternalPhysician through `externalIssuer`. Each end is optional on its own. The two invariants together require exactly one of the ends to be present.
 
 | Case | HasReferringProfessional | SingleReferringProfessional |
 |------|--------------------------|-----------------------------|
@@ -72,7 +72,7 @@ context Referral
     self.requestedSpecialty->notEmpty() or self.requestedProfessional->notEmpty()
 ```
 
-The "or" is inclusive, as in the model note `{requests specialty, professional, or both}`. The diagram shows both ends as 0..1, which alone would allow neither; this explicit invariant closes that gap, as the handout asks. This rule is about the Referral object only. It does not involve `Appointment.referralType`, which is a label chosen at booking for selecting appointments (SO35) and not a Referral.
+The "or" is inclusive. `requestedSpecialty` and `requestedProfessional` each have multiplicity 0..1. At least one must be present. In UC3, the requested professional must have the requested specialty when both are supplied. A Referral can lead to zero or more Appointments. `Appointment.referralType` is a separate booking field used by SO35.
 
 | Case | Expected | Result |
 |------|----------|--------|

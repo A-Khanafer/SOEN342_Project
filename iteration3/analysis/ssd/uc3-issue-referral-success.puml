@@ -1,0 +1,45 @@
+@startuml
+title UC3 Issue Referral\nSuccess, correction and cancellation
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam dpi 192
+
+actor "HealthcareProfessional" as HP
+participant "System" as System
+
+HP -> System : m1 / M1 beginReferral(patientNumber)
+note over HP, System
+  M2 verifies the internal issuer and registered Patient.
+  The System opens the referral context.
+end note
+
+loop Referral is unfinished
+  alt E*a The professional cancels before M6
+    HP -> System : m2 / E*a cancelReferral()
+    note over HP, System: The draft is discarded and UC3 ends.
+  else The professional submits the details
+    HP -> System : m3 / M3 issueReferral(requestedSpecialty, clinicalReason,\nrequestedProfessional, priority)
+    alt E3a Missing clinical reason
+      System --> HP : Enter the clinical reason
+      note over HP, System: The System logs the refusal. Resume at M3.
+    else Missing priority or requested target
+      System --> HP : Give a priority and a specialty or professional
+      note over HP, System: The System logs the refusal. Resume at M3.
+    else E3c The requested professional lacks the requested specialty
+      System --> HP : Choose another professional or keep the specialty alone
+      note over HP, System: The System logs the refusal. Resume at M3.
+    else The target is offered, no open duplicate exists and the save succeeds
+      note over HP, System
+        E3b checks the specialty match when both targets are supplied.
+        M4 checks clinic availability. M5 checks for an open duplicate.
+        M6 records the Referral with the issuer, Patient, and supplied targets.
+        The reason, date and priority are saved. The initial status is PENDING.
+        M7 logs the successful issuance.
+      end note
+      System --> HP : M8 Referral recorded and details shown
+    end
+  end
+end
+@enduml
