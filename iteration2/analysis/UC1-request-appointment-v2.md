@@ -1,7 +1,7 @@
 ---
 title: "UC1: Request Appointment (revised for Iteration 2: booked directly by Administrative Staff)"
 subtitle: "SOEN 342 Appointment Tracking System, Part C (Ryan Helou)"
-date: "Version 2.1, December 1, 2026 (Iteration III: referral type at step 4). Replaces the Iteration 1 version (iteration1/UC1-request-appointment.pdf)."
+date: "Version 2.1, December 1, 2026 (Iteration III: referral type at step 4). Replaces the Iteration 1 version (archives/iteration1/UC1-request-appointment.pdf)."
 ---
 
 **Scope:** Appointment Tracking System

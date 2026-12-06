@@ -1,6 +1,6 @@
 # Design class diagram, Iteration III
 
-[design-class-diagram.svg](design-class-diagram.svg) (source `design-class-diagram.mmd`, PNG alongside). It starts from the Iteration II diagram in `iteration2/design/class-diagram/` as corrected for the TA feedback (PR #7: Waitlist and Resource design classes added) and adds the changes below.
+[design-class-diagram.svg](design-class-diagram.svg) (source `design-class-diagram.mmd`, PNG alongside). It starts from the Iteration II diagram (now in `archives/iteration2/design/class-diagram/`) as corrected for the TA feedback (PR #7: Waitlist and Resource design classes added) and adds the changes below.
 
 ## Changes from Iteration II
 

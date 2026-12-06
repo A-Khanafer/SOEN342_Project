@@ -4,7 +4,7 @@ subtitle: "SOEN 342 Appointment Tracking System, Part C (Ryan Helou)"
 date: "Version 2.1, December 1, 2026 (Iteration III: CO2 referral type; replaces CO1 to CO3 from Iteration 1)"
 ---
 
-Contracts describe conceptual state changes in terms of the updated domain model (iteration2/analysis/domain-model.svg; Iteration III version with Appointment.referralType: iteration3/analysis/domain-model.svg), in the same format as the Iteration 1 contracts and Part A's operation-contracts.md. SO01 corresponds to CO1, SO02 to CO2, SO03 to CO3. Instances, attributes and associations not named are unchanged. M = main step, E = extension of the revised UC1 (UC1-request-appointment-v2.pdf). SSDs: ssd/so01-so03-uc1-request-appointment-*.
+Contracts describe conceptual state changes in terms of the updated domain model (iteration3/analysis/domain-model.svg), in the same format as the Iteration 1 contracts and Part A's operation-contracts.md. SO01 corresponds to CO1, SO02 to CO2, SO03 to CO3. Instances, attributes and associations not named are unchanged. M = main step, E = extension of the revised UC1 (UC1-request-appointment-v2.pdf). SSDs: ssd/so01-so03-uc1-request-appointment-*.
 
 # System operations of UC1
 

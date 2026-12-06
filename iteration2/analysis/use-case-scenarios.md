@@ -1,6 +1,6 @@
 # Iteration II use-case additions
 
-The three critical use cases remain UC1 Request Appointment, UC2 Conduct Consultation and UC3 Issue Referral. NC1–NC9 retain the names and behavior in `iteration1/non_critical_usecases.md`. The updated diagram is [use-case-diagram.svg](use-case-diagram.svg).
+The three critical use cases remain UC1 Request Appointment, UC2 Conduct Consultation and UC3 Issue Referral. NC1–NC9 retain the names and behavior in `iteration1/non_critical_usecases.md`. The final use case diagram is [use-case-diagram.svg](../../iteration3/analysis/use-case-diagram.svg).
 
 ## Existing scenario changes
 

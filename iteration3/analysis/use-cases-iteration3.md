@@ -1,6 +1,6 @@
 # Iteration III: use case changes
 
-Use case diagram: [use-case-diagram.svg](use-case-diagram.svg) (PNG alongside, PlantUML source [use-case-diagram.puml](use-case-diagram.puml)). It replaces `iteration2/analysis/use-case-diagram.svg`.
+Use case diagram: [use-case-diagram.svg](use-case-diagram.svg) (PNG alongside, PlantUML source [use-case-diagram.puml](use-case-diagram.puml)). It replaces the Iteration II diagram, now in `archives/iteration2/analysis/use-case-diagram.svg`.
 
 ## What changed and why
 
