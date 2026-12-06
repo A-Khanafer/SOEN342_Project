@@ -15,15 +15,15 @@ Critical use cases: UC1 Request Appointment, UC2 Conduct Consultation and UC3 Is
 | Use case diagram | [iteration3/analysis/use-case-diagram.svg](iteration3/analysis/use-case-diagram.svg) (PNG and PlantUML source in the same folder) |
 | Domain model | [iteration3/analysis/domain-model.svg](iteration3/analysis/domain-model.svg) (PNG and PlantUML source in the same folder) |
 | Fully dressed scenarios | UC1: [UC1-request-appointment-v2.pdf](iteration2/analysis/UC1-request-appointment-v2.pdf). UC2: [UC2-conduct-consultation-v2.pdf](iteration3/analysis/UC2-conduct-consultation-v2.pdf). UC3: [UC3-issue-referral.pdf](iteration1/UC3-issue-referral.pdf) |
-| Non-critical use cases | [non_critical_usecases.md](iteration1/non_critical_usecases.md), [use-case-scenarios.md](iteration2/analysis/use-case-scenarios.md) (waitlist, CSV, resources) and the changes in [use-cases-iteration3.md](iteration3/analysis/use-cases-iteration3.md) |
-| SSDs | UC1: [iteration2/analysis/ssd/](iteration2/analysis/ssd/) (SO01 to SO03, success and extensions). UC2: [so04-so07-uc2-conduct-consultation.svg](iteration3/analysis/ssd/so04-so07-uc2-conduct-consultation.svg). UC3: in [SOEN342-SSDs-and-Operation-Contracts.pdf](iteration1/SOEN342-SSDs-and-Operation-Contracts.pdf). Availability, waitlist, CSV and resources: [iteration2/analysis/ssd/](iteration2/analysis/ssd/). iCal export: [iteration3/analysis/ssd/](iteration3/analysis/ssd/) |
-| Operation contracts | UC1: [UC1-operation-contracts.pdf](iteration2/analysis/UC1-operation-contracts.pdf). SO17 and SO27 to SO34: [operation-contracts.md](iteration2/analysis/operation-contracts.md). Changed and retired in Iteration III: [operation-contracts-iteration3.md](iteration3/analysis/operation-contracts-iteration3.md). iCal export (CO35): [ical-export.md](iteration3/analysis/ical-export.md). The rest: [SOEN342-SSDs-and-Operation-Contracts.pdf](iteration1/SOEN342-SSDs-and-Operation-Contracts.pdf) |
-| Interaction diagrams | UC1: [iteration2/design/uc1](iteration2/design/uc1/). UC2: [iteration2/design/uc2](iteration2/design/uc2/). UC3: [iteration2/design/uc3](iteration2/design/uc3/). Each folder has a README with our GRASP notes |
-| Class diagram | [iteration3/design/class-diagram/design-class-diagram.svg](iteration3/design/class-diagram/design-class-diagram.svg), notes in its [README](iteration3/design/class-diagram/README.md) |
+| Non-critical use cases | [non_critical_usecases.pdf](iteration1/non_critical_usecases.pdf), [use-case-scenarios.pdf](iteration2/analysis/use-case-scenarios.pdf) (waitlist, CSV, resources) and the changes in [use-cases-iteration3.pdf](iteration3/analysis/use-cases-iteration3.pdf) |
+| SSDs | UC1: [iteration2/analysis/ssd/](iteration2/analysis/ssd/) (SO01 to SO03, success and extensions). UC2: [so04-so07-uc2-conduct-consultation.svg](iteration3/analysis/ssd/so04-so07-uc2-conduct-consultation.svg). UC3: in [ssds-and-operation-contracts-final.pdf](iteration3/analysis/ssds-and-operation-contracts-final.pdf). Availability, waitlist, CSV and resources: [iteration2/analysis/ssd/](iteration2/analysis/ssd/). iCal export: [iteration3/analysis/ssd/](iteration3/analysis/ssd/) |
+| Operation contracts | UC1: [UC1-operation-contracts.pdf](iteration2/analysis/UC1-operation-contracts.pdf). SO17 and SO27 to SO34: [operation-contracts.pdf](iteration2/analysis/operation-contracts.pdf). Changed and retired in Iteration III: [operation-contracts-iteration3.pdf](iteration3/analysis/operation-contracts-iteration3.pdf). iCal export (CO35): [ical-export.pdf](iteration3/analysis/ical-export.pdf). The rest: [ssds-and-operation-contracts-final.pdf](iteration3/analysis/ssds-and-operation-contracts-final.pdf) |
+| Interaction diagrams | UC1: [iteration2/design/uc1](iteration2/design/uc1/). UC2: [iteration2/design/uc2](iteration2/design/uc2/). UC3: [iteration2/design/uc3](iteration2/design/uc3/). Each folder has a PDF with our GRASP notes (uc1-design-notes.pdf, uc2-design-notes.pdf, uc3-design-notes.pdf) |
+| Class diagram | [iteration3/design/class-diagram/design-class-diagram.svg](iteration3/design/class-diagram/design-class-diagram.svg), notes in [class-diagram-notes.pdf](iteration3/design/class-diagram/class-diagram-notes.pdf) |
 | System data model | [iteration3/design/data-model/system-data-model.svg](iteration3/design/data-model/system-data-model.svg) |
 | Persistence classes | [iteration3/design/persistence/persistence-class-diagram.svg](iteration3/design/persistence/persistence-class-diagram.svg) |
 | Sequence diagram for the iCal export | [iteration3/design/ical-export/sd-so35-export-professional-ical.svg](iteration3/design/ical-export/sd-so35-export-professional-ical.svg) |
-| OCL constraints | [iteration3/analysis/ocl-constraints.md](iteration3/analysis/ocl-constraints.md) |
+| OCL constraints | [iteration3/analysis/ocl-constraints.pdf](iteration3/analysis/ocl-constraints.pdf) |
 | Code | [iteration2/poc](iteration2/poc/) (see Running the PoC below) |
 
 ## What changed in Iteration III
@@ -129,7 +129,7 @@ The Patient asks for the appointment and agrees on a time with Administrative St
 
 | What | Where |
 |------|-------|
-| Use case and operation contract CO35 | [iteration3/analysis/ical-export.md](iteration3/analysis/ical-export.md) |
+| Use case and operation contract CO35 | [iteration3/analysis/ical-export.pdf](iteration3/analysis/ical-export.pdf) |
 | SSD SO35 | [iteration3/analysis/ssd/so35-export-appointments-ical.svg](iteration3/analysis/ssd/so35-export-appointments-ical.svg) |
 | Sequence diagram for the sample export + design notes | [iteration3/design/ical-export/](iteration3/design/ical-export/) |
 | Code | `ICalExportController`, `ExportSelection`, `ExportResult`, `ICalGateway` (in `service`), `ICal4jGateway` (in `ical`), `CalendarEvent` (in `domain`) |
