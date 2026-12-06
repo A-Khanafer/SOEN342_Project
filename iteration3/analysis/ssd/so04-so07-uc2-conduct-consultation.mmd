@@ -1,18 +1,30 @@
 sequenceDiagram
-    title SSD UC2 Conduct Consultation (Iteration III): SO04 to SO07
+    title SSD UC2 Conduct Consultation (success and failure scenarios)
     actor HP as Healthcare Professional
     participant S as :System
     HP->>S: SO04 startConsultation(appointment)
-    S-->>HP: Patient's ClinicalRecord (or refusal, E2a / E2b / E3a)
+    alt appointment found, BOOKED or ARRIVED, assigned to this professional, role allows clinical info
+        S-->>HP: Patient's ClinicalRecord
+    else E2a: appointment not found, or not BOOKED or ARRIVED (for example cancelled)
+        S-->>HP: appointment can't be used for a consultation (use case ends)
+    else E2b: appointment assigned to a different professional
+        S-->>HP: refused (the refused attempt is recorded)
+    else E3a: role has no access to clinical info
+        S-->>HP: refused (the refused attempt is recorded)
+    end
     loop until the notes are complete (M5, E5b follow-up resumes here)
         HP->>S: SO05 enterConsultationNotes(reasonForVisit, findings, diagnosis)
         S-->>HP: notes accepted
     end
     alt close and finalize the appointment (M6 to M10)
         HP->>S: SO06 endConsultation(additionalNotes)
-        S-->>HP: Consultation recorded, Appointment completed
+        alt saved
+            S-->>HP: Consultation recorded, Appointment completed
+        else E7a: the system can't save the Consultation
+            S-->>HP: problem reported, nothing recorded, Appointment stays BOOKED or ARRIVED
+        end
     else abandon before M7 (E*a)
         HP->>S: SO07 abandonConsultation()
         S-->>HP: consultation abandoned
     end
-    Note over HP,S: additionalNotes: optional free text (Board decision).<br/>Replaces Issue Prescription (old E5a) and Process Uninsured Payment.<br/>Fees paid or medication advice are written there as text.
+    Note over HP,S: additionalNotes: optional free text (Board decision).<br/>Replaces Issue Prescription (old E5a) and Process Uninsured Payment.
