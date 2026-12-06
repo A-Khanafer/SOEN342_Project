@@ -70,21 +70,23 @@ SOEN 342 Appointment Tracking System, Iteration III
 
 ### CO9 issueReferral
 
-**Operation** `issueReferral(medSpecialty: MedSpecialtyRef, clinicalReason: Text, receivingProfessional: Optional<HealthcareProfessionalRef>)`
+**Operation**\
+`issueReferral(requestedSpecialty: Optional<MedSpecialtyRef>, clinicalReason: Text,`\
+`requestedProfessional: Optional<HealthcareProfessionalRef>, priority: ReferralPriority)`
 
 **Cross references** UC3 M3 to M8, E3a.1, E3b.1, E3c.1, E4a.1, E5a.1 and E6a.1. SO09.
 
-**Preconditions** SO08 established context for registered Patient p and authorized issuing HealthcareProfessional h. The references identify existing MedSpecialty s and, if supplied, an existing HealthcareProfessional receiver.
+**Preconditions** SO08 established context for registered Patient p and authorized issuing HealthcareProfessional h.
 
 **Postconditions**
 
-1. Instances. On success, a Referral r and an ActivityRecord ar were created. On E3a, E3c, E4a or E5a refusal, only ar was created. Nothing was deleted.
-2. Attributes. On success, r.clinicalReason was set to clinicalReason and r.issueDate to today's date. Initial priority and status were unspecified. On success or one of those refusals, ar.timestamp recorded the attempt time, ar.action recorded the outcome, and ar.performedBy identified the actor.
-3. Associations. On success, p was associated with r through concerns, h was associated with r through refers, and r was associated with s through requests specialty. If a receiver was supplied, r was associated with the receiver through requests professional. No ExternalPhysician issuer was linked. On success or one of those refusals, ar was associated with p through concerns.
+1. Instances. On success, a Referral r and an ActivityRecord ar were created. On validation failure or an E5a duplicate refusal, only ar was created. Nothing was deleted.
+2. Attributes. On success, r.clinicalReason and r.priority were set to the supplied values, r.issueDate was set to today's date, and r.status was set to PENDING. On success or refusal, ar.timestamp, ar.action and ar.performedBy recorded the attempt time, outcome and actor when ar was created.
+3. Associations. On success, p was linked to r through concerns and h was linked as r's internalIssuer. The supplied specialty, professional, or both were linked as requestedSpecialty and requestedProfessional. On success or an audited refusal, ar was linked to p through concerns.
 
-**Failures** E3a asks for a missing reason and returns to M3. E3c asks for another receiver or none if the receiver lacks the specialty, then returns to M3. E4a ends the use case if the specialty is unavailable. E5a presents the existing open Referral and ends the use case. E6a reports a save failure and ends the use case. No new Referral or links were recorded on failure. Earlier audits remained. The source leaves the E6a audit unresolved.
+**Failures** E3a asks for a missing reason and returns to M3. A missing priority or missing target also returns to M3. E3c asks for a different professional or for the specialty alone if the professional lacks the requested specialty. E4a ends the use case if the requested target is unavailable at the clinic. E5a presents the existing open Referral and ends the use case. E6a reports a save failure and ends the use case. No new Referral or its links were saved on failure. Earlier audits remained. The E6a audit is unspecified.
 
-**Notes** The system checks the reason, any receiver's specialty, specialty availability, and whether an open duplicate exists. Specialty availability requires a HealthcareProfessional with s who practises at a ClinicLocation. A matching optional receiver continues at M4 (E3b). Success presents r without booking an Appointment. The source leaves the meaning of open undefined.
+**Notes** At least one target is required. If both are supplied, the professional must have the specialty (E3b). The system checks that a requested professional practises at the clinic and that a requested specialty is offered there. The duplicate check uses the specialty when supplied, or the professional when that is the only target. PENDING referrals count as open. The new Referral can lead to zero or more Appointments. CO21 covers external issuers.
 
 \newpage
 
@@ -233,8 +235,8 @@ SOEN 342 Appointment Tracking System, Iteration III
 **Postconditions**
 
 1. Instances. On accepted recording with a resolved issuer, Referral r and ActivityRecord ar were created. ExternalPhysician e was created if new. Otherwise the existing e was reused.
-2. Attributes. r.issueDate, r.clinicalReason and r.priority were set to the supplied values, and r.status was set to pending. A new e received physician.name, licenseNumber and contact. An existing e kept its values. ar.timestamp recorded the event time, ar.action described the recording, and ar.performedBy identified the actor.
-3. Associations. p was associated with r through concerns and e was associated with r through refers. If supplied, r was associated with requestedSpecialty through requests specialty, requestedProfessional through requests professional, or both. ar was associated with p through concerns. No internal issuer association was formed.
+2. Attributes. r.issueDate, r.clinicalReason and r.priority were set to the supplied values, and r.status was set to PENDING. A new e received physician.name, licenseNumber and contact. An existing e kept its values. ar.timestamp recorded the event time, ar.action described the recording, and ar.performedBy identified the actor.
+3. Associations. p was associated with r through concerns and e was linked as r's externalIssuer. The supplied specialty, professional, or both were linked as requestedSpecialty and requestedProfessional. ar was associated with p through concerns.
 
 **Failures** Duplicate external Referrals, unresolved physicians, invalid targets and save failure behavior are unspecified.
 

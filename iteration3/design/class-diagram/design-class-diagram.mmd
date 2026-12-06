@@ -60,7 +60,7 @@ classDiagram
         -currentPatient : Patient
         -currentIssuer : HealthcareProfessional
         +beginReferral(patientNumber : int) void
-        +issueReferral(medSpecialty : MedSpecialty, clinicalReason : String, receivingProfessional : HealthcareProfessional) Referral
+        +issueReferral(requestedSpecialty : MedSpecialty [0..1], clinicalReason : String, requestedProfessional : HealthcareProfessional [0..1], priority : ReferralPriority) Referral
         +cancelReferral() void
         -retainContext(p : Patient, issuer : HealthcareProfessional) void
         -clearReferralContext() void
@@ -231,6 +231,7 @@ classDiagram
         <<UC3, design only>>
         +findPatient(patientNumber : int) Patient
         +isSpecialtyOffered(s : MedSpecialty) boolean
+        +isProfessionalAtClinic(professional : HealthcareProfessional) boolean
         +recordActivity(actor, patient : Patient, action : String) void
         +makeActivity(actor, patient : Patient, action : String) ActivityRecord
         +recordReferralAndActivity(p : Patient, r : Referral, ar : ActivityRecord) boolean
@@ -263,8 +264,8 @@ classDiagram
         +getPhone() String
         +getDateOfBirth() LocalDate
         +«design only» getClinicalRecord() ClinicalRecord
-        +«design only» findOpenReferral(s : MedSpecialty) Referral
-        +«design only» makeReferral(issuer, s, clinicalReason, receiver, date) Referral
+        +«design only» findOpenReferral(requestedSpecialty : MedSpecialty, requestedProfessional : HealthcareProfessional) Referral
+        +«design only» makeReferral(issuer, requestedSpecialty, clinicalReason, requestedProfessional, priority, date) Referral
         +«design only» addReferral(r : Referral) void
     }
     class Insurance {
@@ -442,15 +443,22 @@ classDiagram
         -diagnosis : String
     }
     class Referral {
-        <<UC3, design only>>
+        <<UC3, NC6, design only>>
         -issueDate : LocalDate
         -clinicalReason : String
-        -priority
-        -status
+        -priority : ReferralPriority
+        -status : ReferralStatus
+    }
+    class ExternalPhysician {
+        <<NC6, design only>>
+        -name : String
+        -licenseNumber : String
+        -contact : String
     }
 
     note for WaitlistOffer "Acceptance leaves the entry WAITING and the slot open.<br/>Successful booking can fulfil the linked entry."
     note for Appointment "Successful booking allocates the selected resources.<br/>Each unit can serve one appointment at a time.<br/>Cancellation releases the allocations."
+    note for Referral "Exactly one internal or external issuer (OCL 2).<br/>At least one requested specialty or professional (OCL 3).<br/>Initial status is PENDING."
 
     %% ---------------- associations (navigability = arrow direction) ----------------
     ConsoleMenu "1" --> "1" BookingController
@@ -535,9 +543,11 @@ classDiagram
     TimeSlot "0..*" --> "1" SlotStatus
     HealthcareProfessional "0..*" --> "0..*" MedSpecialty : has
     ActivityRecord "0..*" --> "0..1" Patient : concerns
-    Referral "0..*" --> "1" HealthcareProfessional : issued by
-    Referral "0..*" --> "0..1" HealthcareProfessional : receiver
-    Referral "0..*" --> "1" MedSpecialty : requests specialty
+    Referral "0..*" --> "0..1" HealthcareProfessional : internalIssuer
+    Referral "0..*" --> "0..1" ExternalPhysician : externalIssuer
+    Referral "0..*" --> "0..1" HealthcareProfessional : requestedProfessional
+    Referral "0..*" --> "0..1" MedSpecialty : requestedSpecialty
+    Referral "0..1" --> "0..*" Appointment : results in
     ConsoleMenu "1" --> "1" ICalExportController
     ConsoleMenu ..> ExportSelection : creates
     ICalExportController "0..*" --> "1" AppointmentRegistry : appointments

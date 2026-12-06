@@ -168,8 +168,9 @@ note bottom of Appointment
 end note
 note bottom of Referral
   {exactly one internal or external issuer}
-  {requests specialty, professional, or both}
-  UC3 issues internal referrals only.
+  {at least one requested specialty or professional}
+  Initial status is PENDING.
+  UC3 records internal issuers. NC6 records external issuers.
 end note
 note bottom of WaitlistEntry
   {professional, specialty, or date range supplied}

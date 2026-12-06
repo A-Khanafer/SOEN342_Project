@@ -2,12 +2,12 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <!-- Title: G Pages: 1 -->
-<svg width="2420pt" height="1251pt"
- viewBox="0.00 0.00 2419.70 1251.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="2459pt" height="1251pt"
+ viewBox="0.00 0.00 2458.70 1251.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 1229.6)">
 <title>G</title>
-<polygon fill="white" stroke="transparent" points="-21.6,21.6 -21.6,-1229.6 2398.1,-1229.6 2398.1,21.6 -21.6,21.6"/>
-<text text-anchor="start" x="731.25" y="-1192.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00">Iteration III conceptual domain model (payments and prescriptions removed per the Board&#39;s decision)</text>
+<polygon fill="white" stroke="transparent" points="-21.6,21.6 -21.6,-1229.6 2437.1,-1229.6 2437.1,21.6 -21.6,21.6"/>
+<text text-anchor="start" x="750.75" y="-1192.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00">Iteration III conceptual domain model (payments and prescriptions removed per the Board&#39;s decision)</text>
 <!-- Patient -->
 <g id="node1" class="node">
 <title>Patient</title>
@@ -48,23 +48,23 @@
 <!-- Appointment -->
 <g id="node8" class="node">
 <title>Appointment</title>
-<polygon fill="#fafafa" stroke="transparent" points="492,-438 492,-552 655,-552 655,-438 492,-438"/>
-<polygon fill="#e8eef7" stroke="transparent" points="493.5,-527 493.5,-551 654.5,-551 654.5,-527 493.5,-527"/>
-<polyline fill="none" stroke="#333333" points="493.5,-527 654.5,-527 "/>
-<text text-anchor="start" x="534.5" y="-537.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Appointment</text>
-<text text-anchor="start" x="498.5" y="-513.2" font-family="Helvetica,sans-Serif" font-size="11.00">status: AppointmentStatus</text>
-<text text-anchor="start" x="498.5" y="-491.2" font-family="Helvetica,sans-Serif" font-size="11.00">arrivalTime [0..1]</text>
-<text text-anchor="start" x="498.5" y="-469.2" font-family="Helvetica,sans-Serif" font-size="11.00">referralType: ReferralType</text>
-<text text-anchor="start" x="498.5" y="-447.2" font-family="Helvetica,sans-Serif" font-size="11.00">additionalNotes: Text [0..1]</text>
-<polygon fill="none" stroke="#333333" points="492,-438 492,-552 655,-552 655,-438 492,-438"/>
+<polygon fill="#fafafa" stroke="transparent" points="491,-438 491,-552 654,-552 654,-438 491,-438"/>
+<polygon fill="#e8eef7" stroke="transparent" points="492.5,-527 492.5,-551 653.5,-551 653.5,-527 492.5,-527"/>
+<polyline fill="none" stroke="#333333" points="492.5,-527 653.5,-527 "/>
+<text text-anchor="start" x="533.5" y="-537.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Appointment</text>
+<text text-anchor="start" x="497.5" y="-513.2" font-family="Helvetica,sans-Serif" font-size="11.00">status: AppointmentStatus</text>
+<text text-anchor="start" x="497.5" y="-491.2" font-family="Helvetica,sans-Serif" font-size="11.00">arrivalTime [0..1]</text>
+<text text-anchor="start" x="497.5" y="-469.2" font-family="Helvetica,sans-Serif" font-size="11.00">referralType: ReferralType</text>
+<text text-anchor="start" x="497.5" y="-447.2" font-family="Helvetica,sans-Serif" font-size="11.00">additionalNotes: Text [0..1]</text>
+<polygon fill="none" stroke="#333333" points="491,-438 491,-552 654,-552 654,-438 491,-438"/>
 </g>
 <!-- Patient&#45;&#45;Appointment -->
 <g id="edge2" class="edge">
 <title>Patient&#45;&#45;Appointment:nw</title>
-<path fill="none" stroke="#444444" d="M356.85,-1087.85C332.31,-1001.81 291.79,-813.17 358.5,-676 397.54,-595.73 453.38,-615.12 516.5,-552"/>
+<path fill="none" stroke="#444444" d="M356.89,-1087.87C332.41,-1001.86 292,-813.27 358.5,-676 397.27,-595.98 452.63,-614.87 515.5,-552"/>
 <text text-anchor="middle" x="339" y="-829.8" font-family="Helvetica,sans-Serif" font-size="9.00">books</text>
-<text text-anchor="middle" x="453.71" y="-554.91" font-family="Helvetica,sans-Serif" font-size="9.00">appointments 0..*</text>
-<text text-anchor="middle" x="380.41" y="-1027.23" font-family="Helvetica,sans-Serif" font-size="9.00">patient 1</text>
+<text text-anchor="middle" x="452.71" y="-554.95" font-family="Helvetica,sans-Serif" font-size="9.00">appointments 0..*</text>
+<text text-anchor="middle" x="380.49" y="-1027.26" font-family="Helvetica,sans-Serif" font-size="9.00">patient 1</text>
 </g>
 <!-- ClinicalRecord -->
 <g id="node9" class="node">
@@ -90,24 +90,24 @@
 <!-- Referral -->
 <g id="node11" class="node">
 <title>Referral</title>
-<polygon fill="#fafafa" stroke="transparent" points="1068,-912 1068,-994 1159,-994 1159,-912 1068,-912"/>
-<polygon fill="#e8eef7" stroke="transparent" points="1069.5,-971 1069.5,-993 1158.5,-993 1158.5,-971 1069.5,-971"/>
-<polygon fill="none" stroke="#333333" points="1069.5,-971 1069.5,-993 1158.5,-993 1158.5,-971 1069.5,-971"/>
-<text text-anchor="start" x="1089" y="-980.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Referral</text>
-<polygon fill="none" stroke="#333333" points="1069.5,-913 1069.5,-971 1158.5,-971 1158.5,-913 1069.5,-913"/>
-<text text-anchor="start" x="1074.5" y="-957.2" font-family="Helvetica,sans-Serif" font-size="11.00">issueDate</text>
-<text text-anchor="start" x="1074.5" y="-945.2" font-family="Helvetica,sans-Serif" font-size="11.00">clinicalReason</text>
-<text text-anchor="start" x="1074.5" y="-933.2" font-family="Helvetica,sans-Serif" font-size="11.00">priority</text>
-<text text-anchor="start" x="1074.5" y="-921.2" font-family="Helvetica,sans-Serif" font-size="11.00">status</text>
-<polygon fill="none" stroke="#333333" points="1068,-912 1068,-994 1159,-994 1159,-912 1068,-912"/>
+<polygon fill="#fafafa" stroke="transparent" points="1069,-912 1069,-994 1160,-994 1160,-912 1069,-912"/>
+<polygon fill="#e8eef7" stroke="transparent" points="1070.5,-971 1070.5,-993 1159.5,-993 1159.5,-971 1070.5,-971"/>
+<polygon fill="none" stroke="#333333" points="1070.5,-971 1070.5,-993 1159.5,-993 1159.5,-971 1070.5,-971"/>
+<text text-anchor="start" x="1090" y="-980.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Referral</text>
+<polygon fill="none" stroke="#333333" points="1070.5,-913 1070.5,-971 1159.5,-971 1159.5,-913 1070.5,-913"/>
+<text text-anchor="start" x="1075.5" y="-957.2" font-family="Helvetica,sans-Serif" font-size="11.00">issueDate</text>
+<text text-anchor="start" x="1075.5" y="-945.2" font-family="Helvetica,sans-Serif" font-size="11.00">clinicalReason</text>
+<text text-anchor="start" x="1075.5" y="-933.2" font-family="Helvetica,sans-Serif" font-size="11.00">priority</text>
+<text text-anchor="start" x="1075.5" y="-921.2" font-family="Helvetica,sans-Serif" font-size="11.00">status</text>
+<polygon fill="none" stroke="#333333" points="1069,-912 1069,-994 1160,-994 1160,-912 1069,-912"/>
 </g>
 <!-- Patient&#45;&#45;Referral -->
 <g id="edge4" class="edge">
 <title>Patient&#45;&#45;Referral</title>
-<path fill="none" stroke="#444444" d="M419.04,-1122.47C553.54,-1089.84 935.54,-997.17 1067.78,-965.09"/>
-<text text-anchor="middle" x="740.5" y="-1047.8" font-family="Helvetica,sans-Serif" font-size="9.00">concerns</text>
-<text text-anchor="middle" x="1052.09" y="-959.74" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text text-anchor="middle" x="434.73" y="-1123.42" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<path fill="none" stroke="#444444" d="M419.11,-1122.47C553.79,-1089.84 936.3,-997.17 1068.71,-965.09"/>
+<text text-anchor="middle" x="741.5" y="-1047.8" font-family="Helvetica,sans-Serif" font-size="9.00">concerns</text>
+<text text-anchor="middle" x="1048.85" y="-987.98" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="438.98" y="-1095.18" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
 </g>
 <!-- ActivityRecord -->
 <g id="node13" class="node">
@@ -133,463 +133,467 @@
 <!-- WaitlistEntry -->
 <g id="node15" class="node">
 <title>WaitlistEntry</title>
-<polygon fill="#fafafa" stroke="transparent" points="1416,-894 1416,-1012 1651,-1012 1651,-894 1416,-894"/>
-<polygon fill="#e8eef7" stroke="transparent" points="1417.5,-989 1417.5,-1011 1650.5,-1011 1650.5,-989 1417.5,-989"/>
-<polygon fill="none" stroke="#333333" points="1417.5,-989 1417.5,-1011 1650.5,-1011 1650.5,-989 1417.5,-989"/>
-<text text-anchor="start" x="1493" y="-998.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">WaitlistEntry</text>
-<polygon fill="none" stroke="#333333" points="1417.5,-895 1417.5,-989 1650.5,-989 1650.5,-895 1417.5,-895"/>
-<text text-anchor="start" x="1422.5" y="-975.2" font-family="Helvetica,sans-Serif" font-size="11.00">priority</text>
-<text text-anchor="start" x="1422.5" y="-963.2" font-family="Helvetica,sans-Serif" font-size="11.00">requestDate</text>
-<text text-anchor="start" x="1422.5" y="-951.2" font-family="Helvetica,sans-Serif" font-size="11.00">status: WAITING / REMOVED / FULFILLED</text>
-<text text-anchor="start" x="1422.5" y="-939.2" font-family="Helvetica,sans-Serif" font-size="11.00">referralType [optional description]</text>
-<text text-anchor="start" x="1422.5" y="-927.2" font-family="Helvetica,sans-Serif" font-size="11.00">description [optional]</text>
-<text text-anchor="start" x="1422.5" y="-915.2" font-family="Helvetica,sans-Serif" font-size="11.00">fromDate [optional]</text>
-<text text-anchor="start" x="1422.5" y="-903.2" font-family="Helvetica,sans-Serif" font-size="11.00">toDate [optional]</text>
-<polygon fill="none" stroke="#333333" points="1416,-894 1416,-1012 1651,-1012 1651,-894 1416,-894"/>
+<polygon fill="#fafafa" stroke="transparent" points="1417,-894 1417,-1012 1652,-1012 1652,-894 1417,-894"/>
+<polygon fill="#e8eef7" stroke="transparent" points="1418.5,-989 1418.5,-1011 1651.5,-1011 1651.5,-989 1418.5,-989"/>
+<polygon fill="none" stroke="#333333" points="1418.5,-989 1418.5,-1011 1651.5,-1011 1651.5,-989 1418.5,-989"/>
+<text text-anchor="start" x="1494" y="-998.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">WaitlistEntry</text>
+<polygon fill="none" stroke="#333333" points="1418.5,-895 1418.5,-989 1651.5,-989 1651.5,-895 1418.5,-895"/>
+<text text-anchor="start" x="1423.5" y="-975.2" font-family="Helvetica,sans-Serif" font-size="11.00">priority</text>
+<text text-anchor="start" x="1423.5" y="-963.2" font-family="Helvetica,sans-Serif" font-size="11.00">requestDate</text>
+<text text-anchor="start" x="1423.5" y="-951.2" font-family="Helvetica,sans-Serif" font-size="11.00">status: WAITING / REMOVED / FULFILLED</text>
+<text text-anchor="start" x="1423.5" y="-939.2" font-family="Helvetica,sans-Serif" font-size="11.00">referralType [optional description]</text>
+<text text-anchor="start" x="1423.5" y="-927.2" font-family="Helvetica,sans-Serif" font-size="11.00">description [optional]</text>
+<text text-anchor="start" x="1423.5" y="-915.2" font-family="Helvetica,sans-Serif" font-size="11.00">fromDate [optional]</text>
+<text text-anchor="start" x="1423.5" y="-903.2" font-family="Helvetica,sans-Serif" font-size="11.00">toDate [optional]</text>
+<polygon fill="none" stroke="#333333" points="1417,-894 1417,-1012 1652,-1012 1652,-894 1417,-894"/>
 </g>
 <!-- Patient&#45;&#45;WaitlistEntry -->
 <g id="edge25" class="edge">
 <title>Patient&#45;&#45;WaitlistEntry</title>
-<path fill="none" stroke="#444444" d="M419.09,-1129.86C529.55,-1119.95 811.73,-1092.82 1045.5,-1055 1172.76,-1034.41 1317.19,-1003.58 1415.7,-981.39"/>
-<text text-anchor="middle" x="1144" y="-1047.8" font-family="Helvetica,sans-Serif" font-size="9.00">requests placement</text>
-<text text-anchor="middle" x="1400.08" y="-975.76" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text text-anchor="middle" x="434.15" y="-1133.08" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<path fill="none" stroke="#444444" d="M419.05,-1130.27C532.13,-1121.04 825.77,-1094.96 1068.5,-1055 1187.96,-1035.34 1323.02,-1005.18 1416.86,-982.93"/>
+<text text-anchor="middle" x="1164" y="-1047.8" font-family="Helvetica,sans-Serif" font-size="9.00">requests placement</text>
+<text text-anchor="middle" x="1401.2" y="-977.46" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="434.07" y="-1133.6" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
 </g>
 <!-- HealthcareProfessional -->
 <g id="node3" class="node">
 <title>HealthcareProfessional</title>
-<polygon fill="#fafafa" stroke="transparent" points="1195,-676 1195,-770 1352,-770 1352,-676 1195,-676"/>
-<polygon fill="#e8eef7" stroke="transparent" points="1196.5,-747 1196.5,-769 1351.5,-769 1351.5,-747 1196.5,-747"/>
-<polygon fill="none" stroke="#333333" points="1196.5,-747 1196.5,-769 1351.5,-769 1351.5,-747 1196.5,-747"/>
-<text text-anchor="start" x="1201.5" y="-756.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">HealthcareProfessional</text>
-<polygon fill="none" stroke="#333333" points="1196.5,-677 1196.5,-747 1351.5,-747 1351.5,-677 1196.5,-677"/>
-<text text-anchor="start" x="1201.5" y="-733.2" font-family="Helvetica,sans-Serif" font-size="11.00">title</text>
-<text text-anchor="start" x="1201.5" y="-721.2" font-family="Helvetica,sans-Serif" font-size="11.00">firstName</text>
-<text text-anchor="start" x="1201.5" y="-709.2" font-family="Helvetica,sans-Serif" font-size="11.00">lastName</text>
-<text text-anchor="start" x="1201.5" y="-697.2" font-family="Helvetica,sans-Serif" font-size="11.00">licenseNumber</text>
-<text text-anchor="start" x="1201.5" y="-685.2" font-family="Helvetica,sans-Serif" font-size="11.00">professionType</text>
-<polygon fill="none" stroke="#333333" points="1195,-676 1195,-770 1352,-770 1352,-676 1195,-676"/>
+<polygon fill="#fafafa" stroke="transparent" points="1194,-676 1194,-770 1351,-770 1351,-676 1194,-676"/>
+<polygon fill="#e8eef7" stroke="transparent" points="1195.5,-747 1195.5,-769 1350.5,-769 1350.5,-747 1195.5,-747"/>
+<polygon fill="none" stroke="#333333" points="1195.5,-747 1195.5,-769 1350.5,-769 1350.5,-747 1195.5,-747"/>
+<text text-anchor="start" x="1200.5" y="-756.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">HealthcareProfessional</text>
+<polygon fill="none" stroke="#333333" points="1195.5,-677 1195.5,-747 1350.5,-747 1350.5,-677 1195.5,-677"/>
+<text text-anchor="start" x="1200.5" y="-733.2" font-family="Helvetica,sans-Serif" font-size="11.00">title</text>
+<text text-anchor="start" x="1200.5" y="-721.2" font-family="Helvetica,sans-Serif" font-size="11.00">firstName</text>
+<text text-anchor="start" x="1200.5" y="-709.2" font-family="Helvetica,sans-Serif" font-size="11.00">lastName</text>
+<text text-anchor="start" x="1200.5" y="-697.2" font-family="Helvetica,sans-Serif" font-size="11.00">licenseNumber</text>
+<text text-anchor="start" x="1200.5" y="-685.2" font-family="Helvetica,sans-Serif" font-size="11.00">professionType</text>
+<polygon fill="none" stroke="#333333" points="1194,-676 1194,-770 1351,-770 1351,-676 1194,-676"/>
 </g>
 <!-- ClinicLocation -->
 <g id="node4" class="node">
 <title>ClinicLocation</title>
-<polygon fill="#fafafa" stroke="transparent" points="1003,-134 1003,-204 1102,-204 1102,-134 1003,-134"/>
-<polygon fill="#e8eef7" stroke="transparent" points="1004.5,-181 1004.5,-203 1101.5,-203 1101.5,-181 1004.5,-181"/>
-<polygon fill="none" stroke="#333333" points="1004.5,-181 1004.5,-203 1101.5,-203 1101.5,-181 1004.5,-181"/>
-<text text-anchor="start" x="1009.5" y="-190.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">ClinicLocation</text>
-<polygon fill="none" stroke="#333333" points="1004.5,-135 1004.5,-181 1101.5,-181 1101.5,-135 1004.5,-135"/>
-<text text-anchor="start" x="1009.5" y="-167.2" font-family="Helvetica,sans-Serif" font-size="11.00">name</text>
-<text text-anchor="start" x="1009.5" y="-155.2" font-family="Helvetica,sans-Serif" font-size="11.00">address</text>
-<text text-anchor="start" x="1009.5" y="-143.2" font-family="Helvetica,sans-Serif" font-size="11.00">phone</text>
-<polygon fill="none" stroke="#333333" points="1003,-134 1003,-204 1102,-204 1102,-134 1003,-134"/>
+<polygon fill="#fafafa" stroke="transparent" points="1002,-134 1002,-204 1101,-204 1101,-134 1002,-134"/>
+<polygon fill="#e8eef7" stroke="transparent" points="1003.5,-181 1003.5,-203 1100.5,-203 1100.5,-181 1003.5,-181"/>
+<polygon fill="none" stroke="#333333" points="1003.5,-181 1003.5,-203 1100.5,-203 1100.5,-181 1003.5,-181"/>
+<text text-anchor="start" x="1008.5" y="-190.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">ClinicLocation</text>
+<polygon fill="none" stroke="#333333" points="1003.5,-135 1003.5,-181 1100.5,-181 1100.5,-135 1003.5,-135"/>
+<text text-anchor="start" x="1008.5" y="-167.2" font-family="Helvetica,sans-Serif" font-size="11.00">name</text>
+<text text-anchor="start" x="1008.5" y="-155.2" font-family="Helvetica,sans-Serif" font-size="11.00">address</text>
+<text text-anchor="start" x="1008.5" y="-143.2" font-family="Helvetica,sans-Serif" font-size="11.00">phone</text>
+<polygon fill="none" stroke="#333333" points="1002,-134 1002,-204 1101,-204 1101,-134 1002,-134"/>
 </g>
 <!-- HealthcareProfessional&#45;&#45;ClinicLocation -->
 <g id="edge7" class="edge">
 <title>HealthcareProfessional&#45;&#45;ClinicLocation</title>
-<path fill="none" stroke="#444444" d="M1270.68,-675.85C1266,-618.47 1253.88,-518.3 1223.5,-438 1188.83,-346.37 1120.03,-252.97 1081.1,-204.3"/>
-<text text-anchor="middle" x="1235" y="-397.8" font-family="Helvetica,sans-Serif" font-size="9.00">practises at</text>
-<text text-anchor="middle" x="1084.75" y="-217.67" font-family="Helvetica,sans-Serif" font-size="9.00">1..*</text>
-<text text-anchor="middle" x="1276.14" y="-658.6" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="#444444" d="M1269.68,-675.85C1265,-618.47 1252.88,-518.3 1222.5,-438 1187.83,-346.37 1119.03,-252.97 1080.1,-204.3"/>
+<text text-anchor="middle" x="1234" y="-397.8" font-family="Helvetica,sans-Serif" font-size="9.00">practises at</text>
+<text text-anchor="middle" x="1083.75" y="-217.67" font-family="Helvetica,sans-Serif" font-size="9.00">1..*</text>
+<text text-anchor="middle" x="1275.14" y="-658.6" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- MedSpecialty -->
 <g id="node5" class="node">
 <title>MedSpecialty</title>
-<polygon fill="#fafafa" stroke="transparent" points="1757,-146 1757,-192 1854,-192 1854,-146 1757,-146"/>
-<polygon fill="#e8eef7" stroke="transparent" points="1758.5,-169 1758.5,-191 1853.5,-191 1853.5,-169 1758.5,-169"/>
-<polygon fill="none" stroke="#333333" points="1758.5,-169 1758.5,-191 1853.5,-191 1853.5,-169 1758.5,-169"/>
-<text text-anchor="start" x="1763.5" y="-178.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">MedSpecialty</text>
-<polygon fill="none" stroke="#333333" points="1758.5,-147 1758.5,-169 1853.5,-169 1853.5,-147 1758.5,-147"/>
-<text text-anchor="start" x="1763.5" y="-155.2" font-family="Helvetica,sans-Serif" font-size="11.00">specialtyName</text>
-<polygon fill="none" stroke="#333333" points="1757,-146 1757,-192 1854,-192 1854,-146 1757,-146"/>
+<polygon fill="#fafafa" stroke="transparent" points="1756,-146 1756,-192 1853,-192 1853,-146 1756,-146"/>
+<polygon fill="#e8eef7" stroke="transparent" points="1757.5,-169 1757.5,-191 1852.5,-191 1852.5,-169 1757.5,-169"/>
+<polygon fill="none" stroke="#333333" points="1757.5,-169 1757.5,-191 1852.5,-191 1852.5,-169 1757.5,-169"/>
+<text text-anchor="start" x="1762.5" y="-178.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">MedSpecialty</text>
+<polygon fill="none" stroke="#333333" points="1757.5,-147 1757.5,-169 1852.5,-169 1852.5,-147 1757.5,-147"/>
+<text text-anchor="start" x="1762.5" y="-155.2" font-family="Helvetica,sans-Serif" font-size="11.00">specialtyName</text>
+<polygon fill="none" stroke="#333333" points="1756,-146 1756,-192 1853,-192 1853,-146 1756,-146"/>
 </g>
 <!-- HealthcareProfessional&#45;&#45;MedSpecialty -->
 <g id="edge8" class="edge">
 <title>HealthcareProfessional&#45;&#45;MedSpecialty</title>
-<path fill="none" stroke="#444444" d="M1337.64,-675.74C1381.98,-645.78 1443.41,-608.18 1502.5,-585 1568.47,-559.12 1604.57,-597.98 1658.5,-552 1772.6,-454.73 1798.48,-258.3 1804.05,-192.24"/>
+<path fill="none" stroke="#444444" d="M1337.27,-675.78C1382.03,-645.85 1444,-608.25 1503.5,-585 1569.1,-559.36 1604.98,-597.79 1658.5,-552 1772.33,-454.61 1797.7,-258.25 1803.1,-192.23"/>
 <text text-anchor="middle" x="1766.5" y="-397.8" font-family="Helvetica,sans-Serif" font-size="9.00">has</text>
-<text text-anchor="middle" x="1795.88" y="-203.8" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text text-anchor="middle" x="1353.46" y="-671.12" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="1794.97" y="-203.81" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="1353.1" y="-671.24" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- MedicalService -->
 <g id="node6" class="node">
 <title>MedicalService</title>
-<polygon fill="#fafafa" stroke="transparent" points="1351,-292 1351,-350 1504,-350 1504,-292 1351,-292"/>
-<polygon fill="#e8eef7" stroke="transparent" points="1352.5,-327 1352.5,-349 1503.5,-349 1503.5,-327 1352.5,-327"/>
-<polygon fill="none" stroke="#333333" points="1352.5,-327 1352.5,-349 1503.5,-349 1503.5,-327 1352.5,-327"/>
-<text text-anchor="start" x="1380.5" y="-336.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">MedicalService</text>
-<polygon fill="none" stroke="#333333" points="1352.5,-293 1352.5,-327 1503.5,-327 1503.5,-293 1352.5,-293"/>
-<text text-anchor="start" x="1357.5" y="-313.2" font-family="Helvetica,sans-Serif" font-size="11.00">name</text>
-<text text-anchor="start" x="1357.5" y="-301.2" font-family="Helvetica,sans-Serif" font-size="11.00">requiresReferral: Boolean</text>
-<polygon fill="none" stroke="#333333" points="1351,-292 1351,-350 1504,-350 1504,-292 1351,-292"/>
+<polygon fill="#fafafa" stroke="transparent" points="1350,-292 1350,-350 1503,-350 1503,-292 1350,-292"/>
+<polygon fill="#e8eef7" stroke="transparent" points="1351.5,-327 1351.5,-349 1502.5,-349 1502.5,-327 1351.5,-327"/>
+<polygon fill="none" stroke="#333333" points="1351.5,-327 1351.5,-349 1502.5,-349 1502.5,-327 1351.5,-327"/>
+<text text-anchor="start" x="1379.5" y="-336.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">MedicalService</text>
+<polygon fill="none" stroke="#333333" points="1351.5,-293 1351.5,-327 1502.5,-327 1502.5,-293 1351.5,-293"/>
+<text text-anchor="start" x="1356.5" y="-313.2" font-family="Helvetica,sans-Serif" font-size="11.00">name</text>
+<text text-anchor="start" x="1356.5" y="-301.2" font-family="Helvetica,sans-Serif" font-size="11.00">requiresReferral: Boolean</text>
+<polygon fill="none" stroke="#333333" points="1350,-292 1350,-350 1503,-350 1503,-292 1350,-292"/>
 </g>
 <!-- HealthcareProfessional&#45;&#45;MedicalService -->
 <g id="edge22" class="edge">
 <title>HealthcareProfessional&#45;&#45;MedicalService</title>
-<path fill="none" stroke="#444444" d="M1297.49,-675.63C1302.68,-665.01 1307.96,-653.7 1312.5,-643 1357.47,-537.01 1400.49,-406.78 1418.56,-350.32"/>
-<text text-anchor="middle" x="1408" y="-492.8" font-family="Helvetica,sans-Serif" font-size="9.00">provides</text>
-<text text-anchor="middle" x="1407.68" y="-359.85" font-family="Helvetica,sans-Serif" font-size="9.00">1..*</text>
-<text text-anchor="middle" x="1309.91" y="-663.34" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="#444444" d="M1296.49,-675.63C1301.68,-665.01 1306.96,-653.7 1311.5,-643 1356.47,-537.01 1399.49,-406.78 1417.56,-350.32"/>
+<text text-anchor="middle" x="1407" y="-492.8" font-family="Helvetica,sans-Serif" font-size="9.00">provides</text>
+<text text-anchor="middle" x="1406.68" y="-359.85" font-family="Helvetica,sans-Serif" font-size="9.00">1..*</text>
+<text text-anchor="middle" x="1308.91" y="-663.34" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- TimeSlot -->
 <g id="node7" class="node">
 <title>TimeSlot</title>
-<polygon fill="#fafafa" stroke="transparent" points="980,-280 980,-362 1091,-362 1091,-280 980,-280"/>
-<polygon fill="#e8eef7" stroke="transparent" points="981.5,-339 981.5,-361 1090.5,-361 1090.5,-339 981.5,-339"/>
-<polygon fill="none" stroke="#333333" points="981.5,-339 981.5,-361 1090.5,-361 1090.5,-339 981.5,-339"/>
-<text text-anchor="start" x="1008.5" y="-348.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">TimeSlot</text>
-<polygon fill="none" stroke="#333333" points="981.5,-281 981.5,-339 1090.5,-339 1090.5,-281 981.5,-281"/>
-<text text-anchor="start" x="986.5" y="-325.2" font-family="Helvetica,sans-Serif" font-size="11.00">date: Date</text>
-<text text-anchor="start" x="986.5" y="-313.2" font-family="Helvetica,sans-Serif" font-size="11.00">startTime: Time</text>
-<text text-anchor="start" x="986.5" y="-301.2" font-family="Helvetica,sans-Serif" font-size="11.00">endTime: Time</text>
-<text text-anchor="start" x="986.5" y="-289.2" font-family="Helvetica,sans-Serif" font-size="11.00">status: SlotStatus</text>
-<polygon fill="none" stroke="#333333" points="980,-280 980,-362 1091,-362 1091,-280 980,-280"/>
+<polygon fill="#fafafa" stroke="transparent" points="979,-280 979,-362 1090,-362 1090,-280 979,-280"/>
+<polygon fill="#e8eef7" stroke="transparent" points="980.5,-339 980.5,-361 1089.5,-361 1089.5,-339 980.5,-339"/>
+<polygon fill="none" stroke="#333333" points="980.5,-339 980.5,-361 1089.5,-361 1089.5,-339 980.5,-339"/>
+<text text-anchor="start" x="1007.5" y="-348.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">TimeSlot</text>
+<polygon fill="none" stroke="#333333" points="980.5,-281 980.5,-339 1089.5,-339 1089.5,-281 980.5,-281"/>
+<text text-anchor="start" x="985.5" y="-325.2" font-family="Helvetica,sans-Serif" font-size="11.00">date: Date</text>
+<text text-anchor="start" x="985.5" y="-313.2" font-family="Helvetica,sans-Serif" font-size="11.00">startTime: Time</text>
+<text text-anchor="start" x="985.5" y="-301.2" font-family="Helvetica,sans-Serif" font-size="11.00">endTime: Time</text>
+<text text-anchor="start" x="985.5" y="-289.2" font-family="Helvetica,sans-Serif" font-size="11.00">status: SlotStatus</text>
+<polygon fill="none" stroke="#333333" points="979,-280 979,-362 1090,-362 1090,-280 979,-280"/>
 </g>
 <!-- HealthcareProfessional&#45;&#45;TimeSlot -->
 <g id="edge9" class="edge">
 <title>HealthcareProfessional&#45;&#45;TimeSlot</title>
-<path fill="none" stroke="#444444" d="M1205.78,-675.96C1157.18,-645.2 1088.96,-606.56 1023.5,-585 971.74,-567.95 816.35,-593.05 780.5,-552 747.17,-513.84 748.9,-477.6 780.5,-438 821.72,-386.34 865.57,-432.86 925.5,-405 949.04,-394.06 972.38,-377.48 991.47,-362.01"/>
-<text text-anchor="middle" x="814" y="-492.8" font-family="Helvetica,sans-Serif" font-size="9.00">has availability</text>
-<text text-anchor="middle" x="975.92" y="-363.57" font-family="Helvetica,sans-Serif" font-size="9.00">timeSlots 0..*</text>
-<text text-anchor="middle" x="1197.05" y="-660.35" font-family="Helvetica,sans-Serif" font-size="9.00">professional 1</text>
+<path fill="none" stroke="#444444" d="M1205.08,-675.94C1156.69,-645.17 1088.75,-606.53 1023.5,-585 971.54,-567.86 815.5,-593.2 779.5,-552 746.16,-513.85 747.93,-477.63 779.5,-438 820.42,-386.65 863.92,-432.59 923.5,-405 947.08,-394.08 970.52,-377.6 989.74,-362.2"/>
+<text text-anchor="middle" x="813" y="-492.8" font-family="Helvetica,sans-Serif" font-size="9.00">has availability</text>
+<text text-anchor="middle" x="974.17" y="-363.67" font-family="Helvetica,sans-Serif" font-size="9.00">timeSlots 0..*</text>
+<text text-anchor="middle" x="1196.38" y="-660.31" font-family="Helvetica,sans-Serif" font-size="9.00">professional 1</text>
 </g>
 <!-- HealthcareProfessional&#45;&#45;Appointment -->
 <g id="edge6" class="edge">
 <title>HealthcareProfessional&#45;&#45;Appointment:e</title>
-<path fill="none" stroke="#444444" d="M1194.99,-702.69C1102.24,-679.84 960.07,-644.64 957.5,-643 929.52,-625.17 939.29,-601.5 910.5,-585 825.86,-536.5 788.25,-575.21 693.5,-552 676.16,-547.75 673.35,-539 655.5,-539"/>
+<path fill="none" stroke="#444444" d="M1193.84,-702.59C1101.37,-679.73 960.06,-644.63 957.5,-643 929.53,-625.16 939.29,-601.49 910.5,-585 825.46,-536.31 787.69,-575.29 692.5,-552 675.16,-547.76 672.35,-539 654.5,-539"/>
 <text text-anchor="middle" x="986.5" y="-611.8" font-family="Helvetica,sans-Serif" font-size="9.00">is booked for</text>
-<text text-anchor="middle" x="703.88" y="-529.04" font-family="Helvetica,sans-Serif" font-size="9.00">appointments 0..*</text>
-<text text-anchor="middle" x="1146.02" y="-698.91" font-family="Helvetica,sans-Serif" font-size="9.00">professional 1</text>
+<text text-anchor="middle" x="702.88" y="-529.05" font-family="Helvetica,sans-Serif" font-size="9.00">appointments 0..*</text>
+<text text-anchor="middle" x="1144.86" y="-698.77" font-family="Helvetica,sans-Serif" font-size="9.00">professional 1</text>
 </g>
 <!-- HealthcareProfessional&#45;&#45;Referral -->
 <g id="edge11" class="edge">
 <title>HealthcareProfessional&#45;&#45;Referral</title>
-<path fill="none" stroke="#444444" d="M1194.85,-741.29C1161.63,-752.9 1126.15,-771.97 1106.5,-803 1086.07,-835.27 1091.5,-879.82 1099.78,-911.78"/>
-<text text-anchor="middle" x="1156.5" y="-829.8" font-family="Helvetica,sans-Serif" font-size="9.00">refers (internal issuer)</text>
-<text text-anchor="middle" x="1102.99" y="-893.91" font-family="Helvetica,sans-Serif" font-size="9.00">issuedReferrals 0..*</text>
-<text text-anchor="middle" x="1178.9" y="-737.79" font-family="Helvetica,sans-Serif" font-size="9.00">internalIssuer 0..1</text>
+<path fill="none" stroke="#444444" d="M1193.9,-741.83C1161.32,-753.52 1126.71,-772.5 1107.5,-803 1087.14,-835.32 1092.57,-879.86 1100.82,-911.81"/>
+<text text-anchor="middle" x="1157.5" y="-829.8" font-family="Helvetica,sans-Serif" font-size="9.00">refers (internal issuer)</text>
+<text text-anchor="middle" x="1135.99" y="-867.24" font-family="Helvetica,sans-Serif" font-size="9.00">issuedReferrals</text>
+<text text-anchor="middle" x="1135.99" y="-857.24" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="1142.4" y="-710.84" font-family="Helvetica,sans-Serif" font-size="9.00">internalIssuer 0..1</text>
 </g>
 <!-- Resource -->
 <g id="node17" class="node">
 <title>Resource</title>
-<polygon fill="#fafafa" stroke="transparent" points="1166,0 1166,-58 1339,-58 1339,0 1166,0"/>
-<polygon fill="#e8eef7" stroke="transparent" points="1167.5,-35 1167.5,-57 1338.5,-57 1338.5,-35 1167.5,-35"/>
-<polygon fill="none" stroke="#333333" points="1167.5,-35 1167.5,-57 1338.5,-57 1338.5,-35 1167.5,-35"/>
-<text text-anchor="start" x="1224" y="-44.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Resource</text>
-<polygon fill="none" stroke="#333333" points="1167.5,-1 1167.5,-35 1338.5,-35 1338.5,-1 1167.5,-1"/>
-<text text-anchor="start" x="1172.5" y="-21.2" font-family="Helvetica,sans-Serif" font-size="11.00">name</text>
-<text text-anchor="start" x="1172.5" y="-9.2" font-family="Helvetica,sans-Serif" font-size="11.00">kind: room / equipment / role</text>
-<polygon fill="none" stroke="#333333" points="1166,0 1166,-58 1339,-58 1339,0 1166,0"/>
+<polygon fill="#fafafa" stroke="transparent" points="1165,0 1165,-58 1338,-58 1338,0 1165,0"/>
+<polygon fill="#e8eef7" stroke="transparent" points="1166.5,-35 1166.5,-57 1337.5,-57 1337.5,-35 1166.5,-35"/>
+<polygon fill="none" stroke="#333333" points="1166.5,-35 1166.5,-57 1337.5,-57 1337.5,-35 1166.5,-35"/>
+<text text-anchor="start" x="1223" y="-44.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Resource</text>
+<polygon fill="none" stroke="#333333" points="1166.5,-1 1166.5,-35 1337.5,-35 1337.5,-1 1166.5,-1"/>
+<text text-anchor="start" x="1171.5" y="-21.2" font-family="Helvetica,sans-Serif" font-size="11.00">name</text>
+<text text-anchor="start" x="1171.5" y="-9.2" font-family="Helvetica,sans-Serif" font-size="11.00">kind: room / equipment / role</text>
+<polygon fill="none" stroke="#333333" points="1165,0 1165,-58 1338,-58 1338,0 1165,0"/>
 </g>
 <!-- ClinicLocation&#45;&#45;Resource -->
 <g id="edge34" class="edge">
 <title>ClinicLocation&#45;&#45;Resource</title>
-<path fill="none" stroke="#444444" d="M1100.39,-126.23C1114.83,-114.34 1130.98,-101.72 1146.5,-91 1163.27,-79.42 1182.37,-67.95 1199.7,-58.13"/>
-<polygon fill="none" stroke="#444444" points="1100.39,-126.23 1098.34,-133.15 1091.17,-133.91 1093.22,-127 1100.39,-126.23"/>
-<text text-anchor="middle" x="1205" y="-93.8" font-family="Helvetica,sans-Serif" font-size="9.00">provides predefined units</text>
-<text text-anchor="middle" x="1177" y="-52.22" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text text-anchor="middle" x="1114.17" y="-131.39" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<path fill="none" stroke="#444444" d="M1099.39,-126.23C1113.83,-114.34 1129.98,-101.72 1145.5,-91 1162.27,-79.42 1181.37,-67.95 1198.7,-58.13"/>
+<polygon fill="none" stroke="#444444" points="1099.39,-126.23 1097.34,-133.15 1090.17,-133.91 1092.22,-127 1099.39,-126.23"/>
+<text text-anchor="middle" x="1204" y="-93.8" font-family="Helvetica,sans-Serif" font-size="9.00">provides predefined units</text>
+<text text-anchor="middle" x="1176" y="-52.22" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="1113.17" y="-131.39" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
 </g>
 <!-- MedicalService&#45;&#45;MedSpecialty -->
 <g id="edge23" class="edge">
 <title>MedicalService&#45;&#45;MedSpecialty</title>
-<path fill="none" stroke="#444444" d="M1498.16,-291.96C1573.59,-262.03 1691.1,-215.4 1756.81,-189.32"/>
-<text text-anchor="middle" x="1651.5" y="-239.8" font-family="Helvetica,sans-Serif" font-size="9.00">belongs to</text>
-<text text-anchor="middle" x="1740.84" y="-186.18" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
-<text text-anchor="middle" x="1514.13" y="-290.7" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="#444444" d="M1497.16,-291.96C1572.59,-262.03 1690.1,-215.4 1755.81,-189.32"/>
+<text text-anchor="middle" x="1650.5" y="-239.8" font-family="Helvetica,sans-Serif" font-size="9.00">belongs to</text>
+<text text-anchor="middle" x="1739.84" y="-186.18" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
+<text text-anchor="middle" x="1513.13" y="-290.7" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- ResourceRequirement -->
 <g id="node18" class="node">
 <title>ResourceRequirement</title>
-<polygon fill="#fafafa" stroke="transparent" points="1228.5,-140 1228.5,-198 1376.5,-198 1376.5,-140 1228.5,-140"/>
-<polygon fill="#e8eef7" stroke="transparent" points="1229.5,-175 1229.5,-197 1375.5,-197 1375.5,-175 1229.5,-175"/>
-<polygon fill="none" stroke="#333333" points="1229.5,-175 1229.5,-197 1375.5,-197 1375.5,-175 1229.5,-175"/>
-<text text-anchor="start" x="1234.5" y="-184.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">ResourceRequirement</text>
-<polygon fill="none" stroke="#333333" points="1229.5,-141 1229.5,-175 1375.5,-175 1375.5,-141 1229.5,-141"/>
-<text text-anchor="start" x="1234.5" y="-161.2" font-family="Helvetica,sans-Serif" font-size="11.00">resourceKind</text>
-<text text-anchor="start" x="1234.5" y="-149.2" font-family="Helvetica,sans-Serif" font-size="11.00">quantity</text>
-<polygon fill="none" stroke="#333333" points="1228.5,-140 1228.5,-198 1376.5,-198 1376.5,-140 1228.5,-140"/>
+<polygon fill="#fafafa" stroke="transparent" points="1227.5,-140 1227.5,-198 1375.5,-198 1375.5,-140 1227.5,-140"/>
+<polygon fill="#e8eef7" stroke="transparent" points="1228.5,-175 1228.5,-197 1374.5,-197 1374.5,-175 1228.5,-175"/>
+<polygon fill="none" stroke="#333333" points="1228.5,-175 1228.5,-197 1374.5,-197 1374.5,-175 1228.5,-175"/>
+<text text-anchor="start" x="1233.5" y="-184.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">ResourceRequirement</text>
+<polygon fill="none" stroke="#333333" points="1228.5,-141 1228.5,-175 1374.5,-175 1374.5,-141 1228.5,-141"/>
+<text text-anchor="start" x="1233.5" y="-161.2" font-family="Helvetica,sans-Serif" font-size="11.00">resourceKind</text>
+<text text-anchor="start" x="1233.5" y="-149.2" font-family="Helvetica,sans-Serif" font-size="11.00">quantity</text>
+<polygon fill="none" stroke="#333333" points="1227.5,-140 1227.5,-198 1375.5,-198 1375.5,-140 1227.5,-140"/>
 </g>
 <!-- MedicalService&#45;&#45;ResourceRequirement -->
 <g id="edge32" class="edge">
 <title>MedicalService&#45;&#45;ResourceRequirement</title>
-<path fill="none" stroke="#444444" d="M1396.29,-282.54C1374.46,-256.35 1345.78,-221.93 1325.91,-198.09"/>
-<polygon fill="#444444" stroke="#444444" points="1396.31,-282.57 1403.22,-284.62 1403.99,-291.79 1397.07,-289.74 1396.31,-282.57"/>
-<text text-anchor="middle" x="1383" y="-239.8" font-family="Helvetica,sans-Serif" font-size="9.00">requires</text>
-<text text-anchor="middle" x="1329.99" y="-211.36" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text text-anchor="middle" x="1399.9" y="-274.12" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<path fill="none" stroke="#444444" d="M1395.29,-282.54C1373.46,-256.35 1344.78,-221.93 1324.91,-198.09"/>
+<polygon fill="#444444" stroke="#444444" points="1395.31,-282.57 1402.22,-284.62 1402.99,-291.79 1396.07,-289.74 1395.31,-282.57"/>
+<text text-anchor="middle" x="1382" y="-239.8" font-family="Helvetica,sans-Serif" font-size="9.00">requires</text>
+<text text-anchor="middle" x="1328.99" y="-211.36" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="1398.9" y="-274.12" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
 </g>
 <!-- TimeSlot&#45;&#45;ClinicLocation -->
 <g id="edge10" class="edge">
 <title>TimeSlot&#45;&#45;ClinicLocation</title>
-<path fill="none" stroke="#444444" d="M1040.06,-279.8C1042.73,-256.2 1046.08,-226.68 1048.62,-204.2"/>
-<text text-anchor="middle" x="1066.5" y="-239.8" font-family="Helvetica,sans-Serif" font-size="9.00">applies at</text>
-<text text-anchor="middle" x="1040.27" y="-215.65" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
-<text text-anchor="middle" x="1048.41" y="-263.96" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="#444444" d="M1039.06,-279.8C1041.73,-256.2 1045.08,-226.68 1047.62,-204.2"/>
+<text text-anchor="middle" x="1065.5" y="-239.8" font-family="Helvetica,sans-Serif" font-size="9.00">applies at</text>
+<text text-anchor="middle" x="1039.27" y="-215.65" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<text text-anchor="middle" x="1047.41" y="-263.96" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- Appointment&#45;&#45;ClinicLocation -->
 <g id="edge16" class="edge">
 <title>Appointment:se&#45;&#45;ClinicLocation</title>
-<path fill="none" stroke="#444444" d="M630.5,-438C745.57,-322.93 918.46,-232.65 1002.74,-192.58"/>
-<text text-anchor="middle" x="850.5" y="-318.8" font-family="Helvetica,sans-Serif" font-size="9.00">held at</text>
-<text text-anchor="middle" x="989.85" y="-209.43" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
-<text text-anchor="middle" x="637.2" y="-413.8" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="#444444" d="M629.5,-438C744.57,-322.93 917.46,-232.65 1001.74,-192.58"/>
+<text text-anchor="middle" x="849.5" y="-318.8" font-family="Helvetica,sans-Serif" font-size="9.00">held at</text>
+<text text-anchor="middle" x="988.85" y="-209.43" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<text text-anchor="middle" x="636.2" y="-413.8" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- Appointment&#45;&#45;MedicalService -->
 <g id="edge17" class="edge">
 <title>Appointment:e&#45;&#45;MedicalService</title>
-<path fill="none" stroke="#444444" d="M655.5,-516C694.06,-516 662.5,-460.94 693.5,-438 719.88,-418.48 1168.13,-356.69 1350.88,-332.17"/>
-<text text-anchor="middle" x="915.5" y="-397.8" font-family="Helvetica,sans-Serif" font-size="9.00">is for</text>
-<text text-anchor="middle" x="1316.98" y="-327.42" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
-<text text-anchor="middle" x="689.46" y="-515.43" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="#444444" d="M654.5,-516C693.06,-516 661.5,-460.94 692.5,-438 718.88,-418.48 1167.13,-356.69 1349.88,-332.17"/>
+<text text-anchor="middle" x="914.5" y="-397.8" font-family="Helvetica,sans-Serif" font-size="9.00">is for</text>
+<text text-anchor="middle" x="1315.98" y="-327.42" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<text text-anchor="middle" x="688.46" y="-515.43" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- Appointment&#45;&#45;TimeSlot -->
 <g id="edge18" class="edge">
 <title>Appointment:e&#45;&#45;TimeSlot</title>
-<path fill="none" stroke="#444444" d="M655.5,-450C688.84,-450 677.58,-411.59 706.5,-395 793.41,-345.15 911.27,-329.33 979.78,-324.31"/>
-<text text-anchor="middle" x="773.5" y="-397.8" font-family="Helvetica,sans-Serif" font-size="9.00">assigned to (history retained)</text>
-<text text-anchor="middle" x="917.22" y="-308.61" font-family="Helvetica,sans-Serif" font-size="9.00">timeSlot 1</text>
-<text text-anchor="middle" x="718.55" y="-463.79" font-family="Helvetica,sans-Serif" font-size="9.00">appointments</text>
-<text text-anchor="middle" x="718.55" y="-453.79" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="#444444" d="M654.5,-450C687.54,-450 675.92,-411.57 704.5,-395 791.56,-344.53 910.08,-328.92 978.83,-324.11"/>
+<text text-anchor="middle" x="771.5" y="-397.8" font-family="Helvetica,sans-Serif" font-size="9.00">assigned to (history retained)</text>
+<text text-anchor="middle" x="916.31" y="-308.22" font-family="Helvetica,sans-Serif" font-size="9.00">timeSlot 1</text>
+<text text-anchor="middle" x="717.57" y="-463.7" font-family="Helvetica,sans-Serif" font-size="9.00">appointments</text>
+<text text-anchor="middle" x="717.57" y="-453.7" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- Consultation -->
 <g id="node10" class="node">
 <title>Consultation</title>
-<polygon fill="#fafafa" stroke="transparent" points="206.5,-280 206.5,-362 376.5,-362 376.5,-280 206.5,-280"/>
-<polygon fill="#e8eef7" stroke="transparent" points="207.5,-339 207.5,-361 375.5,-361 375.5,-339 207.5,-339"/>
-<polygon fill="none" stroke="#333333" points="207.5,-339 207.5,-361 375.5,-361 375.5,-339 207.5,-339"/>
-<text text-anchor="start" x="252" y="-348.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Consultation</text>
-<polygon fill="none" stroke="#333333" points="207.5,-281 207.5,-339 375.5,-339 375.5,-281 207.5,-281"/>
-<text text-anchor="start" x="212.5" y="-325.2" font-family="Helvetica,sans-Serif" font-size="11.00">observations</text>
-<text text-anchor="start" x="212.5" y="-313.2" font-family="Helvetica,sans-Serif" font-size="11.00">diagnosis</text>
-<text text-anchor="start" x="212.5" y="-301.2" font-family="Helvetica,sans-Serif" font-size="11.00">treatmentRecommendations</text>
-<text text-anchor="start" x="212.5" y="-289.2" font-family="Helvetica,sans-Serif" font-size="11.00">followUpRequired</text>
-<polygon fill="none" stroke="#333333" points="206.5,-280 206.5,-362 376.5,-362 376.5,-280 206.5,-280"/>
+<polygon fill="#fafafa" stroke="transparent" points="207.5,-280 207.5,-362 377.5,-362 377.5,-280 207.5,-280"/>
+<polygon fill="#e8eef7" stroke="transparent" points="208.5,-339 208.5,-361 376.5,-361 376.5,-339 208.5,-339"/>
+<polygon fill="none" stroke="#333333" points="208.5,-339 208.5,-361 376.5,-361 376.5,-339 208.5,-339"/>
+<text text-anchor="start" x="253" y="-348.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Consultation</text>
+<polygon fill="none" stroke="#333333" points="208.5,-281 208.5,-339 376.5,-339 376.5,-281 208.5,-281"/>
+<text text-anchor="start" x="213.5" y="-325.2" font-family="Helvetica,sans-Serif" font-size="11.00">observations</text>
+<text text-anchor="start" x="213.5" y="-313.2" font-family="Helvetica,sans-Serif" font-size="11.00">diagnosis</text>
+<text text-anchor="start" x="213.5" y="-301.2" font-family="Helvetica,sans-Serif" font-size="11.00">treatmentRecommendations</text>
+<text text-anchor="start" x="213.5" y="-289.2" font-family="Helvetica,sans-Serif" font-size="11.00">followUpRequired</text>
+<polygon fill="none" stroke="#333333" points="207.5,-280 207.5,-362 377.5,-362 377.5,-280 207.5,-280"/>
 </g>
 <!-- Appointment&#45;&#45;Consultation -->
 <g id="edge19" class="edge">
 <title>Appointment:s&#45;&#45;Consultation</title>
-<path fill="none" stroke="#444444" d="M573.5,-438C573.5,-403.65 454.27,-418.06 422.5,-405 395.61,-393.95 368.09,-377.45 345.26,-362.06"/>
-<text text-anchor="middle" x="443.5" y="-397.8" font-family="Helvetica,sans-Serif" font-size="9.00">results in</text>
-<text text-anchor="middle" x="357.16" y="-373.37" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
-<text text-anchor="middle" x="571.71" y="-417.89" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<path fill="none" stroke="#444444" d="M572.5,-438C572.5,-404.09 454.85,-417.94 423.5,-405 396.62,-393.91 369.11,-377.4 346.28,-362.03"/>
+<text text-anchor="middle" x="444.5" y="-397.8" font-family="Helvetica,sans-Serif" font-size="9.00">results in</text>
+<text text-anchor="middle" x="358.18" y="-373.33" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
+<text text-anchor="middle" x="570.72" y="-417.89" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
 </g>
 <!-- Appointment&#45;&#45;Resource -->
 <g id="edge35" class="edge">
 <title>Appointment:sw&#45;&#45;Resource</title>
-<path fill="none" stroke="#444444" d="M516.5,-438C300.46,-221.96 928.53,-86.62 1165.78,-44.3"/>
-<text text-anchor="middle" x="604" y="-239.8" font-family="Helvetica,sans-Serif" font-size="9.00">allocates for its interval</text>
-<text text-anchor="middle" x="1110.67" y="-13.69" font-family="Helvetica,sans-Serif" font-size="9.00">allocatedResources 0..*</text>
-<text text-anchor="middle" x="521.75" y="-374.02" font-family="Helvetica,sans-Serif" font-size="9.00">allocatedTo 0..*</text>
+<path fill="none" stroke="#444444" d="M515.5,-438C299.46,-221.96 927.53,-86.62 1164.78,-44.3"/>
+<text text-anchor="middle" x="603" y="-239.8" font-family="Helvetica,sans-Serif" font-size="9.00">allocates for its interval</text>
+<text text-anchor="middle" x="1109.67" y="-13.69" font-family="Helvetica,sans-Serif" font-size="9.00">allocatedResources 0..*</text>
+<text text-anchor="middle" x="520.75" y="-374.02" font-family="Helvetica,sans-Serif" font-size="9.00">allocatedTo 0..*</text>
 </g>
 <!-- ClinicalRecord&#45;&#45;Consultation -->
 <g id="edge20" class="edge">
 <title>ClinicalRecord&#45;&#45;Consultation</title>
-<path fill="none" stroke="#444444" d="M205.67,-790.6C209.83,-741.69 218.11,-656.94 230.5,-585 244.23,-505.32 267.15,-413.61 280.65,-362.26"/>
-<polygon fill="#444444" stroke="#444444" points="205.65,-790.85 209.14,-797.17 204.65,-802.81 201.16,-796.5 205.65,-790.85"/>
+<path fill="none" stroke="#444444" d="M205.62,-790.59C209.75,-741.67 217.98,-656.91 230.5,-585 244.38,-505.28 267.71,-413.58 281.45,-362.24"/>
+<polygon fill="#444444" stroke="#444444" points="205.6,-790.85 209.1,-797.16 204.62,-802.81 201.12,-796.5 205.6,-790.85"/>
 <text text-anchor="middle" x="250" y="-611.8" font-family="Helvetica,sans-Serif" font-size="9.00">contains</text>
-<text text-anchor="middle" x="270.45" y="-372.39" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text text-anchor="middle" x="212.59" y="-786.72" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<text text-anchor="middle" x="271.19" y="-372.33" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="212.55" y="-786.71" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
 </g>
 <!-- Consultation&#45;&#45;Appointment -->
 <g id="edge21" class="edge">
 <title>Consultation&#45;&#45;Appointment:w</title>
-<path fill="none" stroke="#444444" d="M291.74,-362.36C293.74,-377.24 298.41,-393.31 308.5,-405 365.35,-470.9 405.47,-472 492.5,-472"/>
-<text text-anchor="middle" x="350" y="-397.8" font-family="Helvetica,sans-Serif" font-size="9.00">requests follow&#45;up</text>
-<text text-anchor="middle" x="471.45" y="-479.07" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text text-anchor="middle" x="304.14" y="-379.53" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
+<path fill="none" stroke="#444444" d="M292.76,-362.34C294.76,-377.22 299.43,-393.29 309.5,-405 365.69,-470.37 405.3,-472 491.5,-472"/>
+<text text-anchor="middle" x="351" y="-397.8" font-family="Helvetica,sans-Serif" font-size="9.00">requests follow&#45;up</text>
+<text text-anchor="middle" x="470.45" y="-479.06" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="305.17" y="-379.51" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
 </g>
 <!-- Referral&#45;&#45;HealthcareProfessional -->
 <g id="edge14" class="edge">
 <title>Referral&#45;&#45;HealthcareProfessional</title>
-<path fill="none" stroke="#444444" d="M1159.05,-918.19C1178.03,-902.41 1199.17,-882.39 1214.5,-861 1234.34,-833.32 1249.37,-797.93 1259.29,-770.05"/>
+<path fill="none" stroke="#444444" d="M1160.18,-918.28C1179.18,-902.51 1200.3,-882.48 1215.5,-861 1235.07,-833.35 1249.57,-797.96 1259.05,-770.07"/>
 <text text-anchor="middle" x="1293.5" y="-829.8" font-family="Helvetica,sans-Serif" font-size="9.00">requests professional</text>
-<text text-anchor="middle" x="1247.97" y="-779.16" font-family="Helvetica,sans-Serif" font-size="9.00">requestedProfessional 0..1</text>
-<text text-anchor="middle" x="1174.49" y="-911.8" font-family="Helvetica,sans-Serif" font-size="9.00">requestedReferrals 0..*</text>
+<text text-anchor="middle" x="1216.63" y="-804.42" font-family="Helvetica,sans-Serif" font-size="9.00">requestedProfessional 0..1</text>
+<text text-anchor="middle" x="1215.3" y="-911.21" font-family="Helvetica,sans-Serif" font-size="9.00">requestedReferrals</text>
+<text text-anchor="middle" x="1215.3" y="-901.21" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- Referral&#45;&#45;MedSpecialty -->
 <g id="edge13" class="edge">
 <title>Referral&#45;&#45;MedSpecialty</title>
-<path fill="none" stroke="#444444" d="M1159.12,-942.39C1261.25,-920.78 1500.64,-869.56 1516.5,-861 1549.13,-843.37 1549.51,-828.44 1576.5,-803 1652.94,-730.93 1697.02,-733.43 1750.5,-643 1842.13,-488.06 1823.07,-426.58 1835.5,-247 1835.81,-242.57 1836.43,-241.35 1835.5,-237 1832.14,-221.3 1824.82,-204.82 1818.26,-192.14"/>
-<text text-anchor="middle" x="1865.5" y="-492.8" font-family="Helvetica,sans-Serif" font-size="9.00">requests specialty</text>
-<text text-anchor="middle" x="1818.79" y="-205.93" font-family="Helvetica,sans-Serif" font-size="9.00">requestedSpecialty 0..1</text>
-<text text-anchor="middle" x="1174.71" y="-943.79" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="#444444" d="M1160.12,-942.39C1262.25,-920.78 1501.64,-869.56 1517.5,-861 1550.13,-843.37 1550.51,-828.44 1577.5,-803 1653.94,-730.93 1698.33,-733.61 1751.5,-643 1842.51,-487.91 1822.08,-426.39 1834.5,-247 1834.81,-242.57 1835.43,-241.35 1834.5,-237 1831.14,-221.3 1823.82,-204.82 1817.26,-192.14"/>
+<text text-anchor="middle" x="1864.5" y="-492.8" font-family="Helvetica,sans-Serif" font-size="9.00">requests specialty</text>
+<text text-anchor="middle" x="1755.12" y="-229.28" font-family="Helvetica,sans-Serif" font-size="9.00">requestedSpecialty</text>
+<text text-anchor="middle" x="1755.12" y="-219.28" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
+<text text-anchor="middle" x="1177.27" y="-1009.09" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- Referral&#45;&#45;Appointment -->
 <g id="edge15" class="edge">
 <title>Referral&#45;&#45;Appointment:ne</title>
-<path fill="none" stroke="#444444" d="M1072.55,-911.85C1015.35,-856.51 907.42,-754.69 808.5,-676 733.05,-615.98 698.68,-620.18 630.5,-552"/>
+<path fill="none" stroke="#444444" d="M1073.42,-911.83C1016.05,-856.46 907.77,-754.62 808.5,-676 732.63,-615.91 697.93,-620.43 629.5,-552"/>
 <text text-anchor="middle" x="939.5" y="-720.8" font-family="Helvetica,sans-Serif" font-size="9.00">results in</text>
-<text text-anchor="middle" x="636.23" y="-568.96" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text text-anchor="middle" x="1067.01" y="-890.44" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
+<text text-anchor="middle" x="635.24" y="-568.96" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="1067.85" y="-890.42" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
 </g>
 <!-- ExternalPhysician -->
 <g id="node12" class="node">
 <title>ExternalPhysician</title>
-<polygon fill="#fafafa" stroke="transparent" points="880,-1100 880,-1170 1003,-1170 1003,-1100 880,-1100"/>
-<polygon fill="#e8eef7" stroke="transparent" points="881.5,-1147 881.5,-1169 1002.5,-1169 1002.5,-1147 881.5,-1147"/>
-<polygon fill="none" stroke="#333333" points="881.5,-1147 881.5,-1169 1002.5,-1169 1002.5,-1147 881.5,-1147"/>
-<text text-anchor="start" x="886.5" y="-1156.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">ExternalPhysician</text>
-<polygon fill="none" stroke="#333333" points="881.5,-1101 881.5,-1147 1002.5,-1147 1002.5,-1101 881.5,-1101"/>
-<text text-anchor="start" x="886.5" y="-1133.2" font-family="Helvetica,sans-Serif" font-size="11.00">name</text>
-<text text-anchor="start" x="886.5" y="-1121.2" font-family="Helvetica,sans-Serif" font-size="11.00">licenseNumber</text>
-<text text-anchor="start" x="886.5" y="-1109.2" font-family="Helvetica,sans-Serif" font-size="11.00">contact</text>
-<polygon fill="none" stroke="#333333" points="880,-1100 880,-1170 1003,-1170 1003,-1100 880,-1100"/>
+<polygon fill="#fafafa" stroke="transparent" points="903,-1100 903,-1170 1026,-1170 1026,-1100 903,-1100"/>
+<polygon fill="#e8eef7" stroke="transparent" points="904.5,-1147 904.5,-1169 1025.5,-1169 1025.5,-1147 904.5,-1147"/>
+<polygon fill="none" stroke="#333333" points="904.5,-1147 904.5,-1169 1025.5,-1169 1025.5,-1147 904.5,-1147"/>
+<text text-anchor="start" x="909.5" y="-1156.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">ExternalPhysician</text>
+<polygon fill="none" stroke="#333333" points="904.5,-1101 904.5,-1147 1025.5,-1147 1025.5,-1101 904.5,-1101"/>
+<text text-anchor="start" x="909.5" y="-1133.2" font-family="Helvetica,sans-Serif" font-size="11.00">name</text>
+<text text-anchor="start" x="909.5" y="-1121.2" font-family="Helvetica,sans-Serif" font-size="11.00">licenseNumber</text>
+<text text-anchor="start" x="909.5" y="-1109.2" font-family="Helvetica,sans-Serif" font-size="11.00">contact</text>
+<polygon fill="none" stroke="#333333" points="903,-1100 903,-1170 1026,-1170 1026,-1100 903,-1100"/>
 </g>
 <!-- ExternalPhysician&#45;&#45;Referral -->
 <g id="edge12" class="edge">
 <title>ExternalPhysician&#45;&#45;Referral</title>
-<path fill="none" stroke="#444444" d="M929.63,-1099.62C925.74,-1082.09 924.61,-1061.12 934.5,-1045 963.39,-997.9 1025.12,-974.24 1067.96,-963.05"/>
-<text text-anchor="middle" x="986" y="-1047.8" font-family="Helvetica,sans-Serif" font-size="9.00">refers (external issuer)</text>
-<text text-anchor="middle" x="1052.17" y="-958.25" font-family="Helvetica,sans-Serif" font-size="9.00">issuedReferrals 0..*</text>
-<text text-anchor="middle" x="933.4" y="-1081.87" font-family="Helvetica,sans-Serif" font-size="9.00">externalIssuer 0..1</text>
+<path fill="none" stroke="#444444" d="M952.99,-1099.84C949.21,-1082.36 948.06,-1061.38 957.5,-1045 981.25,-1003.78 1031.61,-979.53 1068.92,-966.57"/>
+<text text-anchor="middle" x="1009" y="-1047.8" font-family="Helvetica,sans-Serif" font-size="9.00">refers (external issuer)</text>
+<text text-anchor="middle" x="1035.6" y="-958.63" font-family="Helvetica,sans-Serif" font-size="9.00">issuedReferrals</text>
+<text text-anchor="middle" x="1035.6" y="-948.63" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="968.82" y="-1066.42" font-family="Helvetica,sans-Serif" font-size="9.00">externalIssuer 0..1</text>
 </g>
 <!-- WaitingList -->
 <g id="node14" class="node">
 <title>WaitingList</title>
-<polygon fill="#fafafa" stroke="transparent" points="1438.5,-1112 1438.5,-1158 1520.5,-1158 1520.5,-1112 1438.5,-1112"/>
-<polygon fill="#e8eef7" stroke="transparent" points="1439.5,-1135 1439.5,-1157 1519.5,-1157 1519.5,-1135 1439.5,-1135"/>
-<polygon fill="none" stroke="#333333" points="1439.5,-1135 1439.5,-1157 1519.5,-1157 1519.5,-1135 1439.5,-1135"/>
-<text text-anchor="start" x="1444.5" y="-1144.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">WaitingList</text>
-<polygon fill="none" stroke="#333333" points="1439.5,-1113 1439.5,-1135 1519.5,-1135 1519.5,-1113 1439.5,-1113"/>
-<text text-anchor="start" x="1444.5" y="-1121.2" font-family="Helvetica,sans-Serif" font-size="11.00">name</text>
-<polygon fill="none" stroke="#333333" points="1438.5,-1112 1438.5,-1158 1520.5,-1158 1520.5,-1112 1438.5,-1112"/>
+<polygon fill="#fafafa" stroke="transparent" points="1477.5,-1112 1477.5,-1158 1559.5,-1158 1559.5,-1112 1477.5,-1112"/>
+<polygon fill="#e8eef7" stroke="transparent" points="1478.5,-1135 1478.5,-1157 1558.5,-1157 1558.5,-1135 1478.5,-1135"/>
+<polygon fill="none" stroke="#333333" points="1478.5,-1135 1478.5,-1157 1558.5,-1157 1558.5,-1135 1478.5,-1135"/>
+<text text-anchor="start" x="1483.5" y="-1144.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">WaitingList</text>
+<polygon fill="none" stroke="#333333" points="1478.5,-1113 1478.5,-1135 1558.5,-1135 1558.5,-1113 1478.5,-1113"/>
+<text text-anchor="start" x="1483.5" y="-1121.2" font-family="Helvetica,sans-Serif" font-size="11.00">name</text>
+<polygon fill="none" stroke="#333333" points="1477.5,-1112 1477.5,-1158 1559.5,-1158 1559.5,-1112 1477.5,-1112"/>
 </g>
 <!-- WaitingList&#45;&#45;WaitlistEntry -->
 <g id="edge24" class="edge">
 <title>WaitingList&#45;&#45;WaitlistEntry</title>
-<path fill="none" stroke="#444444" d="M1489.62,-1100.27C1497.04,-1075.53 1507.3,-1041.32 1516.04,-1012.21"/>
-<polygon fill="#444444" stroke="#444444" points="1489.57,-1100.43 1491.68,-1107.33 1486.12,-1111.93 1484.01,-1105.03 1489.57,-1100.43"/>
-<text text-anchor="middle" x="1524" y="-1047.8" font-family="Helvetica,sans-Serif" font-size="9.00">contains</text>
-<text text-anchor="middle" x="1505.39" y="-1021.95" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text text-anchor="middle" x="1496.76" y="-1097.78" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<path fill="none" stroke="#444444" d="M1521.53,-1099.93C1523.72,-1075.22 1526.75,-1041.19 1529.33,-1012.21"/>
+<polygon fill="#444444" stroke="#444444" points="1521.52,-1099.98 1524.98,-1106.31 1520.46,-1111.93 1517.01,-1105.6 1521.52,-1099.98"/>
+<text text-anchor="middle" x="1545" y="-1047.8" font-family="Helvetica,sans-Serif" font-size="9.00">contains</text>
+<text text-anchor="middle" x="1521.31" y="-1023.85" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="1528.48" y="-1095.88" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
 </g>
 <!-- WaitlistEntry&#45;&#45;HealthcareProfessional -->
 <g id="edge27" class="edge">
 <title>WaitlistEntry&#45;&#45;HealthcareProfessional</title>
-<path fill="none" stroke="#444444" d="M1467.22,-893.88C1423.44,-855.48 1366.85,-805.86 1326.15,-770.17"/>
+<path fill="none" stroke="#444444" d="M1467.71,-893.88C1423.59,-855.48 1366.56,-805.86 1325.55,-770.17"/>
 <text text-anchor="middle" x="1474.5" y="-829.8" font-family="Helvetica,sans-Serif" font-size="9.00">requests professional</text>
-<text text-anchor="middle" x="1332.59" y="-782.61" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
-<text text-anchor="middle" x="1460.77" y="-877.03" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="1332.05" y="-782.59" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
+<text text-anchor="middle" x="1461.21" y="-877.06" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- WaitlistEntry&#45;&#45;MedSpecialty -->
 <g id="edge28" class="edge">
 <title>WaitlistEntry&#45;&#45;MedSpecialty</title>
-<path fill="none" stroke="#444444" d="M1651.22,-930.47C1820.75,-896.06 2113.5,-822.39 2113.5,-724 2113.5,-724 2113.5,-724 2113.5,-320 2113.5,-203.92 1986.81,-248.25 1879.5,-204 1870.61,-200.34 1861.22,-196.22 1852.23,-192.15"/>
-<text text-anchor="middle" x="2154.5" y="-492.8" font-family="Helvetica,sans-Serif" font-size="9.00">requests specialty</text>
-<text text-anchor="middle" x="1862.67" y="-202.07" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
-<text text-anchor="middle" x="1666.81" y="-931.88" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="#444444" d="M1652.16,-930.33C1821.16,-895.79 2112.5,-822.03 2112.5,-724 2112.5,-724 2112.5,-724 2112.5,-320 2112.5,-203.92 1985.81,-248.25 1878.5,-204 1869.61,-200.34 1860.22,-196.22 1851.23,-192.15"/>
+<text text-anchor="middle" x="2153.5" y="-492.8" font-family="Helvetica,sans-Serif" font-size="9.00">requests specialty</text>
+<text text-anchor="middle" x="1861.67" y="-202.07" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
+<text text-anchor="middle" x="1667.76" y="-931.71" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- WaitlistEntry&#45;&#45;MedicalService -->
 <g id="edge26" class="edge">
 <title>WaitlistEntry&#45;&#45;MedicalService</title>
-<path fill="none" stroke="#444444" d="M1587.39,-893.9C1595.75,-883.38 1603.81,-872.19 1610.5,-861 1676.45,-750.73 1712.71,-712.46 1696.5,-585 1687.99,-518.06 1700.89,-490.51 1658.5,-438 1619.46,-389.64 1555.05,-359.65 1504.14,-342.32"/>
-<text text-anchor="middle" x="1719" y="-611.8" font-family="Helvetica,sans-Serif" font-size="9.00">waits for</text>
-<text text-anchor="middle" x="1515.53" y="-351.36" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
-<text text-anchor="middle" x="1601.67" y="-884.48" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="#444444" d="M1588.39,-893.9C1596.75,-883.38 1604.81,-872.19 1611.5,-861 1677.45,-750.73 1714.11,-712.41 1697.5,-585 1688.76,-517.97 1701.17,-490.42 1658.5,-438 1619.05,-389.54 1554.22,-359.54 1503.1,-342.22"/>
+<text text-anchor="middle" x="1720" y="-611.8" font-family="Helvetica,sans-Serif" font-size="9.00">waits for</text>
+<text text-anchor="middle" x="1514.5" y="-351.24" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<text text-anchor="middle" x="1602.67" y="-884.48" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- WaitlistEntry&#45;&#45;Appointment -->
 <g id="edge31" class="edge">
 <title>WaitlistEntry&#45;&#45;Appointment:n</title>
-<path fill="none" stroke="#444444" d="M1415.81,-933.54C1290.59,-913.09 1106.73,-880.44 1079.5,-861 1002.02,-805.67 1046,-735.29 971.5,-676 935.26,-647.16 573.5,-598.32 573.5,-552"/>
-<text text-anchor="middle" x="1047.5" y="-720.8" font-family="Helvetica,sans-Serif" font-size="9.00">fulfilled by</text>
-<text text-anchor="middle" x="552.14" y="-576.25" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
-<text text-anchor="middle" x="1412.5" y="-897.5" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
+<path fill="none" stroke="#444444" d="M1416.83,-933.52C1291.61,-913.05 1107.77,-880.39 1080.5,-861 1002.72,-805.7 1046.31,-735.25 971.5,-676 935.11,-647.18 572.5,-598.42 572.5,-552"/>
+<text text-anchor="middle" x="1048.5" y="-720.8" font-family="Helvetica,sans-Serif" font-size="9.00">fulfilled by</text>
+<text text-anchor="middle" x="551.15" y="-576.26" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
+<text text-anchor="middle" x="1413.51" y="-897.48" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
 </g>
 <!-- WaitlistOffer -->
 <g id="node16" class="node">
 <title>WaitlistOffer</title>
-<polygon fill="#fafafa" stroke="transparent" points="1503.5,-585 1503.5,-643 1695.5,-643 1695.5,-585 1503.5,-585"/>
-<polygon fill="#e8eef7" stroke="transparent" points="1504.5,-620 1504.5,-642 1694.5,-642 1694.5,-620 1504.5,-620"/>
-<polygon fill="none" stroke="#333333" points="1504.5,-620 1504.5,-642 1694.5,-642 1694.5,-620 1504.5,-620"/>
-<text text-anchor="start" x="1560" y="-629.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">WaitlistOffer</text>
-<polygon fill="none" stroke="#333333" points="1504.5,-586 1504.5,-620 1694.5,-620 1694.5,-586 1504.5,-586"/>
-<text text-anchor="start" x="1509.5" y="-606.2" font-family="Helvetica,sans-Serif" font-size="11.00">offeredAt</text>
-<text text-anchor="start" x="1509.5" y="-594.2" font-family="Helvetica,sans-Serif" font-size="11.00">outcome: ACCEPTED / DECLINED</text>
-<polygon fill="none" stroke="#333333" points="1503.5,-585 1503.5,-643 1695.5,-643 1695.5,-585 1503.5,-585"/>
+<polygon fill="#fafafa" stroke="transparent" points="1504.5,-585 1504.5,-643 1696.5,-643 1696.5,-585 1504.5,-585"/>
+<polygon fill="#e8eef7" stroke="transparent" points="1505.5,-620 1505.5,-642 1695.5,-642 1695.5,-620 1505.5,-620"/>
+<polygon fill="none" stroke="#333333" points="1505.5,-620 1505.5,-642 1695.5,-642 1695.5,-620 1505.5,-620"/>
+<text text-anchor="start" x="1561" y="-629.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">WaitlistOffer</text>
+<polygon fill="none" stroke="#333333" points="1505.5,-586 1505.5,-620 1695.5,-620 1695.5,-586 1505.5,-586"/>
+<text text-anchor="start" x="1510.5" y="-606.2" font-family="Helvetica,sans-Serif" font-size="11.00">offeredAt</text>
+<text text-anchor="start" x="1510.5" y="-594.2" font-family="Helvetica,sans-Serif" font-size="11.00">outcome: ACCEPTED / DECLINED</text>
+<polygon fill="none" stroke="#333333" points="1504.5,-585 1504.5,-643 1696.5,-643 1696.5,-585 1504.5,-585"/>
 </g>
 <!-- WaitlistEntry&#45;&#45;WaitlistOffer -->
 <g id="edge29" class="edge">
 <title>WaitlistEntry&#45;&#45;WaitlistOffer</title>
-<path fill="none" stroke="#444444" d="M1547.26,-881.73C1561.73,-807.87 1583.77,-695.34 1593.97,-643.26"/>
-<polygon fill="#444444" stroke="#444444" points="1547.23,-881.91 1550,-888.56 1544.92,-893.68 1542.15,-887.03 1547.23,-881.91"/>
-<text text-anchor="middle" x="1580" y="-829.8" font-family="Helvetica,sans-Serif" font-size="9.00">receives</text>
-<text text-anchor="middle" x="1584.54" y="-653.99" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text text-anchor="middle" x="1554.34" y="-878.55" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<path fill="none" stroke="#444444" d="M1548.26,-881.73C1562.73,-807.87 1584.77,-695.34 1594.97,-643.26"/>
+<polygon fill="#444444" stroke="#444444" points="1548.23,-881.91 1551,-888.56 1545.92,-893.68 1543.15,-887.03 1548.23,-881.91"/>
+<text text-anchor="middle" x="1581" y="-829.8" font-family="Helvetica,sans-Serif" font-size="9.00">receives</text>
+<text text-anchor="middle" x="1585.54" y="-653.99" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="1555.34" y="-878.55" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
 </g>
 <!-- WaitlistOffer&#45;&#45;TimeSlot -->
 <g id="edge30" class="edge">
 <title>WaitlistOffer&#45;&#45;TimeSlot</title>
-<path fill="none" stroke="#444444" d="M1582.32,-584.94C1557.69,-546.83 1508.92,-478.79 1451.5,-438 1339.95,-358.75 1176.03,-333.54 1091.1,-325.6"/>
+<path fill="none" stroke="#444444" d="M1583,-584.95C1557.93,-546.86 1508.38,-478.83 1450.5,-438 1338.69,-359.12 1174.88,-333.75 1090.03,-325.69"/>
 <text text-anchor="middle" x="1602.5" y="-492.8" font-family="Helvetica,sans-Serif" font-size="9.00">offers by telephone</text>
-<text text-anchor="middle" x="1104.81" y="-331.65" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
-<text text-anchor="middle" x="1579.98" y="-566.92" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="1103.73" y="-331.76" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<text text-anchor="middle" x="1580.53" y="-566.95" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- ResourceRequirement&#45;&#45;Resource -->
 <g id="edge33" class="edge">
 <title>ResourceRequirement&#45;&#45;Resource</title>
-<path fill="none" stroke="#444444" d="M1292.26,-139.74C1283.63,-115.93 1271.35,-82.03 1262.73,-58.22"/>
-<text text-anchor="middle" x="1320.5" y="-93.8" font-family="Helvetica,sans-Serif" font-size="9.00">can be satisfied by</text>
-<text text-anchor="middle" x="1261.31" y="-71.96" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text text-anchor="middle" x="1293.68" y="-121.6" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="#444444" d="M1291.26,-139.74C1282.63,-115.93 1270.35,-82.03 1261.73,-58.22"/>
+<text text-anchor="middle" x="1319.5" y="-93.8" font-family="Helvetica,sans-Serif" font-size="9.00">can be satisfied by</text>
+<text text-anchor="middle" x="1260.31" y="-71.96" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text text-anchor="middle" x="1292.68" y="-121.6" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <!-- SlotStatus -->
 <g id="node19" class="node">
 <title>SlotStatus</title>
-<polygon fill="#fafafa" stroke="transparent" points="1914.5,-1101 1914.5,-1169 2010.5,-1169 2010.5,-1101 1914.5,-1101"/>
-<polygon fill="#e8eef7" stroke="transparent" points="1915.5,-1136 1915.5,-1168 2009.5,-1168 2009.5,-1136 1915.5,-1136"/>
-<polygon fill="none" stroke="#333333" points="1915.5,-1136 1915.5,-1168 2009.5,-1168 2009.5,-1136 1915.5,-1136"/>
-<text text-anchor="start" x="1920.5" y="-1155.2" font-family="Helvetica,sans-Serif" font-style="italic" font-size="11.00">«enumeration»</text>
-<text text-anchor="start" x="1929.5" y="-1144.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">SlotStatus</text>
-<polygon fill="none" stroke="#333333" points="1915.5,-1102 1915.5,-1136 2009.5,-1136 2009.5,-1102 1915.5,-1102"/>
-<text text-anchor="start" x="1920.5" y="-1122.2" font-family="Helvetica,sans-Serif" font-size="11.00">OPEN</text>
-<text text-anchor="start" x="1920.5" y="-1110.2" font-family="Helvetica,sans-Serif" font-size="11.00">BOOKED</text>
-<polygon fill="none" stroke="#333333" points="1914.5,-1101 1914.5,-1169 2010.5,-1169 2010.5,-1101 1914.5,-1101"/>
+<polygon fill="#fafafa" stroke="transparent" points="1953.5,-1101 1953.5,-1169 2049.5,-1169 2049.5,-1101 1953.5,-1101"/>
+<polygon fill="#e8eef7" stroke="transparent" points="1954.5,-1136 1954.5,-1168 2048.5,-1168 2048.5,-1136 1954.5,-1136"/>
+<polygon fill="none" stroke="#333333" points="1954.5,-1136 1954.5,-1168 2048.5,-1168 2048.5,-1136 1954.5,-1136"/>
+<text text-anchor="start" x="1959.5" y="-1155.2" font-family="Helvetica,sans-Serif" font-style="italic" font-size="11.00">«enumeration»</text>
+<text text-anchor="start" x="1968.5" y="-1144.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">SlotStatus</text>
+<polygon fill="none" stroke="#333333" points="1954.5,-1102 1954.5,-1136 2048.5,-1136 2048.5,-1102 1954.5,-1102"/>
+<text text-anchor="start" x="1959.5" y="-1122.2" font-family="Helvetica,sans-Serif" font-size="11.00">OPEN</text>
+<text text-anchor="start" x="1959.5" y="-1110.2" font-family="Helvetica,sans-Serif" font-size="11.00">BOOKED</text>
+<polygon fill="none" stroke="#333333" points="1953.5,-1101 1953.5,-1169 2049.5,-1169 2049.5,-1101 1953.5,-1101"/>
 </g>
 <!-- AppointmentStatus -->
 <g id="node20" class="node">
 <title>AppointmentStatus</title>
-<polygon fill="#fafafa" stroke="transparent" points="2060.5,-1089 2060.5,-1181 2192.5,-1181 2192.5,-1089 2060.5,-1089"/>
-<polygon fill="#e8eef7" stroke="transparent" points="2061.5,-1148 2061.5,-1180 2191.5,-1180 2191.5,-1148 2061.5,-1148"/>
-<polygon fill="none" stroke="#333333" points="2061.5,-1148 2061.5,-1180 2191.5,-1180 2191.5,-1148 2061.5,-1148"/>
-<text text-anchor="start" x="2084.5" y="-1167.2" font-family="Helvetica,sans-Serif" font-style="italic" font-size="11.00">«enumeration»</text>
-<text text-anchor="start" x="2066.5" y="-1156.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">AppointmentStatus</text>
-<polygon fill="none" stroke="#333333" points="2061.5,-1090 2061.5,-1148 2191.5,-1148 2191.5,-1090 2061.5,-1090"/>
-<text text-anchor="start" x="2066.5" y="-1134.2" font-family="Helvetica,sans-Serif" font-size="11.00">BOOKED</text>
-<text text-anchor="start" x="2066.5" y="-1122.2" font-family="Helvetica,sans-Serif" font-size="11.00">ARRIVED</text>
-<text text-anchor="start" x="2066.5" y="-1110.2" font-family="Helvetica,sans-Serif" font-size="11.00">COMPLETED</text>
-<text text-anchor="start" x="2066.5" y="-1098.2" font-family="Helvetica,sans-Serif" font-size="11.00">CANCELLED</text>
-<polygon fill="none" stroke="#333333" points="2060.5,-1089 2060.5,-1181 2192.5,-1181 2192.5,-1089 2060.5,-1089"/>
+<polygon fill="#fafafa" stroke="transparent" points="2099.5,-1089 2099.5,-1181 2231.5,-1181 2231.5,-1089 2099.5,-1089"/>
+<polygon fill="#e8eef7" stroke="transparent" points="2100.5,-1148 2100.5,-1180 2230.5,-1180 2230.5,-1148 2100.5,-1148"/>
+<polygon fill="none" stroke="#333333" points="2100.5,-1148 2100.5,-1180 2230.5,-1180 2230.5,-1148 2100.5,-1148"/>
+<text text-anchor="start" x="2123.5" y="-1167.2" font-family="Helvetica,sans-Serif" font-style="italic" font-size="11.00">«enumeration»</text>
+<text text-anchor="start" x="2105.5" y="-1156.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">AppointmentStatus</text>
+<polygon fill="none" stroke="#333333" points="2100.5,-1090 2100.5,-1148 2230.5,-1148 2230.5,-1090 2100.5,-1090"/>
+<text text-anchor="start" x="2105.5" y="-1134.2" font-family="Helvetica,sans-Serif" font-size="11.00">BOOKED</text>
+<text text-anchor="start" x="2105.5" y="-1122.2" font-family="Helvetica,sans-Serif" font-size="11.00">ARRIVED</text>
+<text text-anchor="start" x="2105.5" y="-1110.2" font-family="Helvetica,sans-Serif" font-size="11.00">COMPLETED</text>
+<text text-anchor="start" x="2105.5" y="-1098.2" font-family="Helvetica,sans-Serif" font-size="11.00">CANCELLED</text>
+<polygon fill="none" stroke="#333333" points="2099.5,-1089 2099.5,-1181 2231.5,-1181 2231.5,-1089 2099.5,-1089"/>
 </g>
 <!-- ReferralType -->
 <g id="node21" class="node">
 <title>ReferralType</title>
-<polygon fill="#fafafa" stroke="transparent" points="2242.5,-1101 2242.5,-1169 2376.5,-1169 2376.5,-1101 2242.5,-1101"/>
-<polygon fill="#e8eef7" stroke="transparent" points="2243.5,-1136 2243.5,-1168 2375.5,-1168 2375.5,-1136 2243.5,-1136"/>
-<polygon fill="none" stroke="#333333" points="2243.5,-1136 2243.5,-1168 2375.5,-1168 2375.5,-1136 2243.5,-1136"/>
-<text text-anchor="start" x="2267.5" y="-1155.2" font-family="Helvetica,sans-Serif" font-style="italic" font-size="11.00">«enumeration»</text>
-<text text-anchor="start" x="2270" y="-1144.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">ReferralType</text>
-<polygon fill="none" stroke="#333333" points="2243.5,-1102 2243.5,-1136 2375.5,-1136 2375.5,-1102 2243.5,-1102"/>
-<text text-anchor="start" x="2248.5" y="-1122.2" font-family="Helvetica,sans-Serif" font-size="11.00">NONE</text>
-<text text-anchor="start" x="2248.5" y="-1110.2" font-family="Helvetica,sans-Serif" font-size="11.00">SPECIALIST_REFERRAL</text>
-<polygon fill="none" stroke="#333333" points="2242.5,-1101 2242.5,-1169 2376.5,-1169 2376.5,-1101 2242.5,-1101"/>
+<polygon fill="#fafafa" stroke="transparent" points="2281.5,-1101 2281.5,-1169 2415.5,-1169 2415.5,-1101 2281.5,-1101"/>
+<polygon fill="#e8eef7" stroke="transparent" points="2282.5,-1136 2282.5,-1168 2414.5,-1168 2414.5,-1136 2282.5,-1136"/>
+<polygon fill="none" stroke="#333333" points="2282.5,-1136 2282.5,-1168 2414.5,-1168 2414.5,-1136 2282.5,-1136"/>
+<text text-anchor="start" x="2306.5" y="-1155.2" font-family="Helvetica,sans-Serif" font-style="italic" font-size="11.00">«enumeration»</text>
+<text text-anchor="start" x="2309" y="-1144.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">ReferralType</text>
+<polygon fill="none" stroke="#333333" points="2282.5,-1102 2282.5,-1136 2414.5,-1136 2414.5,-1102 2282.5,-1102"/>
+<text text-anchor="start" x="2287.5" y="-1122.2" font-family="Helvetica,sans-Serif" font-size="11.00">NONE</text>
+<text text-anchor="start" x="2287.5" y="-1110.2" font-family="Helvetica,sans-Serif" font-size="11.00">SPECIALIST_REFERRAL</text>
+<polygon fill="none" stroke="#333333" points="2281.5,-1101 2281.5,-1169 2415.5,-1169 2415.5,-1101 2281.5,-1101"/>
 </g>
 <!-- note0 -->
 <g id="node22" class="node">
 <title>note0</title>
-<polygon fill="#fff8c4" stroke="#999966" points="1192.5,-532 872.5,-532 872.5,-458 1198.5,-458 1198.5,-526 1192.5,-532"/>
-<polyline fill="none" stroke="#999966" points="1192.5,-532 1192.5,-526 "/>
-<polyline fill="none" stroke="#999966" points="1198.5,-526 1192.5,-526 "/>
-<text text-anchor="start" x="880.5" y="-520" font-family="Helvetica,sans-Serif" font-size="10.00">{endTime &gt; startTime; intervals are [start,end)}</text>
-<text text-anchor="start" x="880.5" y="-509" font-family="Helvetica,sans-Serif" font-size="10.00">{at most one non&#45;cancelled Appointment per slot}</text>
-<text text-anchor="start" x="880.5" y="-498" font-family="Helvetica,sans-Serif" font-size="10.00">{OPEN iff no current occupant; BOOKED otherwise}</text>
-<text text-anchor="start" x="880.5" y="-487" font-family="Helvetica,sans-Serif" font-size="10.00">Cancelled appointments retain the historical slot link.</text>
-<text text-anchor="start" x="880.5" y="-476" font-family="Helvetica,sans-Serif" font-size="10.00">Professional/location/time agree with assigned slot.</text>
-<text text-anchor="start" x="880.5" y="-465" font-family="Helvetica,sans-Serif" font-size="10.00">A professional&#39;s schedule (availability) is their set of timeSlots.</text>
+<polygon fill="#fff8c4" stroke="#999966" points="1191.5,-532 871.5,-532 871.5,-458 1197.5,-458 1197.5,-526 1191.5,-532"/>
+<polyline fill="none" stroke="#999966" points="1191.5,-532 1191.5,-526 "/>
+<polyline fill="none" stroke="#999966" points="1197.5,-526 1191.5,-526 "/>
+<text text-anchor="start" x="879.5" y="-520" font-family="Helvetica,sans-Serif" font-size="10.00">{endTime &gt; startTime; intervals are [start,end)}</text>
+<text text-anchor="start" x="879.5" y="-509" font-family="Helvetica,sans-Serif" font-size="10.00">{at most one non&#45;cancelled Appointment per slot}</text>
+<text text-anchor="start" x="879.5" y="-498" font-family="Helvetica,sans-Serif" font-size="10.00">{OPEN iff no current occupant; BOOKED otherwise}</text>
+<text text-anchor="start" x="879.5" y="-487" font-family="Helvetica,sans-Serif" font-size="10.00">Cancelled appointments retain the historical slot link.</text>
+<text text-anchor="start" x="879.5" y="-476" font-family="Helvetica,sans-Serif" font-size="10.00">Professional/location/time agree with assigned slot.</text>
+<text text-anchor="start" x="879.5" y="-465" font-family="Helvetica,sans-Serif" font-size="10.00">A professional&#39;s schedule (availability) is their set of timeSlots.</text>
 </g>
 <!-- note0&#45;&#45;TimeSlot -->
 <g id="edge36" class="edge">
 <title>note0&#45;&#45;TimeSlot</title>
-<path fill="none" stroke="#999966" stroke-dasharray="5,2" d="M1035.5,-457.94C1035.5,-429.97 1035.5,-391.2 1035.5,-362.22"/>
+<path fill="none" stroke="#999966" stroke-dasharray="5,2" d="M1034.5,-457.94C1034.5,-429.97 1034.5,-391.2 1034.5,-362.22"/>
 </g>
 <!-- note1 -->
 <g id="node23" class="node">
@@ -607,55 +611,56 @@
 <!-- note1&#45;&#45;Appointment -->
 <g id="edge37" class="edge">
 <title>note1&#45;&#45;Appointment</title>
-<path fill="none" stroke="#999966" stroke-dasharray="5,2" d="M581.9,-685.94C580.31,-649.92 577.84,-594.05 575.99,-552.21"/>
+<path fill="none" stroke="#999966" stroke-dasharray="5,2" d="M581.74,-685.94C579.99,-649.92 577.27,-594.05 575.24,-552.21"/>
 </g>
 <!-- note2 -->
 <g id="node24" class="node">
 <title>note2</title>
-<polygon fill="#fff8c4" stroke="#999966" points="1327.5,-1155.5 1109.5,-1155.5 1109.5,-1114.5 1333.5,-1114.5 1333.5,-1149.5 1327.5,-1155.5"/>
-<polyline fill="none" stroke="#999966" points="1327.5,-1155.5 1327.5,-1149.5 "/>
-<polyline fill="none" stroke="#999966" points="1333.5,-1149.5 1327.5,-1149.5 "/>
-<text text-anchor="start" x="1117.5" y="-1143.5" font-family="Helvetica,sans-Serif" font-size="10.00">{exactly one internal or external issuer}</text>
-<text text-anchor="start" x="1117.5" y="-1132.5" font-family="Helvetica,sans-Serif" font-size="10.00">{requests specialty, professional, or both}</text>
-<text text-anchor="start" x="1117.5" y="-1121.5" font-family="Helvetica,sans-Serif" font-size="10.00">UC3 issues internal referrals only.</text>
+<polygon fill="#fff8c4" stroke="#999966" points="1390,-1161 1093,-1161 1093,-1109 1396,-1109 1396,-1155 1390,-1161"/>
+<polyline fill="none" stroke="#999966" points="1390,-1161 1390,-1155 "/>
+<polyline fill="none" stroke="#999966" points="1396,-1155 1390,-1155 "/>
+<text text-anchor="start" x="1101" y="-1149" font-family="Helvetica,sans-Serif" font-size="10.00">{exactly one internal or external issuer}</text>
+<text text-anchor="start" x="1101" y="-1138" font-family="Helvetica,sans-Serif" font-size="10.00">{at least one requested specialty or professional}</text>
+<text text-anchor="start" x="1101" y="-1127" font-family="Helvetica,sans-Serif" font-size="10.00">Initial status is PENDING.</text>
+<text text-anchor="start" x="1101" y="-1116" font-family="Helvetica,sans-Serif" font-size="10.00">UC3 records internal issuers. NC6 records external issuers.</text>
 </g>
 <!-- note2&#45;&#45;Referral -->
 <g id="edge38" class="edge">
 <title>note2&#45;&#45;Referral</title>
-<path fill="none" stroke="#999966" stroke-dasharray="5,2" d="M1217.19,-1114.35C1212.57,-1095.69 1204.15,-1067.26 1191.5,-1045 1181.22,-1026.91 1167.07,-1009.07 1153.64,-994.04"/>
+<path fill="none" stroke="#999966" stroke-dasharray="5,2" d="M1239.58,-1108.7C1235.12,-1090 1227.25,-1064.52 1214.5,-1045 1200.12,-1022.99 1179.18,-1002.82 1160.18,-987.1"/>
 </g>
 <!-- note3 -->
 <g id="node25" class="node">
 <title>note3</title>
-<polygon fill="#fff8c4" stroke="#999966" points="1858.5,-1161 1570.5,-1161 1570.5,-1109 1864.5,-1109 1864.5,-1155 1858.5,-1161"/>
-<polyline fill="none" stroke="#999966" points="1858.5,-1161 1858.5,-1155 "/>
-<polyline fill="none" stroke="#999966" points="1864.5,-1155 1858.5,-1155 "/>
-<text text-anchor="start" x="1578.5" y="-1149" font-family="Helvetica,sans-Serif" font-size="10.00">{professional, specialty, or date range supplied}</text>
-<text text-anchor="start" x="1578.5" y="-1138" font-family="Helvetica,sans-Serif" font-size="10.00">Supplied criteria are combined; dates are inclusive.</text>
-<text text-anchor="start" x="1578.5" y="-1127" font-family="Helvetica,sans-Serif" font-size="10.00">Acceptance alone leaves WAITING and creates no hold.</text>
-<text text-anchor="start" x="1578.5" y="-1116" font-family="Helvetica,sans-Serif" font-size="10.00">Sample CSV descriptions alone do not establish an entry.</text>
+<polygon fill="#fff8c4" stroke="#999966" points="1897.5,-1161 1609.5,-1161 1609.5,-1109 1903.5,-1109 1903.5,-1155 1897.5,-1161"/>
+<polyline fill="none" stroke="#999966" points="1897.5,-1161 1897.5,-1155 "/>
+<polyline fill="none" stroke="#999966" points="1903.5,-1155 1897.5,-1155 "/>
+<text text-anchor="start" x="1617.5" y="-1149" font-family="Helvetica,sans-Serif" font-size="10.00">{professional, specialty, or date range supplied}</text>
+<text text-anchor="start" x="1617.5" y="-1138" font-family="Helvetica,sans-Serif" font-size="10.00">Supplied criteria are combined; dates are inclusive.</text>
+<text text-anchor="start" x="1617.5" y="-1127" font-family="Helvetica,sans-Serif" font-size="10.00">Acceptance alone leaves WAITING and creates no hold.</text>
+<text text-anchor="start" x="1617.5" y="-1116" font-family="Helvetica,sans-Serif" font-size="10.00">Sample CSV descriptions alone do not establish an entry.</text>
 </g>
 <!-- note3&#45;&#45;WaitlistEntry -->
 <g id="edge39" class="edge">
 <title>note3&#45;&#45;WaitlistEntry</title>
-<path fill="none" stroke="#999966" stroke-dasharray="5,2" d="M1691.92,-1108.97C1666.44,-1084.05 1626.41,-1044.89 1592.97,-1012.18"/>
+<path fill="none" stroke="#999966" stroke-dasharray="5,2" d="M1725.63,-1108.97C1694.89,-1084.05 1646.6,-1044.89 1606.25,-1012.18"/>
 </g>
 <!-- note4 -->
 <g id="node26" class="node">
 <title>note4</title>
-<polygon fill="#fff8c4" stroke="#999966" points="2174.5,-200.5 1904.5,-200.5 1904.5,-137.5 2180.5,-137.5 2180.5,-194.5 2174.5,-200.5"/>
-<polyline fill="none" stroke="#999966" points="2174.5,-200.5 2174.5,-194.5 "/>
-<polyline fill="none" stroke="#999966" points="2180.5,-194.5 2174.5,-194.5 "/>
-<text text-anchor="start" x="1912.5" y="-188.5" font-family="Helvetica,sans-Serif" font-size="10.00">Each predefined resource is one allocatable unit.</text>
-<text text-anchor="start" x="1912.5" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">Role units are not tied to specific personnel.</text>
-<text text-anchor="start" x="1912.5" y="-166.5" font-family="Helvetica,sans-Serif" font-size="10.00">{no overlapping active allocations of the same unit}</text>
-<text text-anchor="start" x="1912.5" y="-155.5" font-family="Helvetica,sans-Serif" font-size="10.00">{selected kind/location/quantity meet requirements}</text>
-<text text-anchor="start" x="1912.5" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00">Cancellation releases allocation links.</text>
+<polygon fill="#fff8c4" stroke="#999966" points="2173.5,-200.5 1903.5,-200.5 1903.5,-137.5 2179.5,-137.5 2179.5,-194.5 2173.5,-200.5"/>
+<polyline fill="none" stroke="#999966" points="2173.5,-200.5 2173.5,-194.5 "/>
+<polyline fill="none" stroke="#999966" points="2179.5,-194.5 2173.5,-194.5 "/>
+<text text-anchor="start" x="1911.5" y="-188.5" font-family="Helvetica,sans-Serif" font-size="10.00">Each predefined resource is one allocatable unit.</text>
+<text text-anchor="start" x="1911.5" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">Role units are not tied to specific personnel.</text>
+<text text-anchor="start" x="1911.5" y="-166.5" font-family="Helvetica,sans-Serif" font-size="10.00">{no overlapping active allocations of the same unit}</text>
+<text text-anchor="start" x="1911.5" y="-155.5" font-family="Helvetica,sans-Serif" font-size="10.00">{selected kind/location/quantity meet requirements}</text>
+<text text-anchor="start" x="1911.5" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00">Cancellation releases allocation links.</text>
 </g>
 <!-- note4&#45;&#45;Resource -->
 <g id="edge40" class="edge">
 <title>note4&#45;&#45;Resource</title>
-<path fill="none" stroke="#999966" stroke-dasharray="5,2" d="M1904.3,-138.76C1895.91,-137.12 1887.6,-135.52 1879.5,-134 1687.12,-98 1460.33,-61.96 1339.16,-43.22"/>
+<path fill="none" stroke="#999966" stroke-dasharray="5,2" d="M1903.3,-138.76C1894.91,-137.12 1886.6,-135.52 1878.5,-134 1686.12,-98 1459.33,-61.96 1338.16,-43.22"/>
 </g>
 </g>
 </svg>
