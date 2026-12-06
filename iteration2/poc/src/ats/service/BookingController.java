@@ -12,7 +12,8 @@ import java.util.List;
 /**
  * Use case controller for UC1 Request Appointment (GRASP Controller). Receives the system operations
  * SO01 startBooking, SO02 bookTimeSlot, SO03 cancelBooking and SO18 registerPatient (UC1 E1a) and
- * delegates. Search Availability (SO26) stays on AvailabilityService (Part B).
+ * delegates. It also receives the front desk operations around a booking: SO11 searchPatients,
+ * SO14 registerArrival and SO17 cancelAppointment. Search Availability (SO26) stays on AvailabilityService (Part B).
  */
 public class BookingController {
     private final PatientRegistry patients;
@@ -84,6 +85,25 @@ public class BookingController {
         }
         setCurrentPatient(p);
         return p;
+    }
+
+    /** SO11 / CO11 (NC4 Search Patient). A query only: nothing is changed or recorded. */
+    public List<Patient> searchPatients(String text) {
+        return patients.search(text);
+    }
+
+    /** SO14 / CO14 (NC1 Register Arrival). Marks the appointment arrived and records the activity. */
+    public void registerArrival(Appointment a) {
+        if (a == null) throw new IllegalArgumentException("Pick an appointment first.");
+        a.registerArrival();
+        log.record(staffName, "patient arrived", a.getPatient());
+    }
+
+    /** SO17 / CO17. Cancels a booked appointment, which opens its time slot again, and records the activity. */
+    public void cancelAppointment(Appointment a) {
+        if (a == null) throw new IllegalArgumentException("Pick an appointment first.");
+        a.cancel();
+        log.record(staffName, "appointment cancelled", a.getPatient());
     }
 
     public Patient getCurrentPatient() { return currentPatient; }

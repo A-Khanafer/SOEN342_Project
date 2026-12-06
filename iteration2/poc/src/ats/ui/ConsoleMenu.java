@@ -49,7 +49,8 @@ import java.util.Set;
 
 /**
  * Console menu that runs the whole PoC: Make Availability (SO25), Search Availability (SO26),
- * Request Appointment / booking (SO01-SO03, SO18), cancel (SO17), Import CSV (SO31), Export CSV (SO32),
+ * Request Appointment / booking (SO01-SO03, SO18), search patients (SO11), register arrival (SO14),
+ * cancel (SO17), Import CSV (SO31), Export CSV (SO32),
  * Export to iCal by professional, patient or referral type (SO35).
  * The menu is UI only: every system operation is delegated to a controller or service.
  * It owns the shared application state, so the CSV importer and the booking code see the same objects.
@@ -57,7 +58,6 @@ import java.util.Set;
 public class ConsoleMenu {
     private static final Path DEFAULT_DATABASE = Path.of("data", "ats.sqlite");
     private final Scanner in;
-    private final String staffName;
     private final ProfessionalRegistry professionals = new ProfessionalRegistry();
     private final AvailabilityService availability = new AvailabilityService();
     private final ClinicLocation mainClinic = new ClinicLocation("Main Clinic", null, null);
@@ -77,7 +77,6 @@ public class ConsoleMenu {
 
     private ConsoleMenu(Scanner in, String staffName, Path databaseFile) {
         this.in = in;
-        this.staffName = staffName;
         this.booking = new BookingController(patients, appointments, log, staffName);
         this.csv = new CsvImportExport(professionals, availability, mainClinic, patientList, appointmentList);
         this.persistence = new SqliteDataMapper(databaseFile);
@@ -113,6 +112,7 @@ public class ConsoleMenu {
             println(" 9. Show imported waiting list information");
             println("10. Show activity log");
             println("11. Export appointments to a calendar file (.ics)");
+            println("12. Register a patient's arrival");
             println(" 0. Exit");
             String choice = ask("Choose");
             if (choice == null) return; // end of input
@@ -129,6 +129,7 @@ public class ConsoleMenu {
                     case "9" -> showWaitlistInfo();
                     case "10" -> showLog();
                     case "11" -> exportICal();
+                    case "12" -> registerArrival();
                     case "0" -> { println("Goodbye."); return; }
                     default -> println("Unknown option \"" + choice + "\". Type a number from the menu.");
                 }
@@ -303,11 +304,11 @@ public class ConsoleMenu {
         return p;
     }
 
-    // ------------------------------------------------------------------ 5. Find a patient
+    // ------------------------------------------------------------------ 5. Find a patient (SO11, NC4 Search Patient)
 
     private Patient findPatient() {
-        String key = askRequired("Phone number or patient number");
-        List<Patient> matches = patients.findByKey(key);
+        String key = askRequired("Search by phone, patient number, insurance number, date of birth (YYYY-MM-DD) or name");
+        List<Patient> matches = booking.searchPatients(key);
         if (matches.isEmpty()) {
             println("No patient found.");
             return null;
@@ -318,7 +319,7 @@ public class ConsoleMenu {
             if (list.isEmpty()) println("   no appointments");
             for (Appointment a : list) println("   " + describe(a));
         }
-        if (matches.size() > 1) println("Several patients share this phone number. Use the patient number to pick one.");
+        if (matches.size() > 1) println("Several patients match. Search again with the patient number to pick one.");
         return matches.size() == 1 ? matches.get(0) : null;
     }
 
@@ -327,21 +328,38 @@ public class ConsoleMenu {
     private void cancelAppointment() throws IOException {
         Patient p = findPatient();
         if (p == null) return;
+        Appointment a = pickBookedAppointment(p, "Appointment to cancel");
+        if (a == null) return;
+        booking.cancelAppointment(a);
+        save();
+        println("Cancelled. The time slot is open again.");
+    }
+
+    // ------------------------------------------------------------------ 12. Register arrival (SO14, NC1)
+
+    private void registerArrival() throws IOException {
+        Patient p = findPatient();
+        if (p == null) return;
+        Appointment a = pickBookedAppointment(p, "Appointment the patient is here for");
+        if (a == null) return;
+        booking.registerArrival(a);
+        save();
+        println("Arrival registered at " + a.getArrivalTime().toLocalTime().withNano(0) + ": " + describe(a));
+    }
+
+    /** Lists the patient's booked appointments and asks for one. Returns null if there are none. */
+    private Appointment pickBookedAppointment(Patient p, String prompt) {
         List<Appointment> booked = new ArrayList<>();
         for (Appointment a : appointments.findByPatient(p)) {
             if (a.getStatus() == AppointmentStatus.BOOKED) booked.add(a);
         }
         if (booked.isEmpty()) {
-            println("No booked appointments to cancel.");
-            return;
+            println("No booked appointments for this patient.");
+            return null;
         }
         for (int i = 0; i < booked.size(); i++) println(String.format(" %d. %s", i + 1, describe(booked.get(i))));
-        int n = askInt("Appointment to cancel", 1, booked.size());
-        Appointment a = booked.get(n - 1);
-        a.cancel();
-        log.record(staffName, "appointment cancelled", p);
-        save();
-        println("Cancelled. The time slot is open again.");
+        int n = askInt(prompt, 1, booked.size());
+        return booked.get(n - 1);
     }
 
     // ------------------------------------------------------------------ 7-8. CSV (SO31, SO32, Part A)
