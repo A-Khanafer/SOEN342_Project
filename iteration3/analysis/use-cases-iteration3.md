@@ -18,9 +18,9 @@ Every other use case, actor link and relationship of Iteration II is unchanged.
 
 ## UC2 Conduct Consultation (revised)
 
-Only the parts that change are listed. The rest of the fully dressed UC2 (`iteration1/UC2-conduct-consultation.pdf`) still applies.
+The full revised use case is in [UC2-conduct-consultation-v2.pdf](UC2-conduct-consultation-v2.pdf) (source [UC2-conduct-consultation-v2.md](UC2-conduct-consultation-v2.md)). It replaces the Iteration 1 version, now in `archives/iteration1/UC2-conduct-consultation.pdf`. The changes are summarized below.
 
-**Stakeholders and interests.** Administrative Staff: wants the Appointment marked completed so the schedule is right, and can read the additional notes (for example, an amount paid at the desk). Does not see the clinical content. *(Iteration I said "so the Schedule and any Invoice are right".)*
+**Stakeholders and interests.** Administrative Staff: wants the Appointment marked completed so the schedule is right, and can read the additional notes. Does not see the clinical content. *(Iteration I said "so the Schedule and any Invoice are right".)*
 
 **Success guarantee.**
 - A Consultation is recorded, linked to the Appointment, with the Healthcare Professional's notes.
@@ -29,10 +29,12 @@ Only the parts that change are listed. The rest of the fully dressed UC2 (`itera
 - ActivityRecords are saved for opening the ClinicalRecord and for recording the Consultation.
 - Any follow-up Appointment made through Request Follow-up Appointment is linked to the Consultation. *(The Prescription is removed from this line.)*
 
-**Main success scenario** (steps 6 to 8 change):
+**Main success scenario** (steps 2 and 6 to 8 change):
 
-1. to 5. Unchanged.
-6. The Healthcare Professional requests to end the consultation and, if needed, writes additional notes about the appointment (free text, optional), such as advice about medication or a fee paid at the clinic.
+1. Unchanged.
+2. The System verifies that the Appointment is booked or that the Patient has arrived (status BOOKED or ARRIVED), that it is scheduled for today, and that it is assigned to this HealthcareProfessional. *(Iteration I said "confirmed". The system has no confirmed status.)*
+3. to 5. Unchanged.
+6. The Healthcare Professional requests to end the consultation and, if needed, writes additional notes about the appointment (free text, optional), such as advice about medication or instructions for the Patient.
 7. The System records a Consultation with the notes, links it to the Appointment, and adds it to the Patient's ClinicalRecord.
 8. The System marks the Appointment completed and saves the additional notes with it.
 9. and 10. Unchanged.
