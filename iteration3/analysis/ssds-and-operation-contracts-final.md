@@ -279,3 +279,42 @@ SOEN 342 Appointment Tracking System, Iteration III
 **Failures** Unavailable times, concurrent slot loss, cancellation and save failures are unspecified.
 
 **Notes** The brief supplies a service and time frame, looks up open times and states that a booking is made. It leaves the exact time, location and initial status unspecified. Consultation timing and the applicable scheduling and referral rules need clarification.
+
+\newpage
+
+### CO25 createAvailability
+
+**Operation**\
+`createAvailability(professional: HealthcareProfessional, location: ClinicLocation,`\
+`startDate: LocalDate, endDate: LocalDate, pattern: RecurrencePattern,`\
+`startTime: LocalTime, endTime: LocalTime, slotMinutes: int)`
+
+**Cross references** Make Availability, SO25. [Make Availability SSD](../../iteration2/analysis/ssd/so25-make-availability.svg).
+
+**Preconditions** The system has identified the Administrative Staff member and resolved the HealthcareProfessional and ClinicLocation for the request.
+
+**Postconditions**
+
+1. Instances. A TimeSlot was created for each full slot that fit the time window on a date selected by pattern, including either date bound if it matched. No existing instance was deleted.
+2. Attributes. Each TimeSlot's date was set to its matching date. Its startTime was set to the corresponding slot boundary in the daily window. Its endTime was set to startTime plus slotMinutes, and its status was set to OPEN.
+3. Associations. Each TimeSlot was associated with professional through has availability and with location through applies at.
+
+**Failures** Missing input, a reversed date range, an end time at or before the start time, or a nonpositive slot length caused an input error. If any new TimeSlot overlapped an existing slot for the same professional on that date, the whole request was rejected and the conflicting slots were reported. Slots that only touch may share a boundary. On failure, no TimeSlot was added to the schedule.
+
+**Result** The created TimeSlots were returned. The list was empty if no date matched or no full slot fit.
+
+### CO26 searchAvailability
+
+**Operation** `searchAvailability(criteria: SearchCriteria)`
+
+**Cross references** Search Availability, SO26, and UC1 M3. [Search Availability SSD](../../iteration2/analysis/ssd/so26-search-availability.svg).
+
+**Preconditions** The system has identified the Administrative Staff member. The slot schedule is available for searching and may be empty.
+
+**Postconditions**
+
+1. Instances. No domain instance was created or deleted.
+2. Attributes. No domain attribute was modified.
+3. Associations. No domain association was formed or broken.
+
+**Result** The system returned the OPEN TimeSlots that matched all supplied criteria, sorted by date and startTime. The optional fields were professional, specialty, fromDate and toDate. A specialty matched through the slot's HealthcareProfessional. Date bounds were inclusive. Empty criteria returned all OPEN slots. A search with no matching slot returned an empty list.
