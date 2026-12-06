@@ -9,7 +9,15 @@ graph G {
   "MedSpecialty" [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4" color="#333333" bgcolor="#FAFAFA"><tr><td bgcolor="#E8EEF7" align="center"><b>MedSpecialty</b></td></tr><tr><td align="left" balign="left">specialtyName<br align='left'/></td></tr></table>>];
   "MedicalService" [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4" color="#333333" bgcolor="#FAFAFA"><tr><td bgcolor="#E8EEF7" align="center"><b>MedicalService</b></td></tr><tr><td align="left" balign="left">name<br align='left'/>requiresReferral: Boolean<br align='left'/></td></tr></table>>];
   "TimeSlot" [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4" color="#333333" bgcolor="#FAFAFA"><tr><td bgcolor="#E8EEF7" align="center"><b>TimeSlot</b></td></tr><tr><td align="left" balign="left">date: Date<br align='left'/>startTime: Time<br align='left'/>endTime: Time<br align='left'/>status: SlotStatus<br align='left'/></td></tr></table>>];
-  "Appointment" [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4" color="#333333" bgcolor="#FAFAFA"><tr><td bgcolor="#E8EEF7" align="center"><b>Appointment</b></td></tr><tr><td align="left" balign="left">status: AppointmentStatus<br align='left'/>arrivalTime [0..1]<br align='left'/>referralType: ReferralType<br align='left'/>additionalNotes: Text [0..1]<br align='left'/></td></tr></table>>];
+  "Appointment" [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#333333" bgcolor="#FAFAFA">
+      <tr><td port="title" bgcolor="#E8EEF7" align="center" border="1" sides="B"><b>Appointment</b></td></tr>
+      <tr><td port="status" align="left">status: AppointmentStatus</td></tr>
+      <tr><td align="left">arrivalTime [0..1]</td></tr>
+      <tr><td port="referral" align="left">referralType: ReferralType</td></tr>
+      <tr><td port="notes" align="left">additionalNotes: Text [0..1]</td></tr>
+    </table>
+  >];
   "ClinicalRecord" [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4" color="#333333" bgcolor="#FAFAFA"><tr><td bgcolor="#E8EEF7" align="center"><b>ClinicalRecord</b></td></tr><tr><td align="left" balign="left">recordNumber<br align='left'/>createdDate<br align='left'/></td></tr></table>>];
   "Consultation" [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4" color="#333333" bgcolor="#FAFAFA"><tr><td bgcolor="#E8EEF7" align="center"><b>Consultation</b></td></tr><tr><td align="left" balign="left">observations<br align='left'/>diagnosis<br align='left'/>treatmentRecommendations<br align='left'/>followUpRequired<br align='left'/></td></tr></table>>];
   "Referral" [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4" color="#333333" bgcolor="#FAFAFA"><tr><td bgcolor="#E8EEF7" align="center"><b>Referral</b></td></tr><tr><td align="left" balign="left">issueDate<br align='left'/>clinicalReason<br align='left'/>priority<br align='left'/>status<br align='left'/></td></tr></table>>];
@@ -23,12 +31,12 @@ graph G {
   "SlotStatus" [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4" color="#333333" bgcolor="#FAFAFA"><tr><td bgcolor="#E8EEF7" align="center"><i>«enumeration»</i><br/><b>SlotStatus</b></td></tr><tr><td align="left" balign="left">OPEN<br align='left'/>BOOKED<br align='left'/></td></tr></table>>];
   "AppointmentStatus" [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4" color="#333333" bgcolor="#FAFAFA"><tr><td bgcolor="#E8EEF7" align="center"><i>«enumeration»</i><br/><b>AppointmentStatus</b></td></tr><tr><td align="left" balign="left">BOOKED<br align='left'/>ARRIVED<br align='left'/>COMPLETED<br align='left'/>CANCELLED<br align='left'/></td></tr></table>>];
   "ReferralType" [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4" color="#333333" bgcolor="#FAFAFA"><tr><td bgcolor="#E8EEF7" align="center"><i>«enumeration»</i><br/><b>ReferralType</b></td></tr><tr><td align="left" balign="left">NONE<br align='left'/>SPECIALIST_REFERRAL<br align='left'/></td></tr></table>>];
-  "Patient" -- "Insurance" [taillabel="1" headlabel="0..*" label="has"];
-  "Patient" -- "Appointment" [taillabel="patient 1" headlabel="appointments 0..*" label="books"];
-  "Patient" -- "ClinicalRecord" [taillabel="1" headlabel="1" label="has"];
+  "Patient" -- "Insurance" [taillabel="1" headlabel="0..*" label="has" dir=back arrowtail=odiamond];
+  "Patient" -- "Appointment" [taillabel="patient 1" headlabel="appointments 0..*" label="books" headport=nw labelangle=37 labeldistance=6.3];
+  "Patient" -- "ClinicalRecord" [taillabel="1" headlabel="1" label="has" dir=back arrowtail=diamond];
   "Patient" -- "Referral" [taillabel="1" headlabel="0..*" label="concerns"];
   "Patient" -- "ActivityRecord" [taillabel="0..1" headlabel="0..*" label="concerns"];
-  "HealthcareProfessional" -- "Appointment" [taillabel="professional 1" headlabel="appointments 0..*" label="is booked for"];
+  "HealthcareProfessional" -- "Appointment" [taillabel="professional 1" headlabel="appointments 0..*" label="is booked for" headport="title:e" labelangle=-12 labeldistance=4.9];
   "HealthcareProfessional" -- "ClinicLocation" [taillabel="0..*" headlabel="1..*" label="practises at"];
   "HealthcareProfessional" -- "MedSpecialty" [taillabel="0..*" headlabel="0..*" label="has"];
   "HealthcareProfessional" -- "TimeSlot" [taillabel="professional 1" headlabel="timeSlots 0..*" label="has availability"];
@@ -37,27 +45,27 @@ graph G {
   "ExternalPhysician" -- "Referral" [taillabel="externalIssuer 0..1" headlabel="issuedReferrals 0..*" label="refers (external issuer)"];
   "Referral" -- "MedSpecialty" [taillabel="0..*" headlabel="requestedSpecialty 0..1" label="requests specialty"];
   "Referral" -- "HealthcareProfessional" [taillabel="requestedReferrals 0..*" headlabel="requestedProfessional 0..1" label="requests professional"];
-  "Referral" -- "Appointment" [taillabel="0..1" headlabel="0..*" label="results in"];
-  "Appointment" -- "ClinicLocation" [taillabel="0..*" headlabel="1" label="held at"];
-  "Appointment" -- "MedicalService" [taillabel="0..*" headlabel="1" label="is for"];
-  "Appointment" -- "TimeSlot" [taillabel="appointments 0..*" headlabel="timeSlot 1" label="assigned to (history retained)"];
-  "Appointment" -- "Consultation" [taillabel="1" headlabel="0..1" label="results in"];
-  "ClinicalRecord" -- "Consultation" [taillabel="1" headlabel="0..*" label="contains"];
-  "Consultation" -- "Appointment" [taillabel="0..1" headlabel="0..*" label="requests follow-up"];
+  "Referral" -- "Appointment" [taillabel="0..1" headlabel="0..*" label="results in" headport=ne labelangle=30 labeldistance=2];
+  "Appointment" -- "ClinicLocation" [taillabel="0..*" headlabel="1" label="held at" tailport=se labelangle=-30 labeldistance=2.3];
+  "Appointment" -- "MedicalService" [taillabel="0..*" headlabel="1" label="is for" tailport="status:e" labelangle=12 labeldistance=3.4];
+  "Appointment" -- "TimeSlot" [taillabel="appointments\n0..*" headlabel="timeSlot 1" label="assigned to (history retained)" tailport="notes:e" labelangle=17 labeldistance=6.4];
+  "Appointment" -- "Consultation" [taillabel="1" headlabel="0..1" label="results in" tailport=s labelangle=15 labeldistance=1.8];
+  "ClinicalRecord" -- "Consultation" [taillabel="1" headlabel="0..*" label="contains" dir=back arrowtail=diamond];
+  "Consultation" -- "Appointment" [taillabel="0..1" headlabel="0..*" label="requests follow-up" headport="referral:w" labelangle=-24 labeldistance=2.3];
   "HealthcareProfessional" -- "MedicalService" [taillabel="0..*" headlabel="1..*" label="provides"];
   "MedicalService" -- "MedSpecialty" [taillabel="0..*" headlabel="0..1" label="belongs to"];
-  "WaitingList" -- "WaitlistEntry" [taillabel="1" headlabel="0..*" label="contains"];
+  "WaitingList" -- "WaitlistEntry" [taillabel="1" headlabel="0..*" label="contains" dir=back arrowtail=diamond];
   "Patient" -- "WaitlistEntry" [taillabel="1" headlabel="0..*" label="requests placement"];
   "WaitlistEntry" -- "MedicalService" [taillabel="0..*" headlabel="1" label="waits for"];
   "WaitlistEntry" -- "HealthcareProfessional" [taillabel="0..*" headlabel="0..1" label="requests professional"];
   "WaitlistEntry" -- "MedSpecialty" [taillabel="0..*" headlabel="0..1" label="requests specialty"];
-  "WaitlistEntry" -- "WaitlistOffer" [taillabel="1" headlabel="0..*" label="receives"];
+  "WaitlistEntry" -- "WaitlistOffer" [taillabel="1" headlabel="0..*" label="receives" dir=back arrowtail=diamond];
   "WaitlistOffer" -- "TimeSlot" [taillabel="0..*" headlabel="1" label="offers by telephone"];
-  "WaitlistEntry" -- "Appointment" [taillabel="0..1" headlabel="0..1" label="fulfilled by"];
-  "MedicalService" -- "ResourceRequirement" [taillabel="1" headlabel="0..*" label="requires"];
+  "WaitlistEntry" -- "Appointment" [taillabel="0..1" headlabel="0..1" label="fulfilled by" headport=n labelangle=75 labeldistance=3.4];
+  "MedicalService" -- "ResourceRequirement" [taillabel="1" headlabel="0..*" label="requires" dir=back arrowtail=diamond];
   "ResourceRequirement" -- "Resource" [taillabel="0..*" headlabel="0..*" label="can be satisfied by"];
-  "ClinicLocation" -- "Resource" [taillabel="1" headlabel="0..*" label="provides predefined units"];
-  "Appointment" -- "Resource" [taillabel="allocatedTo 0..*" headlabel="allocatedResources 0..*" label="allocates for its interval"];
+  "ClinicLocation" -- "Resource" [taillabel="1" headlabel="0..*" label="provides predefined units" dir=back arrowtail=odiamond labelangle=39 labeldistance=2.3];
+  "Appointment" -- "Resource" [taillabel="allocatedTo 0..*" headlabel="allocatedResources 0..*" label="allocates for its interval" tailport=sw labelangle=38 labeldistance=6.2];
   note0 [shape=note style=filled fillcolor="#FFF8C4" color="#999966" fontsize=10 label=<{endTime &gt; startTime; intervals are [start,end)}<br align='left'/>{at most one non-cancelled Appointment per slot}<br align='left'/>{OPEN iff no current occupant; BOOKED otherwise}<br align='left'/>Cancelled appointments retain the historical slot link.<br align='left'/>Professional/location/time agree with assigned slot.<br align='left'/>A professional&#x27;s schedule (availability) is their set of timeSlots.<br align='left'/>>];
   note0 -- "TimeSlot" [style=dashed color="#999966"];
   note1 [shape=note style=filled fillcolor="#FFF8C4" color="#999966" fontsize=10 label=<An appointment&#x27;s date and times are those of its timeSlot.<br align='left'/>referralType is chosen at booking (default NONE). It labels the<br align='left'/>appointment for selection (SO35 export); it is not the Referral of UC3.<br align='left'/>additionalNotes: optional free text written when the appointment<br align='left'/>is closed and finalized (SO06 endConsultation). Per the Board, it<br align='left'/>replaces fees, invoices, payments and prescriptions (OCL: ocl-constraints.md).<br align='left'/>>];
