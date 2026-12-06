@@ -4,47 +4,36 @@
 - Elias Nasrallah (40233118)
 - Ryan Helou (40315563)
 
-## Iteration III: where everything is
+## Final artifacts
 
-| Handout deliverable | Location |
-|---------------------|----------|
-| Updated use case diagram | [iteration3/analysis/use-case-diagram.svg](iteration3/analysis/use-case-diagram.svg) (PNG and PlantUML source alongside); changes and revised UC2 in [use-cases-iteration3.md](iteration3/analysis/use-cases-iteration3.md) |
-| Updated domain model (payments and prescriptions removed) | [iteration3/analysis/domain-model.svg](iteration3/analysis/domain-model.svg) (PNG and PlantUML source alongside) |
-| Updated UML class diagram | [iteration3/design/class-diagram/design-class-diagram.svg](iteration3/design/class-diagram/design-class-diagram.svg), notes in its [README](iteration3/design/class-diagram/README.md) |
-| System Data Model in UML | [iteration3/design/data-model/system-data-model.svg](iteration3/design/data-model/system-data-model.svg); persistence classes in [iteration3/design/persistence/](iteration3/design/persistence/persistence-class-diagram.svg) |
-| Sequence diagram for the sample export | [iteration3/design/ical-export/sd-so35-export-professional-ical.svg](iteration3/design/ical-export/sd-so35-export-professional-ical.svg) |
-| OCL constraints (the six business rules) | [iteration3/analysis/ocl-constraints.md](iteration3/analysis/ocl-constraints.md) |
-| Updated SSDs | UC2: [iteration3/analysis/ssd/so04-so07-uc2-conduct-consultation.svg](iteration3/analysis/ssd/so04-so07-uc2-conduct-consultation.svg); UC1 SO02 (referral type): [iteration2/analysis/ssd/](iteration2/analysis/ssd/); SO35: [iteration3/analysis/ssd/](iteration3/analysis/ssd/) |
-| Updated operation contracts | [iteration3/analysis/operation-contracts-iteration3.md](iteration3/analysis/operation-contracts-iteration3.md) (CO6 revised; CO19, CO20, CO23 retired); CO2 in [UC1-operation-contracts.pdf](iteration2/analysis/UC1-operation-contracts.pdf) (v2.1); CO35 in [ical-export.md](iteration3/analysis/ical-export.md) |
-| Updated interaction diagrams | UC1 SO02 [design/uc1/so02-book-time-slot.svg](iteration2/design/uc1/so02-book-time-slot.svg) (referral type); UC2 SO06 [design/uc2/so06-end-consultation.svg](iteration2/design/uc2/so06-end-consultation.svg) (additional notes) |
-| Final code | [iteration2/poc](iteration2/poc/) (see Running the PoC) |
+Every file in this table is the final version. Older versions we replaced during the project are in the [archives](archives/) folder so they don't get mixed up with the final ones.
 
-### What changed in Iteration III
+Critical use cases: UC1 Request Appointment, UC2 Conduct Consultation and UC3 Issue Referral. Everything else on the use case diagram is non-critical.
+
+| Artifact | Final file |
+|----------|------------|
+| Use case diagram | [iteration3/analysis/use-case-diagram.svg](iteration3/analysis/use-case-diagram.svg) (PNG and PlantUML source in the same folder) |
+| Domain model | [iteration3/analysis/domain-model.svg](iteration3/analysis/domain-model.svg) (PNG and PlantUML source in the same folder) |
+| Fully dressed scenarios | UC1: [UC1-request-appointment-v2.pdf](iteration2/analysis/UC1-request-appointment-v2.pdf). UC2: [UC2-conduct-consultation.pdf](iteration1/UC2-conduct-consultation.pdf) with the Iteration III changes in [use-cases-iteration3.md](iteration3/analysis/use-cases-iteration3.md). UC3: [UC3-issue-referral.pdf](iteration1/UC3-issue-referral.pdf) |
+| Non-critical use cases | [non_critical_usecases.md](iteration1/non_critical_usecases.md), [use-case-scenarios.md](iteration2/analysis/use-case-scenarios.md) (waitlist, CSV, resources) and the changes in [use-cases-iteration3.md](iteration3/analysis/use-cases-iteration3.md) |
+| SSDs | UC1: [iteration2/analysis/ssd/](iteration2/analysis/ssd/) (SO01 to SO03, success and extensions). UC2: [so04-so07-uc2-conduct-consultation.svg](iteration3/analysis/ssd/so04-so07-uc2-conduct-consultation.svg). UC3: in [SOEN342-SSDs-and-Operation-Contracts.pdf](iteration1/SOEN342-SSDs-and-Operation-Contracts.pdf). Availability, waitlist, CSV and resources: [iteration2/analysis/ssd/](iteration2/analysis/ssd/). iCal export: [iteration3/analysis/ssd/](iteration3/analysis/ssd/) |
+| Operation contracts | UC1: [UC1-operation-contracts.pdf](iteration2/analysis/UC1-operation-contracts.pdf). SO17 and SO27 to SO34: [operation-contracts.md](iteration2/analysis/operation-contracts.md). Changed and retired in Iteration III: [operation-contracts-iteration3.md](iteration3/analysis/operation-contracts-iteration3.md). iCal export (CO35): [ical-export.md](iteration3/analysis/ical-export.md). The rest: [SOEN342-SSDs-and-Operation-Contracts.pdf](iteration1/SOEN342-SSDs-and-Operation-Contracts.pdf) |
+| Interaction diagrams | UC1: [iteration2/design/uc1](iteration2/design/uc1/). UC2: [iteration2/design/uc2](iteration2/design/uc2/). UC3: [iteration2/design/uc3](iteration2/design/uc3/). Each folder has a README with our GRASP notes |
+| Class diagram | [iteration3/design/class-diagram/design-class-diagram.svg](iteration3/design/class-diagram/design-class-diagram.svg), notes in its [README](iteration3/design/class-diagram/README.md) |
+| System data model | [iteration3/design/data-model/system-data-model.svg](iteration3/design/data-model/system-data-model.svg) |
+| Persistence classes | [iteration3/design/persistence/persistence-class-diagram.svg](iteration3/design/persistence/persistence-class-diagram.svg) |
+| Sequence diagram for the iCal export | [iteration3/design/ical-export/sd-so35-export-professional-ical.svg](iteration3/design/ical-export/sd-so35-export-professional-ical.svg) |
+| OCL constraints | [iteration3/analysis/ocl-constraints.md](iteration3/analysis/ocl-constraints.md) |
+| Code | [iteration2/poc](iteration2/poc/) (see Running the PoC below) |
+
+## What changed in Iteration III
 
 - **Payments and prescriptions removed** (Board of Directors' decision). Out of the use case diagram: NC5 Process Uninsured Payment and NC8 Issue Prescription. Out of the domain model: Invoice, Payment, Prescription, PrescriptionItem, Medication and `MedicalService.fee`. Retired contracts: CO19, CO20, CO23. UC2 lost extension 5a.
 - **Additional notes** when an appointment is closed and finalized: `Appointment.additionalNotes`, set by `endConsultation(additionalNotes)` (SO06, CO6) through `Appointment.complete(additionalNotes)`.
-- **Referral type** saved with each appointment at booking (None or Specialist referral): `Appointment.referralType`, `bookTimeSlot(timeSlot, referralType)` (SO02, CO2). It is what "type of referral" means in the iCal export, and it is not the Referral of UC3.
+- **Referral type** saved with each appointment at booking (None or Specialist referral): `Appointment.referralType`, `bookTimeSlot(timeSlot, referralType)` (SO02, CO2). This is what "type of referral" means in the iCal export. It is not the Referral of UC3.
 - **iCal export** with the Gateway pattern (Part 2), now also by referral type.
 - **Six OCL constraints**, each tested on example objects.
-- **Persistence** with SQLite (Part 1): Data Mapper, data saved after every successful change and loaded at startup. It also saves the referral type and additional notes; a database file from before these columns existed gets them added at startup.
-
-The Iteration II versions of the use case diagram and domain model stay in `iteration2/analysis/` for history; the Iteration III files above replace them.
-
-## Iteration II: where everything is
-
-| Handout deliverable | Location |
-|---------------------|----------|
-| 1. Updated use case diagram (critical and non-critical) | [iteration2/analysis/use-case-diagram.svg](iteration2/analysis/use-case-diagram.svg), scenarios in [use-case-scenarios.md](iteration2/analysis/use-case-scenarios.md), impact analysis in [impact-analysis.md](iteration2/analysis/impact-analysis.md) |
-| 2. Updated domain model | [iteration2/analysis/domain-model.svg](iteration2/analysis/domain-model.svg) (+ waitlist and resource views) |
-| 3. Updated SSDs | [iteration2/analysis/ssd/](iteration2/analysis/ssd/): UC1 SO01-SO03 (Part C), SO25-SO26 (Part B), SO17 and SO27-SO34 (Part A) |
-| Revised UC1 and its contracts | [UC1-request-appointment-v2.pdf](iteration2/analysis/UC1-request-appointment-v2.pdf), [UC1-operation-contracts.pdf](iteration2/analysis/UC1-operation-contracts.pdf); other contracts in [operation-contracts.md](iteration2/analysis/operation-contracts.md) |
-| 4. Interaction diagrams for the 3 critical use cases | [design/uc1](iteration2/design/uc1/) (SO01-SO03, SO18), [design/uc2](iteration2/design/uc2/) (SO04-SO07), [design/uc3](iteration2/design/uc3/) (SO08-SO10); each folder has a README with GRASP notes |
-| 5. Design class diagram (partial design model) | [iteration2/design/class-diagram/design-class-diagram.svg](iteration2/design/class-diagram/design-class-diagram.svg); cross-review in [iteration2/design/cross-review.md](iteration2/design/cross-review.md) |
-| 6. PoC (Java) | [iteration2/poc](iteration2/poc/) |
-| Iteration I fully dressed scenarios as PDF (TA feedback) | [iteration1/](iteration1/) |
-
-Critical use cases: UC1 Request Appointment (booking by Administrative Staff), UC2 Conduct Consultation, UC3 Issue Referral. Non-critical: NC1-NC9, Make Availability, Search Availability, W1-W4, C1-C2, R1 (see the use case diagram).
-
+- **Persistence** with SQLite (Part 1): Data Mapper, data saved after every successful change and loaded at startup. It also saves the referral type and additional notes. A database file from before these columns existed gets them added at startup.
 ## Running the PoC
 
 Java 17 or later, plain `javac` (no Maven). From the repository root:
@@ -86,7 +75,7 @@ java -cp "out:lib/*" ats.ui.ConsoleMenu data/demo.sqlite
 
 For a new operation that changes existing persisted data, call the mapper save at the same boundary as the successful operation, before reporting success. This applies to calling the existing `Appointment.registerArrival()` from a future workflow. For a new entity, add its table and mapping, update the System Data Model and verify a restart. The current save path handles additions and appointment lifecycle changes, including `Appointment.complete(additionalNotes)`.
 
-[System Data Model](iteration3/design/data-model/system-data-model.svg) ([Mermaid source](iteration3/design/data-model/system-data-model.mmd)) · [Persistence class diagram](iteration3/design/persistence/persistence-class-diagram.svg) ([Mermaid source](iteration3/design/persistence/persistence-class-diagram.mmd))
+[System Data Model](iteration3/design/data-model/system-data-model.svg) ([Mermaid source](iteration3/design/data-model/system-data-model.mmd)) and [Persistence class diagram](iteration3/design/persistence/persistence-class-diagram.svg) ([Mermaid source](iteration3/design/persistence/persistence-class-diagram.mmd))
 
 ## Menu
 
@@ -123,7 +112,7 @@ Start with an empty database for the counts below.
 
 ## Part C traceability (UC1)
 
-The Patient asks for the appointment and agrees on a time with Administrative Staff. Staff sends the system operations in both SSDs. [Main success SSD](iteration2/analysis/ssd/so01-so03-uc1-request-appointment-success.svg) · [Extensions SSD](iteration2/analysis/ssd/so01-so03-uc1-request-appointment-extensions.svg)
+The Patient asks for the appointment and agrees on a time with Administrative Staff. Staff sends the system operations in both SSDs. [Main success SSD](iteration2/analysis/ssd/so01-so03-uc1-request-appointment-success.svg) and [Extensions SSD](iteration2/analysis/ssd/so01-so03-uc1-request-appointment-extensions.svg)
 
 | UC1 step | System operation | Contract | Diagram | Code |
 |----------|------------------|----------|---------|------|
@@ -135,7 +124,7 @@ The Patient asks for the appointment and agrees on a time with Administrative St
 | E3a (W1 Add Patient to Waitlist) | SO27 addPatientToWaitlist(...) | CO27 | [Waitlist SSD](iteration2/analysis/ssd/so27-add-to-waitlist.svg) | design only |
 | E4a (R1 Inspect / Select Resources) | SO33 findAvailableResources(...), SO34 selectAppointmentResources(...) | CO33, CO34 | [Resource SSD](iteration2/analysis/ssd/so33-34-resources.svg) | design only |
 
-## Iteration III – iCal export (Part 2, Elias)
+## Iteration III iCal export (Part 2, Elias)
 
 | What | Where |
 |------|-------|
@@ -163,7 +152,7 @@ The final commits of Iteration II and Iteration III are tagged (handout, "Notes 
 
 | Tag | Commit |
 |-----|--------|
-| `iter2` | merge of PR #4 (`0a479f3`), the last Iteration II commit |
+| `iter2` | merge of PR #4 (`97e6026`), the last Iteration II commit |
 | `iter3` | the final Iteration III commit on `main` |
 
 ## Known limitations
