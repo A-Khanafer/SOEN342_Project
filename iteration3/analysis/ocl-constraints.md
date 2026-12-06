@@ -176,10 +176,23 @@ The cancellation contract (CO17) already breaks allocation links when an appoint
 
 ## Consistency with the rest of the model
 
-- Rule 1 states the TimeSlot note `{endTime > startTime}` for appointments. `TimeSlot`'s constructor in the code enforces it.
+- Rule 1 states the TimeSlot note `{endTime > startTime}` for appointments.
 - Rule 4 adds to the note "professional/location/time agree with assigned slot": the slot must be in the schedule of the professional the appointment is booked for.
-- Rule 5 matches the code's overlap test: `[start, end)` intervals compared with `isBefore` in `TimeSlot.overlaps` and `AppointmentRegistry.timesOverlap`, where touching slots do not overlap.
-- Rules 2 and 3 write the two Referral notes as OCL. The PoC does not implement Referral yet (UC3 is design only).
+- Rule 5 uses the same overlap test as the code: `[start, end)` intervals, where touching slots do not overlap.
+- Rules 2 and 3 write the two Referral notes as OCL.
 - Rule 6 writes the Resource note `{no overlapping active allocations of the same unit}`.
 
-How the cases were checked: each expression was evaluated by hand on the object sets in its table, and the verdicts were confirmed by a small script that applies the same expressions to the same objects.
+## Which rules the code enforces
+
+| Rule | In the code? | Where |
+|------|--------------|-------|
+| 1. Start before end | Yes | The `TimeSlot` constructor refuses an end time that is not after the start time. Make Availability and the CSV import check it too. |
+| 2. Referring professional identified | No, design only | Referral (UC3) is not coded yet. |
+| 3. Requested specialty or professional identified | No, design only | Same as rule 2. |
+| 4. Appointment within the professional's availability | Yes | An appointment can only be booked on one of the professional's own open TimeSlots (`BookingController.bookTimeSlot`), so it always lies in that professional's availability. |
+| 5. Professional not double booked | Yes | `AvailabilityService.createAvailability` refuses slots that overlap the professional's existing slots, and a slot can hold only one appointment that is not cancelled (`TimeSlot.book`, plus a unique index in the database). The overlap test is `TimeSlot.overlaps`. |
+| 6. No resource double booked | No, design only | Resources and their allocation are not coded yet. |
+
+Cancelled appointments never block a slot: cancelling opens the slot again (`Appointment.cancel`), and the overlap checks skip cancelled appointments.
+
+How the cases were checked: each expression was evaluated by hand on the object sets in its table.
