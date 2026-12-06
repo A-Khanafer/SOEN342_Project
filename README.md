@@ -85,13 +85,14 @@ For a new operation that changes existing persisted data, call the mapper save a
 | 2 | Searching for Availability | SO26 searchAvailability |
 | 3 | Booking an appointment (at the clinic or by phone), with its referral type | SO01 startBooking, SO26, SO02 bookTimeSlot, SO03 cancelBooking |
 | 4 | Register a patient | SO18 registerPatient |
-| 5 | Find a patient by phone or patient number | SO01 lookup |
+| 5 | Find a patient by phone, patient number, insurance number, date of birth or part of the name, and see their appointments | SO11 searchPatients |
 | 6 | Cancel an appointment (frees the slot) | SO17 cancelAppointment |
 | 7 | Import from CSV (availability, then booked appointments, then waiting list) | SO31 importCsv |
 | 8 | Export to CSV (the whole availability database) | SO32 exportAvailabilityCsv |
 | 9 | Show imported waiting list information | SO31 result |
 | 10 | Activity log | ActivityRecords from SO02, SO17, SO18 |
 | 11 | Export appointments to a calendar file (.ics): by professional, patient or referral type | SO35 exportAppointmentsToICal |
+| 12 | Register a patient's arrival on the day of the appointment | SO14 registerArrival |
 
 ## Demo script (about 5 minutes)
 
@@ -157,5 +158,14 @@ The final commits of Iteration II and Iteration III are tagged (handout, "Notes 
 
 ## Known limitations
 
-- UC2 Conduct Consultation and UC3 Issue Referral are designed but not coded, so the console menu has no consultation step yet. The additional notes are in the domain class (`Appointment.complete(additionalNotes)`) and tested in `BookingControllerTest`.
-- The CSV files have no referral type column, so imported appointments get None.
+These parts are designed (use cases, SSDs, contracts, interaction and class diagrams) but not coded yet:
+
+- UC2 Conduct Consultation and UC3 Issue Referral, so the console menu has no consultation or referral step. The additional notes are already in the domain class (`Appointment.complete(additionalNotes)`) and tested in `BookingControllerTest`.
+- The waiting list flow (W1 to W4: add a patient, find eligible patients when a slot opens, record the offer, change the priority). The CSV import only loads the waiting list information so it can be shown with option 9.
+- Resources and their allocation to appointments (R1).
+- Role-based access. The console runs as the front desk.
+- Confirming and rescheduling an appointment (NC2).
+
+Because Referral and Resource are not coded, OCL rules 2, 3 and 6 are only in the design. Rules 1, 4 and 5 are enforced in the code.
+
+The CSV files have no referral type column, so imported appointments get None.

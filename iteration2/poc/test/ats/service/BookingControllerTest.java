@@ -37,6 +37,9 @@ public class BookingControllerTest {
         cancelledAppointmentFreesTheSlot();
         bookingSavesTheReferralType();
         closingSavesAdditionalNotes();
+        searchFindsPatientsByEveryKey();
+        arrivalIsRegisteredAndLogged();
+        cancelAppointmentFreesTheSlotAndIsLogged();
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);
     }
@@ -185,6 +188,52 @@ public class BookingControllerTest {
         check("cancelled appointment no longer blocks an overlap", appointments.findOverlapping(a.getPatient(), slot) == null);
         controller.registerPatient("Ben", "Tran", LocalDate.of(1985, 1, 9), "514-555-0202", null);
         check("freed slot can be booked again", controller.bookTimeSlot(slot, ReferralType.NONE).getSlot() == slot);
+    }
+
+    private static void searchFindsPatientsByEveryKey() {
+        setUp();
+        Patient amelie = controller.registerPatient("Amélie", "Tremblay", LocalDate.of(1988, 3, 14), "514-555-0101",
+                new Insurance(InsuranceType.RAMQ, "TREA 8803 1412", "RAMQ"));
+        Patient omar = controller.registerPatient("Omar", "Haddad", LocalDate.of(1975, 7, 30), "438-555-0202",
+                new Insurance(InsuranceType.PRIVATE, "SL-55821", "Sun Life"));
+        check("search by phone", controller.searchPatients("514 555 0101").equals(List.of(amelie)));
+        check("search by patient number", controller.searchPatients(String.valueOf(omar.getPatientNumber())).equals(List.of(omar)));
+        check("search by RAMQ number without spaces", controller.searchPatients("trea88031412").equals(List.of(amelie)));
+        check("search by private insurance number", controller.searchPatients("SL-55821").equals(List.of(omar)));
+        check("search by date of birth", controller.searchPatients("1975-07-30").equals(List.of(omar)));
+        check("search by part of the last name", controller.searchPatients("tremb").equals(List.of(amelie)));
+        check("search by first name without the accent", controller.searchPatients("amelie").equals(List.of(amelie)));
+        check("search by first and last name", controller.searchPatients("omar hadd").equals(List.of(omar)));
+        check("name that matches nobody", controller.searchPatients("Smith").isEmpty());
+        check("empty search finds nobody", controller.searchPatients("  ").isEmpty());
+    }
+
+    private static void arrivalIsRegisteredAndLogged() {
+        setUp();
+        controller.registerPatient("Ana", "Lopez", LocalDate.of(1990, 5, 2), "514-555-0101", null);
+        Appointment a = controller.bookTimeSlot(open().get(0), ReferralType.NONE);
+        controller.registerArrival(a);
+        check("appointment is marked arrived", a.getStatus() == AppointmentStatus.ARRIVED);
+        check("arrival time is set", a.getArrivalTime() != null);
+        check("arrival is logged", log.getAll().stream().anyMatch(r -> r.getAction().equals("patient arrived")));
+        boolean refused = false;
+        try {
+            controller.registerArrival(a);
+        } catch (IllegalStateException e) {
+            refused = true;
+        }
+        check("a second arrival is refused", refused);
+    }
+
+    private static void cancelAppointmentFreesTheSlotAndIsLogged() {
+        setUp();
+        controller.registerPatient("Ana", "Lopez", LocalDate.of(1990, 5, 2), "514-555-0101", null);
+        TimeSlot slot = open().get(0);
+        Appointment a = controller.bookTimeSlot(slot, ReferralType.NONE);
+        controller.cancelAppointment(a);
+        check("cancelled through the controller", a.getStatus() == AppointmentStatus.CANCELLED);
+        check("the slot is open again", slot.isOpen());
+        check("cancellation is logged", log.getAll().stream().anyMatch(r -> r.getAction().equals("appointment cancelled")));
     }
 
     private static void check(String name, boolean ok) {
