@@ -41,7 +41,7 @@
 
 `WaitlistPatientInfo` is the Java CSV staging class. The diagram's service and allocation associations on `Appointment`, the resource-selection context on `BookingController`, and waitlist fulfilment describe proposed behavior. Existing Java appointments and CSV imports represent bookings using patients and slots.
 
-[Domain waitlist view](../../analysis/domain-waitlist-view.svg) · [Domain resource view](../../analysis/domain-resource-view.svg) · [Use-case scenarios](../../../../iteration2/analysis/use-case-scenarios.md) · [Operation contracts](../../../../iteration2/analysis/operation-contracts.md)
+[Domain waitlist view](../../analysis/domain-waitlist-view.svg) · [Domain resource view](../../analysis/domain-resource-view.svg) · [Use-case scenarios](../../../../iteration2/analysis/use-case-scenarios.pdf) · [Operation contracts](../../../../iteration2/analysis/operation-contracts.pdf)
 
 ## Message to operation check
 
