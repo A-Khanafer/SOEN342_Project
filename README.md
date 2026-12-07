@@ -4,6 +4,12 @@
 - Elias Nasrallah (40233118)
 - Ryan Helou (40315563)
 
+## Iteration IV: Final Demo
+
+The demonstration showcases the final implementation of the Appointment Tracking System, including availability management, patient registration, appointment booking, conflict prevention, cancellation, patient arrival, CSV and iCal exports, activity logging, and SQLite persistence.
+
+[Download the demonstration video](iteration4/SOEN342-Iteration4-Demo.mp4)
+
 ## Final artifacts
 
 Every file in this table is the final version. Older versions we replaced during the project are in the [archives](archives/) folder so they don't get mixed up with the final ones.
